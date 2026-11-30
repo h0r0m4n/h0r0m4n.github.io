@@ -1,7 +1,7 @@
 ---
 title: Why I switched to Markdown and iA Writer for writing
 description: Moving away from Microsoft Word and messy WYSIWYG editors to plain-text Markdown for full control over content and clean HTML, plus why iA Writer helps me stay focused.
-category: Development
+category: Tools
 date: 2012-06-14
 ---
 

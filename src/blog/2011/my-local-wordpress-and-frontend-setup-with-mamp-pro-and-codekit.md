@@ -1,7 +1,7 @@
 ---
 title: My local WordPress and front-end setup with MAMP PRO and CodeKit
 description: Running local WordPress sites on Mac with MAMP PRO 2 virtual hosts and automating Sass, LESS, JavaScript minification and browser reloads with the new CodeKit beta.
-category: Development
+category: Tools
 date: 2011-12-08
 ---
 

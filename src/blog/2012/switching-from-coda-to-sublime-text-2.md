@@ -1,7 +1,7 @@
 ---
 title: Switching from Coda to Sublime Text 2
 description: After years with Panic's Coda on Mac, Sublime Text 2 became my main code editor. Here is why speed, multiple cursors, Package Control, SideBarEnhancements and Emmet won me over.
-category: Development
+category: Tools
 date: 2012-12-27
 ---
 
