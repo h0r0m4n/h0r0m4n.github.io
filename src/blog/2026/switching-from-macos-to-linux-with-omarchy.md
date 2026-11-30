@@ -45,6 +45,14 @@ Omarchy 4's plugin ecosystem makes it easy to customize the desktop and top bar 
 
 Installing or removing a plugin takes seconds, and the bar stays fast and clean.
 
+## Debugging and tweaking the OS with your own AI agent
+
+Another huge reason Linux feels completely different in 2026 compared to ten years ago is how well Omarchy works with AI agents right at the operating system level.
+
+Because everything on Arch and Hyprland lives in readable plain-text config files, logs and standard CLI tools, you can point whichever AI agent you prefer directly at your system to debug an issue or customize your setup. Instead of digging through ten-year-old forum threads when you want to tweak a Hyprland window rule, adjust a monitor layout, inspect a systemd service or diagnose a weird Bluetooth hiccup, you just ask your agent of choice. It reads the real config files and logs, explains what is going on, and helps you fix it in seconds.
+
+Having that kind of open, scriptable OS paired with your own agent completely removes the old fear of breaking Linux. You stay in full control, you are not locked into one vendor's built-in assistant, and customizing your machine becomes fun instead of stressful.
+
 ## Hardware: Lenovo Legion 7a and Apple Studio Display
 
 To give Linux a fair shot instead of keeping it stuck in a half-baked dual boot I would never open, I picked up a dedicated laptop: a 15-inch [Lenovo Legion 7a](https://www.lenovo.com/) with an AMD Ryzen AI Max+ 392, 64GB of unified memory and 3TB of SSD storage.
