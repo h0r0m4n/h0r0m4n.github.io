@@ -25,7 +25,7 @@ eleventyExcludeFromCollections: true
             <description>{{ post.data.description | escape }}</description>
             {%- endif %}
             {%- if post.templateContent %}
-            <content:encoded><![CDATA[{{ post.templateContent | replace(']]>', ']]]]><![CDATA[>') | safe }}]]></content:encoded>
+            <content:encoded><![CDATA[{{ post.templateContent | replace('href="/', 'href="' + site.url + '/') | replace(']]>', ']]]]><![CDATA[>') | safe }}]]></content:encoded>
             {%- endif %}
         </item>
         {%- endfor %}

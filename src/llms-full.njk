@@ -93,7 +93,7 @@ Selected archive of public digital design, UI/UX, data visualization, and web pr
 - **Summary**: {{ post.data.description | safe }}
 {%- endif %}
 
-{{ post.rawInput | trim | safe }}
+{{ post.rawInput | trim | replace('](/', '](' + site.url + '/') | safe }}
 
 ---
 {% endfor %}
