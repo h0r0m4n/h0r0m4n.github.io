@@ -1,10 +1,16 @@
 import siteData from './src/_data/site.js';
 
+import fs from 'node:fs';
 import outdent from 'outdent';
-import path from 'path';
+import path from 'node:path';
 import Image from '@11ty/eleventy-img';
 import { DateTime } from 'luxon';
 import syntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight';
+
+const IMAGE_CACHE_DIRS = [
+    { cache: '.cache/img/work', dist: './dist/static/work' },
+    { cache: '.cache/img/testimonials', dist: './dist/static/testimonials' }
+];
 
 export default function (eleventyConfig) {
     // Copy
@@ -12,14 +18,21 @@ export default function (eleventyConfig) {
         { "src/static/fonts": "/static/fonts" },
         { "src/static/assets": "/static/assets" },
         { "src/static/work/*.mp4": "/static/work" },
-        { "src/static/testimonials": "/static/testimonials" },
-        { "src/static/books": "/static/books" },
         { "src/static/preview.jpg": "/static/preview.jpg" },
         "src/*.{png,svg,ico}",
         "src/site.webmanifest",
         "src/CNAME"
     ];
     passthroughCopies.forEach(copy => eleventyConfig.addPassthroughCopy(copy));
+
+    // Copy cached optimized images into dist after build
+    eleventyConfig.on('eleventy.after', () => {
+        for (const { cache, dist } of IMAGE_CACHE_DIRS) {
+            if (fs.existsSync(cache)) {
+                fs.cpSync(cache, dist, { recursive: true });
+            }
+        }
+    });
 
     // Watch
     eleventyConfig.addWatchTarget('./src/sass/');
@@ -151,7 +164,7 @@ export default function (eleventyConfig) {
             formats: ["jpeg", "webp", "avif"],
             sharpJpegOptions: { quality: 85 },
             sharpWebpOptions: { quality: 80 },
-            sharpAvifOptions: { quality: 65 },
+            sharpAvifOptions: { quality: 65, effort: 2 },
             filenameFormat: function (id, src, width, format, options) {
                 const extension = path.extname(src);
                 const name = path.basename(src, extension);
@@ -164,27 +177,24 @@ export default function (eleventyConfig) {
         let lowestSrc = stats["jpeg"][0];
         let largestSrc = stats["jpeg"][stats["jpeg"].length - 1];
 
-        const srcset = Object.keys(stats).reduce(
-            (acc, format) => ({
-                ...acc,
-                [format]: stats[format].reduce(
-                    (_acc, curr) => `${_acc} ${curr.srcset} ,`,
-                    ""
-                ),
-            }),
-            {}
+        const srcset = Object.fromEntries(
+            Object.entries(stats).map(([format, entries]) => [
+                format,
+                entries.map(entry => entry.srcset).join(', ')
+            ])
         );
 
-        const sourceAVIF = `<source type="image/avif" srcset="${srcset["avif"]}" >`;
-        const sourceWEBP = `<source type="image/webp" srcset="${srcset["webp"]}" >`;
+        const safeAlt = (alt || '').replace(/"/g, '&quot;');
+        const sourceAVIF = `<source type="image/avif" srcset="${srcset.avif}" sizes="${sizes}">`;
+        const sourceWEBP = `<source type="image/webp" srcset="${srcset.webp}" sizes="${sizes}">`;
 
         const img = `<img
             loading="lazy"
             decoding="${decoding}"
-            alt="${alt || ''}"
+            alt="${safeAlt}"
             src="${lowestSrc.url}"
-            sizes='${sizes}'
-            srcset="${srcset["jpeg"]}"
+            sizes="${sizes}"
+            srcset="${srcset.jpeg}"
             width="${lowestSrc.width}"
             height="${lowestSrc.height}">`;
 
@@ -193,8 +203,9 @@ export default function (eleventyConfig) {
 
     // Work image
     // Usage: {% image "src/static/work/file-name.jpg" "My alt…" "My caption…" %}
-    eleventyConfig.addShortcode('image', async (src, alt, caption) => {
-        const { sourceAVIF, sourceWEBP, img, largestSrc } = await getPictureMarkup(src, alt, [960, 1280, 1920, 2560], "/static/work", "./dist/static/work", 'async', '(min-width: 93.75rem) 84rem, (min-width: 75rem) 68rem, (min-width: 50rem) 68rem, 100vw');
+    eleventyConfig.addShortcode('image', async function (src, alt, caption) {
+        if (this.page?.url === false) return '';
+        const { sourceAVIF, sourceWEBP, img, largestSrc } = await getPictureMarkup(src, alt, [960, 1280, 1920, 2560], "/static/work", ".cache/img/work", 'async', '(min-width: 93.75rem) 84rem, (min-width: 50rem) 68rem, 100vw');
 
         return outdent`
             <figure class="large">
@@ -212,8 +223,9 @@ export default function (eleventyConfig) {
 
     // Work image full-width
     // Usage: {% image-big "src/static/work/file-name.jpg" "My alt…" "My caption…" %}
-    eleventyConfig.addShortcode('image-big', async (src, alt, caption) => {
-        const { sourceAVIF, sourceWEBP, img, largestSrc } = await getPictureMarkup(src, alt, [1920, 2560, 3840, 5120], "/static/work", "./dist/static/work", 'async', '100vw');
+    eleventyConfig.addShortcode('image-big', async function (src, alt, caption) {
+        if (this.page?.url === false) return '';
+        const { sourceAVIF, sourceWEBP, img, largestSrc } = await getPictureMarkup(src, alt, [1920, 2560, 3840, 5120], "/static/work", ".cache/img/work", 'async', '100vw');
 
         return outdent`
           <figure class="full">
@@ -231,30 +243,35 @@ export default function (eleventyConfig) {
 
     // Work carousel
     // Usage: {% carousel "src/static/work/file-name-1.jpg" "6" "My caption…" %}
-    eleventyConfig.addAsyncShortcode('carousel', async (src, count, alt) => {
-        const generateUniqueId = () => 'carousel-' + Math.random().toString(36).substr(2, 9);
-        const id = generateUniqueId();
-        let images = [];
+    eleventyConfig.addShortcode('carousel', async function (src, count, alt) {
+        if (this.page?.url === false) return '';
+        const id = 'carousel-' + Math.random().toString(36).slice(2, 11);
+        const total = Number(count);
 
-        for (let i = 1; i <= count; i++) {
-            let imageSrc = src.replace(/-1(\.[\w\d_-]+)$/i, `-${i}$1`);
+        const images = await Promise.all(
+            Array.from({ length: total }, async (_, index) => {
+                const i = index + 1;
+                const imageSrc = src.replace(/-1(\.[\w\d_-]+)$/i, `-${i}$1`);
 
-            const { sourceAVIF, sourceWEBP, img } = await getPictureMarkup(
-                imageSrc,
-                alt ? `${alt} - Slide ${i}` : `Slide ${i}`,
-                [960, 1280, 1920, 2560],
-                "/static/work",
-                "./dist/static/work"
-            );
+                const { sourceAVIF, sourceWEBP, img } = await getPictureMarkup(
+                    imageSrc,
+                    alt ? `${alt} - Slide ${i}` : `Slide ${i}`,
+                    [960, 1280, 1920, 2560],
+                    "/static/work",
+                    ".cache/img/work",
+                    'async',
+                    '(min-width: 93.75rem) 84rem, (min-width: 50rem) 68rem, 100vw'
+                );
 
-            images.push(outdent`
-          <picture class="f-carousel__slide">
-            ${sourceAVIF}
-            ${sourceWEBP}
-            ${img}
-          </picture>
-        `);
-        }
+                return outdent`
+                  <picture class="f-carousel__slide">
+                    ${sourceAVIF}
+                    ${sourceWEBP}
+                    ${img}
+                  </picture>
+                `;
+            })
+        );
 
         return outdent`
         <figure id="${id}" class="f-carousel large">
@@ -265,8 +282,8 @@ export default function (eleventyConfig) {
 
     // Work thumbnail
     // Usage: {% thumbnail "static/work/file-name.jpg" "My alt…" "16:10" %}
-    eleventyConfig.addNunjucksAsyncShortcode('thumbnail', async (src, alt, ratio) => {
-        const { sourceAVIF, sourceWEBP, img } = await getPictureMarkup(src, alt, [960, 1280, 2560], "/static/work", "./dist/static/work", "sync", '(min-width: 93.75rem) 25vw, (min-width: 50rem) 50vw, 100vw');
+    eleventyConfig.addShortcode('thumbnail', async function (src, alt, ratio) {
+        const { sourceAVIF, sourceWEBP, img } = await getPictureMarkup(src, alt, [960, 1280, 2560], "/static/work", ".cache/img/work", "sync", '(min-width: 93.75rem) 25vw, (min-width: 50rem) 50vw, 100vw');
 
         return outdent`
             <picture class="t__card__image t__ratio t__ratio--${ratio}">
@@ -279,8 +296,8 @@ export default function (eleventyConfig) {
 
     // Work lightbox
     // Usage: {% lightbox "static/work/file-name.jpg" "Gallery 1" "Caption 1" "16:10" %}
-    eleventyConfig.addNunjucksAsyncShortcode('lightbox', async (src, galleryName, caption, ratio) => {
-        const { sourceAVIF, sourceWEBP, img, largestSrc } = await getPictureMarkup(src, caption, [960, 1280, 2560], "/static/work", "./dist/static/work", "sync", '(min-width: 50rem) 50vw, 100vw');
+    eleventyConfig.addShortcode('lightbox', async function (src, galleryName, caption, ratio) {
+        const { sourceAVIF, sourceWEBP, img, largestSrc } = await getPictureMarkup(src, caption, [960, 1280, 2560], "/static/work", ".cache/img/work", "sync", '(min-width: 50rem) 50vw, 100vw');
 
         return outdent`
           <a href="${largestSrc.url}" data-fancybox="${galleryName}" data-caption="${caption}" class="t__hover t__hover--2">
@@ -295,8 +312,8 @@ export default function (eleventyConfig) {
 
     // Book cover
     // Usage: {% book "static/file-name.jpg" "My alt…" %}
-    eleventyConfig.addNunjucksAsyncShortcode('book', async (src, alt) => {
-        const { sourceAVIF, sourceWEBP, img } = await getPictureMarkup(src, alt, [160, 240, 320], "/static/work", "./dist/static/work", 'async', '160px');
+    eleventyConfig.addShortcode('book', async function (src, alt) {
+        const { sourceAVIF, sourceWEBP, img } = await getPictureMarkup(src, alt, [160, 240, 320], "/static/work", ".cache/img/work", 'async', '160px');
 
         return outdent`
             <picture>
@@ -309,8 +326,8 @@ export default function (eleventyConfig) {
 
     // Testimonial avatar
     // Usage: {% testimonial "static/file-name.jpg" "My alt…" %}
-    eleventyConfig.addNunjucksAsyncShortcode('testimonial', async (src, alt) => {
-        const { sourceAVIF, sourceWEBP, img } = await getPictureMarkup(src, alt, [64, 96, 128], "/static/testimonials", "./dist/static/testimonials", 'async', '64px');
+    eleventyConfig.addShortcode('testimonial', async function (src, alt) {
+        const { sourceAVIF, sourceWEBP, img } = await getPictureMarkup(src, alt, [64, 96, 128], "/static/testimonials", ".cache/img/testimonials", 'async', '64px');
 
         return outdent`
             <picture>

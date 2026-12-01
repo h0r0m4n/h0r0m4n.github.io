@@ -26,14 +26,14 @@ css:
             <p>I work closely with product teams to align business goals with user needs. I value research and collaborate actively with researchers and engineers to make informed design decisions.</p>
             <p>Accessibility is a core part of my process. I focus on creating inclusive designs that are intuitive and work well for everyone.</p>
             {% if experience %}
-                <h3 class="t__typedivider">Experience</h3>
+                <h2 class="h3 t__typedivider">Experience</h2>
                 <div class="about__experience">
                     <ol class="about__experience__list">
                         {% for item in experience.roles %}
                             <li class="about__experience__item">
                                 <span class="about__experience__period">{{ item.period }}</span>
                                 <div class="about__experience__body">
-                                    <h4 class="h6 about__experience__role">
+                                    <h3 class="h6 about__experience__role">
                                         {{ item.role }}
                                         <span class="about__experience__at">at</span>
                                         {% if item.url %}
@@ -41,7 +41,7 @@ css:
                                         {% else %}
                                             {{ item.company }}
                                         {% endif %}
-                                    </h4>
+                                    </h3>
                                     <p class="about__experience__summary">{{ item.summary }}</p>
                                 </div>
                             </li>
@@ -49,7 +49,7 @@ css:
                     </ol>
                     {% if experience.earlier and experience.earlier.length %}
                         <div class="about__experience__earlier">
-                            <h4>More experience</h4>
+                            <h3 class="h4">More experience</h3>
                             <ol class="about__experience__earlier-list">
                                 {% for item in experience.earlier %}
                                     <li class="about__experience__earlier-item">
@@ -65,15 +65,15 @@ css:
                     {% endif %}
                     {% if experience.education %}
                         <div class="about__experience__education">
-                            <h4>Education</h4>
+                            <h3 class="h4">Education</h3>
                             <div class="about__experience__item">
                                 <span class="about__experience__period">{{ experience.education.period }}</span>
                                 <div class="about__experience__body">
-                                    <h5 class="h6 about__experience__role">
+                                    <h4 class="h6 about__experience__role">
                                         {{ experience.education.degree }}
                                         <span class="about__experience__at">at</span>
                                         <a href="{{ experience.education.url }}" rel="noopener noreferrer nofollow" target="_blank">{{ experience.education.school }}</a>
-                                    </h5>
+                                    </h4>
                                     <p class="about__experience__summary">{{ experience.education.note }}</p>
                                 </div>
                             </div>
@@ -82,14 +82,14 @@ css:
                 </div>
             {% endif %}
             {% if skills %}
-                <h3 class="t__typedivider">My skills</h3>
+                <h2 class="h3 t__typedivider">My skills</h2>
                 <div class="about__skills">    
                     {% for skill in skills %}
                         <div class="about__skills__group">
-                            <h4 class="h6">
-                                {% include 'skills/' + skill.title | slug + '.svg' %}
+                            <h3 class="h6">
+                                {% include 'skills/' + skill.title | slugify + '.svg' %}
                                 <strong>{{ skill.title }}</strong>
-                            </h4>
+                            </h3>
                             <ul>
                                 {% for child in skill.body %}
                                     <li>{{ child }}</li>
@@ -104,14 +104,14 @@ css:
     {% if reads %}
         <div class="about__reads">
             <div class="t__container">
-                <h3 class="t__typedivider">Favorite readings</h3>
+                <h2 class="h3 t__typedivider">Favorite readings</h2>
                 <p>I read a mix of design, technology, and fiction books. Here are some of my favorite reads:</p>
             </div>
             <ol class="t__inline">
                 {% for read in reads %}
                     <li class="t__inline__item t__inline__item--1">
                         <a class="t__hover t__hover--2" href="{{ read.link | url }}" rel="noopener noreferrer nofollow" target="_blank" title="{{ read.title }} by {{ read.author}}">
-                            {% book 'src/static/books/' + read.title | slug + '.jpg', read.title %}
+                            {% book 'src/static/books/' + read.title | slugify + '.jpg', read.title %}
                         </a>
                     </li>
                 {% endfor %}
@@ -121,13 +121,13 @@ css:
     {% if software %}
         <div class="about__software">
             <div class="t__container">
-                <h3 class="t__typedivider">Software I use</h3>
+                <h2 class="h3 t__typedivider">Software I use</h2>
                 <p>Here are the tools and apps I use on a daily basis for design, development, and productivity:</p>
                 <ol class="t__inline">
                     {% for app in software %}
                         <li class="t__inline__item t__inline__item--1">
                             <a class="t__hover t__hover--2" href="{{ app.link | url }}" rel="noopener noreferrer nofollow" target="_blank" title="{{ app.title }}">
-                                {% include 'software/' + app.title | slug + '.svg' %}
+                                {% include 'software/' + app.title | slugify + '.svg' %}
                             </a>
                         </li>
                     {% endfor %}
@@ -138,7 +138,7 @@ css:
     {% if hardware %}
         <div class="about__hardware">
             <div class="t__container">
-                <h3 class="t__typedivider">Hardware I use</h3>
+                <h2 class="h3 t__typedivider">Hardware I use</h2>
                 <p>This is the hardware setup I use for my daily work:</p>
 
                 <div class="about__hardware-accordions" style="margin-top: var(--size-l);">
@@ -185,7 +185,7 @@ css:
     {% endif %}
     <div class="about__website">
         <div class="t__container">
-            <h3 class="t__typedivider">About this website</h3>
+            <h2 class="h3 t__typedivider">About this website</h2>
             <ul class="link-style">
                 <li>Uses a several typefaces:
                     <ul class="link-style">

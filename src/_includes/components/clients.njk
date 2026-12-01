@@ -7,7 +7,7 @@
                 {% for client in clients %}
                     <li class="t__inline__item t__inline__item--2">
                         <a class="t__hover t__hover--2" href="{{ client.url }}" rel="me noopener noreferrer nofollow" target="_blank" title="{{ client.title }}">
-                            {% include 'clients/' + client.title | slug + '.svg' %}
+                            {% include 'clients/' + client.title | slugify + '.svg' %}
                         </a>
                     </li>
                 {% endfor %}

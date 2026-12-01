@@ -27,15 +27,14 @@
   },
   "homepage": "https://github.com/h0r0m4n/h0r0m4n.github.io#readme",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6",
-    "@11ty/eleventy-img": "^7.0.0",
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-    "clean-css": "^5.3.3",
     "esbuild": "^0.28.2",
     "luxon": "^3.7.2",
-    "npm-run-all2": "^9.0.3",
+    "npm-run-all2": "^9.1.0",
     "outdent": "^0.8.0",
-    "sass": "^1.103.1"
+    "sass": "^1.108.2"
   },
   "engines": {
     "node": ">=22.0.0"

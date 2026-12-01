@@ -2,14 +2,14 @@
     <div class="t__container">
         {% if platform %}
             <div id="work-platform">
-                <h6>Platform</h6>
+                <h2 class="h6">Platform</h2>
                 <p>{{ platform }}</p>
             </div>
         {% endif %}
 
         {% if roles %}
             <div id="work-skills">
-                <h6>Involvement</h2>
+                <h2 class="h6">Involvement</h2>
                 <ul class="t__stats">
                     {% for role in roles %}
                         <li>{{ role }}</li>
@@ -21,13 +21,13 @@
 
         {% if role %}
             <div id="work-role">
-                <h6>Role</h2>
+                <h2 class="h6">Role</h2>
                 <p>{{ role }}</p>
             </div>
         {% endif %}
 
         <div id="work-year">
-            <h6>Year</h6>
+            <h2 class="h6">Year</h2>
             <p><time>{{ date | year }}{% if finished === false %} – Current{% endif %}</time></p>
         </div>
     </div>

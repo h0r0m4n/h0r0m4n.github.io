@@ -6,7 +6,7 @@
             {% for link in social %}
                 <li class="footer__social__item t__inline__item t__inline__item--1">
                     <a class="footer__social__link t__hover t__hover--1" href="{{ link.link }}" rel="me noopener noreferrer nofollow" target="_blank" title="{{ link.title }}">
-                        {% include 'social/' + link.title | slug + '.svg' %}
+                        {% include 'social/' + link.title | slugify + '.svg' %}
                     </a>
                 </li>
             {% endfor %}
