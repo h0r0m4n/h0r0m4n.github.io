@@ -38,7 +38,7 @@ Every time you save a file in your editor, CodeKit automatically handles all the
 
 ## Putting MAMP PRO and CodeKit together
 
-Using both apps side by side is where the workflow really shines for WordPress theme development.
+Using both apps together works really well for WordPress theme development.
 
 MAMP PRO serves the local WordPress site at `http://client-project.local/`, while CodeKit watches my theme directory inside `wp-content/themes/client-theme/`. I open the local site on one side of my monitor and my code editor on the other. When I tweak a Sass variable or adjust a layout rule and hit `Cmd+S`, CodeKit compiles the CSS and injects it live into Chrome in less than a second.
 

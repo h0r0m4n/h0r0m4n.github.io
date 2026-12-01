@@ -5,11 +5,11 @@ category: Accessibility
 date: 2010-09-01
 ---
 
-My copy of ["Introducing HTML5"](https://introducinghtml5.com/) by [Bruce Lawson](https://brucelawson.co.uk/) and [Remy Sharp](https://remysharp.com/) just arrived a few days ago, and reading through it got me genuinely excited about where the web is heading.
+My copy of ["Introducing HTML5"](https://introducinghtml5.com/) by [Bruce Lawson](https://brucelawson.co.uk/) and [Remy Sharp](https://remysharp.com/) just arrived a few days ago, and reading through it got me really excited about where the web is heading.
 
 Back in 2007 [I wrote](/blog/why-i-dont-believe-in-flash/) that I didn't believe in Flash for building websites and that open web standards were the only thing that really made sense long term. At the time, even if you loved standards, you still had to admit that HTML and CSS had big limits when it came to multimedia or richer web apps.
 
-Even though HTML5 is still a [W3C Working Draft](https://www.w3.org/TR/html5/), a surprising amount of it already works in modern browsers today. What excites me the most is not just the shiny demos, it is how many practical benefits and accessibility improvements we get right out of the box.
+Even though HTML5 is still a [W3C Working Draft](https://www.w3.org/TR/html5/), a surprising amount of it already works in modern browsers today. What excites me the most is not just the shiny demos, it is how many practical benefits and accessibility improvements we get by default.
 
 ## Native video, audio and canvas without Flash
 

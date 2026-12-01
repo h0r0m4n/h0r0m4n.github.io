@@ -15,7 +15,7 @@ I have worked on and audited several hybrid mobile apps built with Ionic and [Ap
 
 In practice, you feel the compromises almost immediately. Scrolling inertia feels slightly off, navigation transitions stutter on mid-range phones, keyboard appearance pushes fixed headers around awkwardly, and every time iOS or Android updates its system design language, your CSS-faked native components suddenly look dated and broken.
 
-What bothers me way more than slightly janky animations though is **accessibility**.
+What bothers me much more than rough animations though is **accessibility**.
 
 ## Real users do not use default phone settings
 
@@ -30,9 +30,9 @@ Millions of people customize their phones every single day just to read and oper
 
 Respecting those preferences is not an optional edge case you tack on after launch. It is part of how real people use their devices, which makes it core UX.
 
-When you build a native iOS app with UIKit (or a native Android app with standard platform components), a massive amount of this works out of the box. iOS gives you **Dynamic Type** so text scales automatically across the interface, respects Bold Text and Reduce Motion natively, handles VoiceOver focus order predictably, and delivers native haptics and gesture navigation without writing fragile JavaScript hacks.
+When you build a native iOS app with UIKit (or a native Android app with standard platform components), a big part of this already works by default. iOS gives you **Dynamic Type** so text scales automatically across the interface, respects Bold Text and Reduce Motion natively, handles VoiceOver focus order predictably, and delivers native haptics and gesture navigation without writing fragile JavaScript hacks.
 
-Inside a hybrid WebView framework like Ionic, almost all of that breaks by default. System font scaling is often ignored completely unless engineers manually bridge OS settings into CSS, Reduce Motion rarely maps cleanly to custom JavaScript transitions, and screen readers frequently choke on fake HTML modals and nested `<div>` buttons. Saving money upfront by picking a hybrid wrapper almost always ends up taxing your users' accessibility and costing way more to patch later.
+Inside a hybrid WebView framework like Ionic, almost all of that breaks by default. System font scaling is often ignored completely unless engineers manually bridge OS settings into CSS, Reduce Motion rarely maps cleanly to custom JavaScript transitions, and screen readers frequently break on fake HTML modals and nested `<div>` buttons. Saving money upfront by picking a hybrid wrapper almost always ends up taxing your users' accessibility and costing way more to patch later.
 
 ## The other half of the problem: designers do not learn native
 
@@ -44,7 +44,7 @@ Part of that confusion comes from documentation too. While [Google's Material De
 
 If you want to design great native apps, you actually have to care enough to dig deeper: read the HIG carefully, sit down with iOS engineers to understand how real UIKit components behave when Dynamic Type hits 200% or when a user turns on Reduce Motion, and spend time studying the best native craft in the industry.
 
-Look closely at apps like [Things 3](https://culturedcode.com/things/), [Bear](https://bear.app/), [Overcast](https://overcast.fm/) or [Fantastical](https://flexibits.com/fantastical). Change your iPhone's font size, flip on Bold Text and Reduce Motion, turn on VoiceOver, and watch how gracefully those apps adapt without losing an ounce of personality or polish. You will learn more about real native UX in one evening studying those apps than from a hundred Dribbble shots.
+Look closely at apps like [Things 3](https://culturedcode.com/things/), [Bear](https://bear.app/), [Overcast](https://overcast.fm/) or [Fantastical](https://flexibits.com/fantastical). Change your iPhone's font size, flip on Bold Text and Reduce Motion, turn on VoiceOver, and see how well those apps adapt while still looking clean and well designed. You will learn more about real native UX in one evening studying those apps than from a hundred Dribbble shots.
 
 ## Respect the platform and respect the user
 

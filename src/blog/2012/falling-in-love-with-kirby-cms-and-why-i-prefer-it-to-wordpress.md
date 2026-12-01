@@ -99,7 +99,7 @@ Want to list all visible projects on the homepage? It is one readable line: `$pa
 
 ## Moving my work to Kirby (when clients let me)
 
-Since seeing how rock-solid that first client site turned out, I started moving almost all of my new custom projects over to Kirby. It is faster to build, easier to maintain, practically immune to the usual database and plugin headaches, and clients pick up the Panel in five minutes.
+After seeing how solid and reliable that first client site turned out, I started moving almost all of my new custom projects over to Kirby. It is faster to build, easier to maintain, practically immune to the usual database and plugin headaches, and clients pick up the Panel in five minutes.
 
 Of course, the reality of freelance work is that more than half of my clients still ask for WordPress simply because they already know the name, used it at a previous job, or have an internal team comfortable with it. I still build plenty of WordPress sites when a client asks for it.
 

@@ -15,7 +15,7 @@ A Figma library is useful, and it is definitely part of the story, yet it is onl
 
 Before going further, one important clarification. In large organizations, the phrase "design system" can mean completely different things depending on who is in the room. To a brand team it means corporate identity, logos and print manuals; to industrial or hardware divisions it can refer to physical product architecture, packaging, retail spaces or manufacturing standards. To avoid confusion, we need to be specific: in this article I am talking strictly about a **digital design system**, the system that allows teams to design, build and maintain digital products and their user interfaces.
 
-After working on complex multi-product systems over the last few years, I wanted to write down everything a real digital design system actually consists of, because most teams underestimate the scope by an order of magnitude.
+After working on complex multi-product systems over the last few years, I wanted to write down everything a real digital design system actually consists of, because most teams underestimate how big the work actually is.
 
 ## Why component reusability breaks when it stops at Figma
 
@@ -63,7 +63,7 @@ Most teams remember to document the "what": component previews, prop tables, cod
 
 A great documentation portal should also preserve the UX research behind the components: usability testing summaries, accessibility audit notes, comparative benchmarks and short decision logs explaining why a component behaves the way it does.
 
-Why does this matter so much? Because in medium and large companies people join, switch teams and leave all the time. If you do not document the research that led to a specific form validation pattern or table interaction, six months later a new designer or product manager will walk in and suggest changing it back to the exact pattern that failed with eight users in testing a year ago. Keeping research right next to the component specs protects institutional memory and turns endless opinion debates into evidence-based conversations.
+Why does this matter so much? Because in medium and large companies people join, switch teams and leave all the time. If you do not document the research that led to a specific form validation pattern or table interaction, six months later a new designer or product manager will walk in and suggest changing it back to the exact pattern that failed with eight users in testing a year ago. Keeping research right next to the component specs preserves that knowledge over time and turns opinion debates into fact-based discussions.
 
 ## Accessibility beyond AA and AAA color contrast
 
@@ -71,10 +71,10 @@ Accessibility is another area where I see a lot of shallow checkboxes. A designe
 
 Color contrast is only the starting line. Real accessibility in a design system lives in semantics, keyboard behavior and assistive technology support across every interactive state.
 
-Every component shipped by the system has to get the hard details right out of the box:
+Every component shipped by the system has to handle the important details properly by default:
 
 - Complete keyboard operability, including predictable `Tab` and `Shift+Tab` order, arrow-key navigation inside tabs, menus, radio groups and dropdowns, and `Escape` to dismiss dialogs or popovers.
-- Unmistakable, high-visibility focus rings (`:focus-visible`) that never get stripped out with `outline: none` just because someone thought they looked noisy.
+- Clear, high-visibility focus rings (`:focus-visible`) that never get stripped out with `outline: none` just because someone thought they looked noisy.
 - Proper focus management, such as trapping focus inside an open modal and returning focus back to the exact trigger button when the modal closes.
 - Clean semantic HTML first, backed by accurate [WAI-ARIA](https://www.w3.org/WAI/standards-guidelines/aria/) roles, states and live regions (`aria-expanded`, `aria-controls`, `aria-invalid`, `aria-live`) tested with real screen readers like VoiceOver and [NVDA](https://www.nvaccess.org/).
 - Respect for user system preferences like `prefers-reduced-motion`, zoomed text up to 200%, Windows High Contrast mode and comfortable touch target sizes on mobile.
@@ -117,7 +117,7 @@ A healthy design system team tracks concrete metrics across the company:
 
 - Who is using the system, in which repositories, and in which live products?
 - Which exact version is each team running right now? Knowing that six teams upgraded to `v3.0.0` while two critical products are still stuck on `v1.9.2` immediately tells you where you need to offer migration help.
-- Which components get used everywhere, and which ones are being ignored, overridden with custom CSS or detached in Figma? High detach rates in Figma or heavy CSS overrides in code are goldmine signals that a component is too rigid or missing a real use case.
+- Which components get used everywhere, and which ones are being ignored, overridden with custom CSS or detached in Figma? High detach rates in Figma or heavy CSS overrides in code are clear signals that a component is too rigid or missing a real use case.
 - How much duplicate custom UI code is actually shrinking over time, and how fast can a new team spin up a compliant screen compared to a year ago?
 
 These numbers do two important things: they guide the roadmap based on real developer and designer pain points, and they give leadership tangible proof that investing in the design system team is paying off.
@@ -126,11 +126,11 @@ These numbers do two important things: they guide the roadmap based on real deve
 
 Finally, there is the human side, which is where most design systems either take off or slowly die.
 
-You can build the cleanest component library in the world, backed by bulletproof CI pipelines and beautiful documentation, and still watch it gather dust if you build it in isolation and throw it over the wall.
+You can build the cleanest component library in the world, backed by solid CI pipelines and good documentation, and still see nobody use it if you build it in isolation and just hand it over.
 
 Running a design system requires active internal evangelism and product promotion. You have to show up where product teams work: announce new releases clearly with demos in Slack or internal newsletters, run regular office hours where designers and engineers can bring messy real-world problems, host onboarding workshops for new hires, and celebrate teams that ship great work with the system.
 
-Just as important is governance and contribution. If product teams feel like the design system team is a distant police force that says "no" to every request, they will route around you and build their own components in secret. If instead you provide a clear, welcoming contribution process and listen closely when a component does not fit a real user need, teams start seeing the system as a shared asset they want to protect and improve.
+Just as important is governance and contribution. If product teams feel like the design system team is just a strict gatekeeper that says "no" to every request, they will route around you and build their own components in secret. If instead you provide a clear, welcoming contribution process and listen closely when a component does not fit a real user need, teams start seeing the system as a shared asset they want to protect and improve.
 
 ## Call a UI kit a UI kit, and treat a design system like a product
 

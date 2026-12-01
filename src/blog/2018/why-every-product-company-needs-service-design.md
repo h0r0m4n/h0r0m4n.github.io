@@ -29,7 +29,7 @@ You cannot fix a broken frontstage experience with nicer buttons if the backstag
 
 Companies often treat Service Design as a soft, abstract exercise for agencies or public institutions. In reality, it is one of the most practical business tools a product organization can have.
 
-When frontstage and backstage are out of sync, the company bleeds money in ways that rarely show up in a single UI analytics dashboard:
+When frontstage and backstage are out of sync, the company loses a lot of money in ways that rarely show up in a single UI analytics dashboard:
 
 - Customer support teams get flooded with repetitive tickets caused by gaps between digital channels and internal operations.
 - Customers abandon onboarding or churn not because a screen was confusing, but because delivery, billing or follow-up broke their trust.

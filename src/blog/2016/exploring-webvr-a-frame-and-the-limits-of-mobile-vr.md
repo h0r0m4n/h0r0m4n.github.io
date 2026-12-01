@@ -45,6 +45,6 @@ Even the screens themselves show their limits once you put two magnifying lenses
 
 ## Still early, but heading in the right direction
 
-Despite all of those hardware and performance constraints, I am genuinely optimistic about where WebVR is going. Mobile screens are getting sharper every year, browser support for WebVR 1.0 is moving forward quickly, and tools like Mozilla's A-Frame are making spatial web experiments way simpler to build and share with a single link.
+Despite all of those hardware and performance constraints, I am really optimistic about where WebVR is going. Mobile screens are getting sharper every year, browser support for WebVR 1.0 is moving forward quickly, and tools like Mozilla's A-Frame are making spatial web experiments way simpler to build and share with a single link.
 
-VR on the web is still rough around the edges in 2016, just like early HTML5 and mobile web apps were a few years ago. Once hardware catches up and we get better at optimizing 3D performance in the browser, the web is going to be one of the most open and accessible platforms for Virtual Reality.
+VR on the web is still early and imperfect in 2016, just like early HTML5 and mobile web apps were a few years ago. Once hardware catches up and we get better at optimizing 3D performance in the browser, the web is going to be one of the most open and accessible platforms for Virtual Reality.

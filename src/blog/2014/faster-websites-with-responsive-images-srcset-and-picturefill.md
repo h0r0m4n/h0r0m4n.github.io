@@ -19,7 +19,7 @@ When people talk about web performance, they often treat it as a purely technica
 
 Not everyone visits your site from a fast office fiber connection on a brand new MacBook. Plenty of people are browsing on a slow 3G mobile signal, on a train where the connection keeps dropping, on older smartphones with limited memory, or on strict mobile data plans where every megabyte costs money.
 
-If a portfolio page or an article downloads 4 or 5 megabytes of oversized images just to show a few small thumbnails, the page feels broken for those users. Cutting image weight by 60% or 80% doesn't just make the site feel snappy on desktop, it makes the content actually reachable and usable for way more people.
+If a portfolio page or an article downloads 4 or 5 megabytes of oversized images just to show a few small thumbnails, the page feels broken for those users. Cutting image weight by 60% or 80% doesn't just make the site feel faster on desktop, it makes the content actually reachable and usable for way more people.
 
 Think about a simple hero image: a large desktop JPEG at 1800px might easily weigh around 300 KB. A properly sized 640px version of the same photo for a phone is closer to 50 KB. Multiply that across five or ten images on a single page and you are saving megabytes of bandwidth on every visit.
 

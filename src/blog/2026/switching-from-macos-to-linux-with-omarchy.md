@@ -9,15 +9,15 @@ Over the years I have used Windows, [Ubuntu](https://ubuntu.com/) and [macOS](ht
 
 This month I finally made a jump I never really expected to make: I moved my primary daily workstation over to Linux, specifically [Omarchy](https://omarchy.org/).
 
-Once again I have to blame [David Heinemeier Hansson (DHH)](https://dhh.dk/) for sending me down a rabbit hole, just like [when he wrote about leaving the cloud](/blog/why-old-school-infrastructure-still-beats-the-cloud-for-most-projects/). I jumped in fairly late compared to early adopters, starting straight with **Omarchy 4 (Quattro)** after it came out in August, and I was genuinely caught off guard by how mature, fast and stable it already feels.
+Once again I have to blame [David Heinemeier Hansson (DHH)](https://dhh.dk/) for getting me interested in this, just like [when he wrote about leaving the cloud](/blog/why-old-school-infrastructure-still-beats-the-cloud-for-most-projects/). I jumped in fairly late compared to early adopters, starting straight with **Omarchy 4 (Quattro)** after it came out in August, and I was really surprised by how mature, fast and stable it already feels.
 
 ## Built for people who love computers
 
-Omarchy is built on [Arch Linux](https://archlinux.org/) and the [Hyprland](https://hyprland.org/) tiling window manager, wrapped in a unified desktop shell and opinionated defaults. DHH talks a lot about building an operating system for people who genuinely love computers, where using your machine feels fast, intentional and fun again instead of bloated, noisy and corporate.
+Omarchy is built on [Arch Linux](https://archlinux.org/) and the [Hyprland](https://hyprland.org/) tiling window manager, wrapped in a unified desktop shell and opinionated defaults. DHH talks a lot about building an operating system for people who really love computers, where using your machine feels fast, intentional and fun again instead of bloated, noisy and corporate.
 
-Usually, trying Arch Linux means spending an entire weekend reading wikis, picking a display manager, configuring audio, tweaking scaling and fixing broken font rendering. Omarchy skips all of that pain. Installation takes minutes, drivers work out of the box, and the whole system is ridiculously snappy and stable from the very first boot.
+Usually, trying Arch Linux means spending an entire weekend reading wikis, picking a display manager, configuring audio, tweaking scaling and fixing broken font rendering. Omarchy skips all of that pain. Installation takes minutes, drivers work right away, and the whole system is super fast and stable from the first boot.
 
-What really stood out to me is that out of the box it already covers everything 95% of developers, designers and power users actually need every day. You sit down, log in, and you are immediately productive without fighting your operating system.
+What stood out to me is that by default it already covers everything 95% of developers, designers and power users actually need every day. You sit down, log in, and you are immediately productive without fighting your operating system.
 
 ## Window management you will miss everywhere else
 
@@ -35,7 +35,7 @@ Omarchy's theme system changes that completely. Switching a theme updates your e
 
 ## The plugins I use every day
 
-Omarchy 4's plugin ecosystem makes it easy to customize the desktop and top bar without maintaining fragile custom shell scripts. I like keeping my setup minimal, so right now I run a small set of plugins I genuinely use every day:
+Omarchy 4's plugin ecosystem makes it easy to customize the desktop and top bar without maintaining fragile custom shell scripts. I like keeping my setup minimal, so right now I run a small set of plugins I actually use every day:
 
 - [CPU](https://plugins.omarchy.org/plugin.html?id=dansmith888.cpu) to keep an eye on live CPU usage right in the bar.
 - [GPU](https://plugins.omarchy.org/plugin.html?id=dansmith888.gpu) for GPU stats (I prefer having CPU and GPU as separate plugins rather than one combined widget).
@@ -55,16 +55,16 @@ Having that kind of open, scriptable OS paired with your own agent completely re
 
 ## Hardware: Lenovo Legion 7a and Apple Studio Display
 
-To give Linux a fair shot instead of keeping it stuck in a half-baked dual boot I would never open, I picked up a dedicated laptop: a 15-inch [Lenovo Legion 7a](https://www.lenovo.com/) with an AMD Ryzen AI Max+ 392, 64GB of unified memory and 3TB of SSD storage.
+To give Linux a fair shot instead of keeping it in a dual boot I would rarely open, I picked up a dedicated laptop: a 15-inch [Lenovo Legion 7a](https://www.lenovo.com/) with an AMD Ryzen AI Max+ 392, 64GB of unified memory and 3TB of SSD storage.
 
 Omarchy runs on this machine like a dream. Everything from Wi-Fi and Bluetooth to power management and smooth animations works with zero drama, and having 64GB of fast unified memory makes heavy multitasking, local builds and running local tools feel completely instant.
 
-The part I was most nervous about was my desk monitor: an [Apple Studio Display](https://www.apple.com/studio-display/) (1st generation). Apple hardware on Linux has a reputation for being tricky, especially around brightness controls, cameras and audio. To my surprise, everything works properly out of the box: full 5K resolution, refresh rate, auto-brightness, the built-in webcam, the speakers, and single-cable USB-C charging for the laptop.
+The part I was most nervous about was my desk monitor: an [Apple Studio Display](https://www.apple.com/studio-display/) (1st generation). Apple hardware on Linux has a reputation for being tricky, especially around brightness controls, cameras and audio. To my surprise, everything works properly right away: full 5K resolution, refresh rate, auto-brightness, the built-in webcam, the speakers, and single-cable USB-C charging for the laptop.
 
 Plugging in one USB-C cable at my desk and watching the Studio Display light up at full 5K with audio, webcam and power all working cleanly just like on a MacBook was the exact moment I knew I could live on this setup full time.
 
 ## Why it makes me smile every day
 
-Switching your primary operating system after more than a decade on macOS is never a casual move, and I genuinely did not expect to enjoy the transition this much.
+Switching your primary operating system after more than a decade on macOS is never a casual move, and I really did not expect to enjoy the transition this much.
 
-Omarchy feels like something extraordinary happening in desktop computing right now. It brings back the feeling that your computer belongs to you, responds instantly to what you want to do, and gets better every week alongside a passionate community. I am really excited to be part of it, and it is rare for an operating system to genuinely make me smile every single day when I sit down to work.
+Omarchy feels like something extraordinary happening in desktop computing right now. It brings back the feeling that your computer belongs to you, responds instantly to what you want to do, and gets better every week alongside a passionate community. I am really excited to be part of it, and it is rare for an operating system to actually make me smile every single day when I sit down to work.

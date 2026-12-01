@@ -51,7 +51,7 @@ A simple responsive layout with a navigation bar, a feedback alert and a few con
 
 It does not need to look like the final polished product yet. The point is that in five minutes you have something alive in Chrome, Safari and on your phone. You can change the copy, add three more cards, test what happens when a headline wraps onto three lines, and immediately see how the grid behaves at 320px, 768px and 1280px.
 
-Try doing that manually in [Sketch](https://www.sketch.com/) across three breakpoints and ten screens, and you will lose half a day just nudging rectangles around.
+Try doing that manually in [Sketch](https://www.sketch.com/) across three breakpoints and ten screens, and you will lose half a day just moving boxes around.
 
 ## Where Balsamiq, InVision and Marvel fall short
 
@@ -59,7 +59,7 @@ I know a lot of designers rely on wireframing and click-through tools, and I hav
 
 Tools like [InVision](https://www.invisionapp.com/), or the new [Marvel App](https://marvelapp.com/) that lets you link screens directly from Dropbox, are definitely better than emailing a folder of numbered PNGs to a client. You can draw hotspots over static mockups and click from screen A to screen B.
 
-The problem is that they still only simulate a website. Under the hood you are still looking at flat pictures. Users cannot type into a search field, cannot open a real select menu on iOS, cannot scroll a sticky header smoothly, and cannot resize the browser to see how a responsive layout adapts. Worse, every time you want to test a small variation in copy or layout, you have to go back to Sketch or Photoshop, edit multiple artboards, export everything again and re-link the hotspots.
+The problem is that they still only simulate a website. In reality you are still just looking at static images. Users cannot type into a search field, cannot open a real select menu on iOS, cannot scroll a sticky header smoothly, and cannot resize the browser to see how a responsive layout adapts. Worse, every time you want to test a small variation in copy or layout, you have to go back to Sketch or Photoshop, edit multiple artboards, export everything again and re-link the hotspots.
 
 In HTML, you edit one template or one CSS class, refresh the browser, and the whole prototype updates.
 
@@ -75,7 +75,7 @@ Clients and stakeholders react differently too. Showing a working prototype in a
 
 ## Designers should learn basic HTML, CSS and JavaScript
 
-This brings me to something that always starts heated debates in our industry, but I genuinely believe it: web designers should learn to write basic HTML, CSS and JavaScript.
+This brings me to something that always starts heated debates in our industry, but I strongly believe it: web designers should learn to write basic HTML, CSS and JavaScript.
 
 I am not saying every designer needs to become a full-time software engineer or architect complex backend code. You do not need to write production-ready JavaScript applications from scratch.
 

@@ -66,7 +66,7 @@ Portal (user-centered structure)
 └── Account & Permissions
 ```
 
-Nothing in the visual design had to change to fix the core usability problem. Changing the underlying information model turned a frustrating scavenger hunt into a predictable place where everything related to a contract lives together.
+Nothing in the visual design had to change to fix the core usability problem. Changing the underlying information model turned a confusing search across menus into a predictable place where everything related to a contract lives together.
 
 ## Example 2: Multi-faceted technical catalogs
 
@@ -95,13 +95,13 @@ Now browsing, filtering and search all work on the same underlying taxonomy. Use
 
 Even a solid structure falls apart when the labeling system is sloppy.
 
-I have audited complex dashboards where the navigation had "Settings", "Preferences", "Configuration" and "Account" all at the same time. Nobody on the team could even explain the difference between them without clicking through every screen. The same happens when marketing invents clever names for core features (calling a basic document archive "Knowledge Universe" or renaming "Invoices" to "Financial Hub"). Users do not want clever labels; they want boring, unmistakable words that match the terms already in their head.
+I have audited complex dashboards where the navigation had "Settings", "Preferences", "Configuration" and "Account" all at the same time. Nobody on the team could even explain the difference between them without clicking through every screen. The same happens when marketing invents clever names for core features (calling a basic document archive "Knowledge Universe" or renaming "Invoices" to "Financial Hub"). Users do not want clever labels; they want simple, clear words that match what they already expect.
 
 URL structure is part of IA too, even though almost nobody talks about it anymore. Compare `/accounts/acme/contracts/2021/` with `/app/view.do?id=9842&tab=3`. A clean, predictable URL acts as an extra breadcrumb, tells users where they sit in the hierarchy, and stays understandable when someone pastes it into an email or Slack message.
 
 ## Old-school UX methods that still work
 
-The reason IA gets skipped so often is that doing it properly feels slow and unglamorous. You do not get flashy mockups to show off in a design review at the end of week one.
+The reason IA gets skipped so often is that doing it properly feels slow and less visible. You do not get shiny screens to show off in a design review at the end of week one.
 
 Instead, you do classic, old-school UX work.
 

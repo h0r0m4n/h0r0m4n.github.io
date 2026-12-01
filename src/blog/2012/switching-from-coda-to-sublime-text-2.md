@@ -13,7 +13,7 @@ That one week turned into a permanent switch. Sublime Text 2 is now my editor of
 
 ## Speed and staying on the keyboard
 
-The first thing you notice about Sublime Text 2 is how ridiculously fast it is. It opens instantly, handles huge files without stuttering, and gets completely out of your way with a clean, dark interface and that tiny minimap on the right.
+The first thing you notice about Sublime Text 2 is how fast it is. It opens instantly, handles huge files without stuttering, and gets completely out of your way with a clean, dark interface and that tiny minimap on the right.
 
 Even more than raw speed, it changed how I move around a project. With Goto Anything (`Cmd+P`) I can type a few letters of any filename and jump straight to it, or add `@` to jump to a specific CSS selector or PHP function inside that file. The Command Palette (`Cmd+Shift+P`) puts almost every editor action a couple of keystrokes away, so my hands barely have to leave the keyboard.
 
@@ -27,15 +27,15 @@ It sounds like a small trick until you try to edit code in another editor withou
 
 ## Package Control and my favorite plugins
 
-Out of the box, Sublime Text 2 is intentionally minimal, which is why it stays so fast. What really makes it work for daily projects is installing [Package Control](https://wbond.net/sublime_packages/package_control) by Will Bond. Instead of manually downloading plugin folders from GitHub, Package Control lets you search, install and keep plugins updated right from the Command Palette.
+By default, Sublime Text 2 is very minimal, which is why it stays so fast. What really makes it work for daily projects is installing [Package Control](https://wbond.net/sublime_packages/package_control) by Will Bond. Instead of manually downloading plugin folders from GitHub, Package Control lets you search, install and keep plugins updated right from the Command Palette.
 
 I try not to overload my setup with fifty extensions, so these are the few plugins I install first on any machine.
 
 ### SideBarEnhancements
 
-One of the few rough edges in default Sublime Text 2 is the sidebar. Out of the box you only get very basic actions like New File, Rename and Delete, which felt like a big downgrade coming from Coda.
+One of the few rough edges in default Sublime Text 2 is the sidebar. By default you only get very basic actions like New File, Rename and Delete, which felt like a big downgrade coming from Coda.
 
-[SideBarEnhancements](https://github.com/titoBouzout/SideBarEnhancements) fixes that completely. It adds all the everyday file operations you expect: Duplicate, Move, Copy Path, Open in Browser, Reveal in Finder and Move to Trash. It really feels like something that should be built into the editor out of the box.
+[SideBarEnhancements](https://github.com/titoBouzout/SideBarEnhancements) fixes that completely. It adds all the everyday file operations you expect: Duplicate, Move, Copy Path, Open in Browser, Reveal in Finder and Move to Trash. It really feels like something that should already be built into the editor.
 
 ### Emmet (formerly Zen Coding)
 
@@ -60,7 +60,7 @@ And Emmet instantly expands it into clean markup:
 </nav>
 ```
 
-It works for CSS properties too (`m10-20` becomes `margin: 10px 20px;`, `fz14` becomes `font-size: 14px;`), and when you combine Emmet with Sublime's multiple cursors, writing front-end code gets ridiculously fast.
+It works for CSS properties too (`m10-20` becomes `margin: 10px 20px;`, `fz14` becomes `font-size: 14px;`), and when you combine Emmet with Sublime's multiple cursors, writing front-end code becomes much faster.
 
 ### A couple of small extras
 

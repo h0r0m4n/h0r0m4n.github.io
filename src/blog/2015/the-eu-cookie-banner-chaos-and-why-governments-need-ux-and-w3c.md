@@ -5,7 +5,7 @@ category: Accessibility
 date: 2015-06-18
 ---
 
-Try browsing European websites over the last couple of weeks, especially since the June 2 enforcement deadline in Italy under the [EU ePrivacy Directive (2009/136/EC)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0136). Before you can read a headline, look up a phone number or open a menu, almost every single site hits you in the face with a giant cookie banner.
+Try browsing European websites over the last couple of weeks, especially since the June 2 enforcement deadline in Italy under the [EU ePrivacy Directive (2009/136/EC)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0136). Before you can read a headline, look up a phone number or open a menu, almost every single site blocks the screen with a giant cookie banner.
 
 Protecting people's privacy online is a completely valid goal. The problem is not the intention behind the law. The problem is what happens when governments write rules for the web with zero UX designers, zero accessibility experts and zero collaboration with the [W3C](https://www.w3.org/).
 

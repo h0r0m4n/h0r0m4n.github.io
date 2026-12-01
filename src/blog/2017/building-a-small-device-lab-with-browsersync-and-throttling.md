@@ -7,7 +7,7 @@ date: 2017-06-15
 
 Almost every design and development team I meet tests their website the exact same way: on a fast MacBook Pro, inside Chrome's responsive viewport mode, and maybe once on a brand new iPhone 7 or Galaxy S8 connected to fast office Wi-Fi.
 
-Everything looks smooth, animations run at 60fps, and pages load in half a second. Then the site goes live and real users start complaining that scrolling feels janky, forms lag when typing, and the homepage takes eight seconds to appear on a train.
+Everything looks smooth, animations run at 60fps, and pages load in half a second. Then the site goes live and real users start complaining that scrolling is not smooth, forms lag when typing, and the homepage takes eight seconds to appear on a train.
 
 That gap is why I strongly believe every web team (and even solo freelancers) should invest in a small physical **device lab**, and pair it with [Browsersync](https://www.browsersync.io/) and network throttling.
 
@@ -70,9 +70,9 @@ Even if you only own one phone right now, you still have zero excuse for testing
 
 People often ask why bother keeping physical phones on a desk when you can just pay for a cloud testing service like [BrowserStack](https://www.browserstack.com/).
 
-BrowserStack is genuinely useful when you need to check a quick layout bug on an obscure Windows browser or an older Safari version you do not own. For testing real mobile usability though, streaming a remote device inside a browser window does not replace holding the phone in your hand.
+BrowserStack is very useful when you need to check a quick layout bug on an obscure Windows browser or an older Safari version you do not own. For testing real mobile usability though, streaming a remote device inside a browser window does not replace holding the phone in your hand.
 
-First, there is always video and input latency over the network, so scrolling and tapping feel sluggish even when the actual website is fast, making it hard to tell whether a laggy animation is your code or the remote stream. Second, clicking a virtual phone screen with a desktop mouse hides everything about physical ergonomics: you never feel how awkward a top-left button is to reach with one thumb, or how tight two links sit next to each other on a small touch screen.
+First, there is always video and input latency over the network, so scrolling and tapping feel delayed even when the actual website is fast, making it hard to tell whether a laggy animation is your code or the remote stream. Second, clicking a virtual phone screen with a desktop mouse hides everything about physical ergonomics: you never feel how awkward a top-left button is to reach with one thumb, or how tight two links sit next to each other on a small touch screen.
 
 Just as important are real-world physical conditions. Holding a cheap phone in your hands lets you see your product with your own eyes under harsh office lighting, outdoors in sunlight, with screen glare, on low brightness or on a budget LCD display with weak contrast. Those details expose thin fonts and low-contrast grays in seconds in a way a calibrated MacBook screen running BrowserStack never will.
 
@@ -80,4 +80,4 @@ Just as important are real-world physical conditions. Holding a cheap phone in y
 
 We spend a lot of time talking about visual polish, animations and new front-end frameworks, yet one of the most crucial parts of good user experience is simply making sure a product loads fast and reacts smoothly when a real person taps and scrolls on an average phone.
 
-Setting up a small, cheap device lab with Browsersync and making 3G/CPU throttling part of your regular workflow changes how you design and code. Once you watch your own site choke on a €100 Android phone over a throttled 3G connection, you start caring about clean markup, lean JavaScript and real performance in a way a fast MacBook will never teach you.
+Setting up a small, cheap device lab with Browsersync and making 3G/CPU throttling part of your regular workflow changes how you design and code. Once you watch your own site struggle on a €100 Android phone over a throttled 3G connection, you start caring about clean markup, lean JavaScript and real performance in a way a fast MacBook will never teach you.

@@ -19,7 +19,7 @@ As DHH points out so clearly, "the cloud" is mostly just a nicer name for rentin
 
 Calling an in-house setup or a well-configured server "old school" misses the point completely. Boring, predictable infrastructure that you actually own and understand is often way more cost-effective, runs reliably for years without surprise monthly bills, and does not collapse just because a major AWS region has a bad afternoon.
 
-Sure, the cloud makes total sense at the two extremes DHH mentions: tiny side projects where a managed platform like [Heroku](https://www.heroku.com/) or [Render](https://render.com/) saves you time on day one, or sudden viral traffic spikes where you genuinely do not know if you need ten servers or a hundred next week. Most businesses and web products though do not live at either extreme. They have steady, predictable traffic and a clear idea of what they need.
+Sure, the cloud makes total sense at the two extremes DHH mentions: tiny side projects where a managed platform like [Heroku](https://www.heroku.com/) or [Render](https://render.com/) saves you time on day one, or sudden viral traffic spikes where you really do not know if you need ten servers or a hundred next week. Most businesses and web products though do not live at either extreme. They have steady, predictable traffic and a clear idea of what they need.
 
 ## A whole generation trained to default to AWS
 
@@ -37,4 +37,4 @@ Again, I am not pretending to be an infrastructure guru who can architect a glob
 
 We have seen this cycle before in design and front-end too, where heavy tools and trendy stacks become mandatory just because everybody talks about them, until people pause and realize a simpler approach actually works better.
 
-I am really glad DHH and 37signals are speaking up publicly and putting real numbers behind it. The cloud is a useful tool when you genuinely need elasticity, not a law of nature. Giving "old school" in-house solutions a fair look again makes much more sense for budgets and teams, and it is healthier for an open, decentralized web too.
+I am really glad DHH and 37signals are speaking up publicly and putting real numbers behind it. The cloud is a useful tool when you really need elasticity, not a law of nature. Giving "old school" in-house solutions a fair look again makes much more sense for budgets and teams, and it is healthier for an open, decentralized web too.

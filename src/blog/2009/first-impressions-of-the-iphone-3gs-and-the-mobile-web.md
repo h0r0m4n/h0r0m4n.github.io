@@ -11,7 +11,7 @@ Until recently a phone was just for calls, SMS and maybe checking emails when yo
 
 ## Skype and Maps on the go
 
-Two apps in particular surprised me right away because they are genuinely useful in daily life.
+Two apps in particular surprised me right away because they are actually useful in daily life.
 
 The first one is [Skype](https://www.skype.com/). I started using it for work when I am away from the computer, replying to chat messages on the go and even taking calls whenever I am on Wi-Fi. Several of my colleagues were honestly surprised that I could reply to messages and jump on calls while outside the office.
 

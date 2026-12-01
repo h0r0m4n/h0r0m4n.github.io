@@ -5,13 +5,13 @@ category: Tools
 date: 2012-06-14
 ---
 
-If you have ever copied an article from Microsoft Word and pasted it into a web CMS, you already know the mess that comes out on the other side. Empty `<span>` tags, inline `style="font-family: Calibri"` rules, broken line breaks and random `<div>` wrappers everywhere. Even web WYSIWYG editors like [TinyMCE](https://www.tinymce.com/) hide what is really happening under the hood until something breaks in the layout and you have to switch to the HTML tab to clean it up by hand.
+If you have ever copied an article from Microsoft Word and pasted it into a web CMS, you already know the mess that comes out on the other side. Empty `<span>` tags, inline `style="font-family: Calibri"` rules, broken line breaks and random `<div>` wrappers everywhere. Even web WYSIWYG editors like [TinyMCE](https://www.tinymce.com/) hide the real HTML markup until something breaks in the layout and you have to switch to the HTML tab to clean it up by hand.
 
 Over the last few months I stopped writing drafts in Word and WYSIWYG boxes and moved almost everything to [Markdown](https://daringfireball.net/projects/markdown/).
 
 ## Full control over your text and clean HTML
 
-Markdown was created by [John Gruber](https://daringfireball.net/) back in 2004, and the idea is dead simple: you write in plain text using a few easy-to-read symbols, and a parser converts it into clean, standard HTML.
+Markdown was created by [John Gruber](https://daringfireball.net/) back in 2004, and the idea is very simple: you write in plain text using a few easy-to-read symbols, and a parser converts it into clean, standard HTML.
 
 What I like most about it is that you stay in complete control of your data. There is no proprietary `.docx` container, no hidden formatting that breaks when you move a paragraph, and no mystery markup behind a toolbar button. Every heading, link or list is right there in plain sight, and because it is just a `.txt` or `.md` file, you will still be able to open and read it twenty years from now on any computer.
 
@@ -78,4 +78,4 @@ When you open Word or Pages, half the screen is covered in ribbons, font dropdow
 
 iA Writer strips all of that away. You get a single clean page, one fixed monospace font, zero settings to tweak, and built-in Markdown preview and HTML export. My favorite part is Focus Mode, which fades out the rest of the document and highlights only the sentence you are typing right now. With the Mac app and the updated iPhone and iPad versions syncing over iCloud, I can start an article on my laptop and finish editing it on the train without fighting formatting menus.
 
-Writing in plain text feels a bit strange for the first couple of days if you are used to seeing formatted pages as you type. Once you get used to it though, having clean markup, portable files and zero distractions while you write is hard to beat.
+Writing in plain text feels a bit strange for the first couple of days if you are used to seeing formatted pages as you type. Once you get used to it though, having clean markup, portable files and zero distractions while you write makes a big difference.

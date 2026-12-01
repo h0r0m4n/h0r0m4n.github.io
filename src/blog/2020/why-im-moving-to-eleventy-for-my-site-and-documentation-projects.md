@@ -48,6 +48,6 @@ With Eleventy, content authors still write clean Markdown files, while `_data/` 
 
 Just like my old Jekyll setup, everything I build with Eleventy still deploys straight to [GitHub Pages](https://pages.github.com/).
 
-With [GitHub Actions](https://github.com/features/actions) now handling the build step automatically on every push and free HTTPS working out of the box on custom domains, hosting static sites on GitHub Pages is even better than it was in 2014. There is no server to patch, no monthly hosting fee for static content, and the entire source lives cleanly in one Git repository.
+With [GitHub Actions](https://github.com/features/actions) now handling the build step automatically on every push and free HTTPS working automatically on custom domains, hosting static sites on GitHub Pages is even better than it was in 2014. There is no server to patch, no monthly hosting fee for static content, and the entire source lives cleanly in one Git repository.
 
-Moving from Jekyll to Eleventy feels like keeping everything I loved about static sites while dropping the Ruby friction and gaining full flexibility. Whether it is my own site or a heavily customized documentation portal, having 100% control over the final code and shipping fast static HTML is hard to beat.
+Moving from Jekyll to Eleventy feels like keeping everything I loved about static sites while dropping the Ruby friction and gaining full flexibility. Whether it is my own site or a heavily customized documentation portal, having 100% control over the final code and shipping fast static HTML is the best setup I have used.

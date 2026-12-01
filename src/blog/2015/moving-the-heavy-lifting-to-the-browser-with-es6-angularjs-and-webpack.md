@@ -11,7 +11,7 @@ That model still works great for blogs and content sites. Lately though, as web 
 
 ## Why letting the browser do more work makes sense
 
-Think about a typical product catalog or dashboard built the traditional PHP way. The user clicks a category filter, sorts by price, or moves to page two. Each action sends a request back to the PHP server, runs a query, renders the whole header, sidebar, footer and grid from scratch, and forces a full browser reload. Even on a fast server, that constant round-trip makes the interface feel sluggish, and the server ends up burning CPU cycles rendering the exact same layout chrome over and over for every visitor.
+Think about a typical product catalog or dashboard built the traditional PHP way. The user clicks a category filter, sorts by price, or moves to page two. Each action sends a request back to the PHP server, runs a query, renders the whole header, sidebar, footer and grid from scratch, and forces a full browser reload. Even on a fast server, that constant round-trip makes the interface feel slow, and the server ends up burning CPU cycles rendering the exact same layout chrome over and over for every visitor.
 
 When you move that heavy lifting to client-side JavaScript, the division of labor becomes much cleaner. PHP (or whatever back-end you use) stops worrying about HTML markup and just returns lightweight [JSON](https://www.json.org/) data from a simple API endpoint.
 
@@ -19,7 +19,7 @@ Once the browser has that data, JavaScript handles filtering, sorting, searching
 
 ## Writing cleaner client-side code with AngularJS and ES6
 
-Over the last couple of years [AngularJS](https://angularjs.org/) became my go-to framework for structuring these client-side interfaces. Having two-way data binding, reusable directives, services and client-side routing made it way easier to keep complex front-end apps organized instead of ending up with a giant tangle of jQuery callbacks.
+Over the last couple of years [AngularJS](https://angularjs.org/) became my go-to framework for structuring these client-side interfaces. Having two-way data binding, reusable directives, services and client-side routing made it way easier to keep complex front-end apps organized instead of ending up with a messy pile of jQuery callbacks.
 
 What really changed my day-to-day JavaScript this year though is [ECMAScript 2015 (ES6)](http://www.ecma-international.org/ecma-262/6.0/), which was officially finalized in June. Features like `const` and `let`, arrow functions, template literals, classes and native `import`/`export` modules finally make JavaScript feel like a real, clean language for large front-end codebases.
 

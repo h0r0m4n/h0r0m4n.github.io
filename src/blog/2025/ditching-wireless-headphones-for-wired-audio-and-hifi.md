@@ -7,7 +7,7 @@ date: 2025-12-14
 
 2025 turned out to be the year I completely changed how I listen to music, and it started with a pair of dead headphones.
 
-My [AirPods Max](https://www.apple.com/airpods-max/) (USB-C) broke barely over a year after I bought them, killed by the well-known condensation issue that builds up inside the aluminum ear cups. That was the final straw. I sat down and actually counted how many Apple headphones I had owned over the last seven years: the first-generation AirPods, then AirPods Pro, then AirPods Pro 2, plus replacements along the way.
+My [AirPods Max](https://www.apple.com/airpods-max/) (USB-C) broke barely over a year after I bought them, killed by the well-known condensation issue that builds up inside the aluminum ear cups. At that point I had enough. I sat down and counted how many Apple headphones I had owned over the last seven years: the first-generation AirPods, then AirPods Pro, then AirPods Pro 2, plus replacements along the way.
 
 Five pairs of headphones in seven years. Every single one of them eventually died because of a hardware defect or a tiny glued-in battery that cannot be replaced.
 
@@ -19,7 +19,7 @@ For my desk setup I picked up the [beyerdynamic DT 1770 PRO MKII](https://global
 
 They cost less than a pair of AirPods Max, they are built out of proper serviceable parts you can actually replace years from now, there is no battery inside to degrade, and they sound ten times better. The detail, separation and punch you get from real studio drivers over a cable makes Bluetooth compression immediately obvious the second you switch back.
 
-To drive them properly at my desk, I paired them with a [FiiO K7](https://www.fiio.com/k7) desktop DAC and headphone amplifier. It is a clean, solid unit with plenty of power, a physical volume knob that feels great to turn, and zero software bloat. Once you have a proper DAC and wired studio headphones on your desk, going back to wireless over-ears feels like listening through a pillow.
+To drive them properly at my desk, I paired them with a [FiiO K7](https://www.fiio.com/k7) desktop DAC and headphone amplifier. It is a clean, solid unit with plenty of power, a physical volume knob that feels great to turn, and zero software bloat. Once you have a proper DAC and wired studio headphones on your desk, going back to wireless over-ears sounds noticeably flat and muffled.
 
 ## On the go with USB-C IEMs
 

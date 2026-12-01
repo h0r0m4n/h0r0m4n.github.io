@@ -19,7 +19,7 @@ For a site like mine, the difference is immediate:
 - There is no admin login to brute-force, no WordPress plugins to patch every week and no MySQL server to crash if a post gets a spike in traffic.
 - All my articles stay as portable [Markdown](/blog/why-i-switched-to-markdown-and-ia-writer/) files that I can write in [iA Writer](https://ia.net/writer) or [Sublime Text](https://www.sublimetext.com/) and track in [Git](https://git-scm.com/).
 
-With Jekyll 2.0 coming out back in May, it even added native [Sass](https://sass-lang.com/) support out of the box, which means I can keep using my indented `.sass` files without setting up an extra build step just to compile CSS.
+With Jekyll 2.0 coming out back in May, it even added native [Sass](https://sass-lang.com/) support directly, which means I can keep using my indented `.sass` files without setting up an extra build step just to compile CSS.
 
 ## A clean folder structure with Markdown and Liquid
 

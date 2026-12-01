@@ -122,4 +122,4 @@ if ( $summary ) {
 ?>
 ```
 
-It makes the admin experience way less intimidating for clients, because they don't have to worry about breaking anything, and at the same time it keeps the front-end HTML clean and predictable. Between Custom Post Types in WordPress 3.0 and ACF, WordPress finally feels like a real CMS I am genuinely happy to build on.
+It makes the admin experience way less intimidating for clients, because they don't have to worry about breaking anything, and at the same time it keeps the front-end HTML clean and predictable. Between Custom Post Types in WordPress 3.0 and ACF, WordPress finally feels like a real CMS I am happy to build on.
