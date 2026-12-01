@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Why Brad Frost&#39;s Atomic Design methodology and Pattern Lab matter for scalable products, multi-disciplinary teams, cleaner QA and ending duplicated UI patterns.">
+<meta name="keywords" content="Roman, Horokhovatskyy, @horoman, @h0r0m4n, Product Design, Design Strategy, Interaction Design, User Interface Design, User Experience Design, Design Systems, AI">
+<meta name="author" content="Roman Horokhovatskyy">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="horoman.com">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="pinterest-rich-pin" content="false">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@h0r0m4n">
+<meta name="twitter:creator" content="@h0r0m4n">
+<meta name="twitter:title" content="Atomic Design, Pattern Lab and why we need to think in systems — Roman Horokhovatskyy">
+<meta name="twitter:description" content="Why Brad Frost&#39;s Atomic Design methodology and Pattern Lab matter for scalable products, multi-disciplinary teams, cleaner QA and ending duplicated UI patterns.">
+<meta name="twitter:url" content="https://horoman.com/blog/atomic-design-pattern-lab-and-thinking-in-systems/">
+<meta name="twitter:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Atomic Design, Pattern Lab and why we need to think in systems — Roman Horokhovatskyy">
+<meta property="og:description" content="Why Brad Frost&#39;s Atomic Design methodology and Pattern Lab matter for scalable products, multi-disciplinary teams, cleaner QA and ending duplicated UI patterns.">
+<meta property="og:url" content="https://horoman.com/blog/atomic-design-pattern-lab-and-thinking-in-systems/">
+<meta property="og:site_name" content="Roman Horokhovatskyy">
+<meta property="og:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roman Horokhovatskyy">
+
+<meta property="article:published_time" content="2013-12-16">
+<meta property="article:author" content="Roman Horokhovatskyy">
+<meta property="article:section" content="Design">
+
+
+<title>Atomic Design, Pattern Lab and why we need to think in systems — Roman Horokhovatskyy</title>
+
+<link rel="canonical" href="https://horoman.com/blog/atomic-design-pattern-lab-and-thinking-in-systems/">
+<link rel="alternate" type="application/rss+xml" title="Roman Horokhovatskyy — Blog" href="https://horoman.com/feed.xml">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://horoman.com/llms.txt">
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Atomic Design, Pattern Lab and why we need to think in systems",
+    "description": "Why Brad Frost's Atomic Design methodology and Pattern Lab matter for scalable products, multi-disciplinary teams, cleaner QA and ending duplicated UI patterns.",
+    "image": "https://horoman.com/static/preview.jpg",
+    "inLanguage": "en",
+    "datePublished": "2013-12-16",
+    "author": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "articleSection": "Design",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://horoman.com/blog/atomic-design-pattern-lab-and-thinking-in-systems/"
+    }
+}
+</script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="https://horoman.com/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://horoman.com/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://horoman.com/favicon-16x16.png">
+<link rel="manifest" href="https://horoman.com/site.webmanifest">
+<link rel="mask-icon" href="https://horoman.com/safari-pinned-tab.svg" color="#fff">
+
+<link rel="preload" href="/static/fonts/colfax-web-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/klavika-web-display-black.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/css/style.css?v=13.0">
+
+
+    <link rel="stylesheet" href="/css/fancybox.css?v=13.0">
+
+
+
+    <link rel="stylesheet" href="/css/carousel.css?v=13.0">
+
+
+
+
+
+    <style>
+        :root {
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        }
+    </style>
+
+
+
+    </head>
+    <body data-pwd-hash="Mzc2MzAx" data-page-type="blog" data-site-url="https://horoman.com">
+        <div id="top"></div>
+        <header id="intro" class="t__section intro">
+    <div class="t__container">
+        
+        
+            <div class="intro__logo">
+                <a href="/" rel="home">
+                    <span class="t__vh">Roman Horokhovatskyy — Home</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+                </a>
+            </div>
+        
+        <nav class="intro__nav">
+            <ul>
+                <li>
+                    <a href="/blog/" class="intro__nav-link intro__nav-link--active">Blog</a>
+                </li>
+                <li>
+                    <a href="/case-studies/" data-protected="true" rel="nofollow" class="intro__nav-link ">Case studies</a>
+                    <span>&</span>
+                    <a href="/projects/" class="intro__nav-link ">
+                        Projects</a>
+                </li>
+                <li>
+                    <a href="/about/" class="intro__nav-link ">About me</a>
+                </li>
+                <li>
+                    <a href="#contact" class="intro__nav-link">Get in touch</a>
+                </li>
+            </ul>
+        </nav>
+        
+    </div>
+</header>
+<main>
+    <article class="post">
+        <header id="work-heading" class="t__section post__heading">
+            <div class="t__container">
+                
+                    <strong>Design</strong>
+                
+                <h1>Atomic Design, Pattern Lab and why we need to think in systems</h1>
+                
+                    <p class="t__lead">Why Brad Frost&#39;s Atomic Design methodology and Pattern Lab matter for scalable products, multi-disciplinary teams, cleaner QA and ending duplicated UI patterns.</p>
+                
+            </div>
+        </header>
+        
+    <section id="work-meta" class="t__section post-meta" aria-label="Article details">
+        <div class="t__container">
+            <div class="post-meta__grid">
+                <div id="post-date">
+                    <h2 class="h6">Published</h2>
+                    <p><time datetime="2013-12-16">December 16, 2013</time></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <div id="work-content" class="t__section post__content">
+            <div class="t__container">
+                <p>Since <a href="https://bradfrost.com/">Brad Frost</a> published his post on <a href="https://bradfrost.com/blog/post/atomic-web-design/">Atomic Design</a> back in June, the idea has been stuck in my head. It takes the exact modular mindset from OOCSS, SMACSS, Bootstrap and <a href="/blog/rapid-prototyping-in-html-and-why-static-mockups-fall-short/">rapid HTML prototyping</a> and gives it a clear, practical structure.</p>
+<p>The more I work on larger web applications, the more convinced I am that this systemic way of thinking is not just a trendy design metaphor. For medium and large companies, it is really the only sustainable way forward.</p>
+<h2>Breaking interfaces down like LEGO bricks</h2>
+<p>If you have not read Brad's post yet, the idea is inspired by chemistry. Instead of designing whole pages from top to bottom, you break an interface down into five levels, starting from the smallest parts and combining them up into full screens.</p>
+<p>At the base you have atoms, which are the smallest HTML building blocks like a label, an input field, a button, a heading, a color swatch or a font style. On their own they do not do much, just like single LEGO bricks. Combine a few atoms together and you get molecules, small functional units such as a search form made of a label, a text input and a submit button.</p>
+<p>Put molecules and atoms together and you get organisms, distinct sections of an interface like a site header containing a logo, a primary navigation menu and that search form. Templates then arrange those organisms into a page-level layout structure using placeholder content, and finally pages are real instances of templates filled with real copy, real images and real data, where you test whether the system actually holds up.</p>
+<p>I like to explain this to clients and teams as a box of LEGO bricks with a clear set of rules and patterns. You do not sculpt a brand new piece of plastic every time you want to build a house or a car. You combine the same reliable bricks in predictable ways, and when you do need a new piece, you design it so it clicks cleanly with everything else in the box.</p>
+<h2>Why Pattern Lab makes it real</h2>
+<p>A lot of people talk about style guides, and usually what happens is someone creates a nice PDF or a static <a href="https://www.sketch.com/">Sketch</a> document at the start of a project, puts it in a shared folder, and two months later nobody opens it again because the live product has already moved on.</p>
+<p>That is why <a href="https://patternlab.io/">Pattern Lab</a>, the open-source tool Brad Frost built together with <a href="https://dmolsen.com/">Dave Olsen</a>, is so important. Instead of being a static document sitting on the side, Pattern Lab is a living front-end environment built with PHP and <a href="https://mustache.github.io/">Mustache</a> templates.</p>
+<p>Because it uses Mustache partials and JSON data, your atoms actually live inside your molecules, which actually live inside your organisms and templates. If you update a button atom or change the spacing inside a card molecule, that change automatically flows through every organism, template and page that uses it. It even includes Brad's <a href="https://bradfrost.com/demo/ish/">ish.</a> viewport resizer right in the toolbar, so you can test every single pattern at random screen widths instead of just checking one desktop width and one iPhone width.</p>
+<p>Seeing your whole interface broken down in a real browser like this changes how you design. You stop making one-off visual decisions for a single page and start asking: &quot;Does this pattern belong in our system, and how will it behave everywhere else?&quot;</p>
+<h2>Scaling across teams of designers and developers</h2>
+<p>When you are a solo designer building a five-page brochure site, you can probably keep the whole interface in your head. The moment you have a team with three designers and six developers working on a growing product, keeping things in your head falls apart fast.</p>
+<p>I have seen the exact same thing happen in medium and large companies over and over again. One developer builds a modal window for the account settings page. Two months later, another developer needs a confirmation dialog on the checkout flow, does not know the first modal exists (or cannot easily reuse its CSS), and writes a brand new one from scratch. Meanwhile, a designer working on a new marketing landing page creates a slightly different button radius and a third shade of blue.</p>
+<p>Before anyone notices, the codebase has four different dropdowns, six card styles that are 90% identical, and thousands of lines of custom CSS fighting each other.</p>
+<p>A shared atomic pattern library solves this at the root. Both designers and developers look at the exact same living catalog of components and speak the same language. When a new feature comes in, the first step is checking what molecules and organisms we already have, not reinventing them.</p>
+<h2>Better QA, easier maintenance and fewer bugs</h2>
+<p>This systemic mindset really pays off once the product is in production and needs to be maintained over years.</p>
+<p>Think about QA testing. If your site has ten custom-coded forms scattered across ten different templates, your QA team has to test every single one of them across browsers and devices every time something changes, and fixing a bug in one place leaves the other nine broken.</p>
+<p>When those ten forms are all built from the same tested input atoms and form molecules, you fix a bug or an accessibility issue once and every screen that uses that pattern gets the fix automatically. Your QA surface shrinks, the number of weird visual regressions drops, and onboarding a new developer or designer onto the project becomes way faster because the rules are right there in front of them.</p>
+<p>The same applies to complexity. Whether you are designing a simple notification banner or a massive enterprise dashboard with filters, tables, sidebars and charts, breaking the problem down into small, predictable pieces keeps the whole system under control.</p>
+<h2>The only real way for medium and large products</h2>
+<p>Small agencies and solo freelancers can get away with crafting custom one-off pages for a while, though even on smaller projects thinking in patterns saves a ton of time.</p>
+<p>For medium and large companies building real digital products that have to grow, evolve and stay consistent across multiple teams, I really believe an atomic, systemic approach is the only solution that holds up over time. Designing pages one by one simply does not scale anymore. Designing systems of reusable parts does.</p>
+
+            </div>
+        </div>
+        
+
+
+<nav id="work-pagination" class="t__section" aria-label="Read next">
+    <div class="t__container">
+        <h2 class="h1">Read next</h2>
+        <ul class="t__grid t__grid--pagination">
+            <li class="t__grid__item">
+                <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                    <header class="t__card__header">
+                        <h3 class="t__card__title h4">
+                            <a class="t__card__link" data-public="true" href="/blog/rapid-prototyping-in-html-and-why-static-mockups-fall-short/" rel="bookmark">Rapid prototyping in HTML and why static mockups fall short</a>
+                        </h3>
+                        
+                            <p class="t__card__client">Design</p>
+                        
+                        
+                            <ul class="t__stats">
+                                <li><time datetime="2013-11-26">November 26, 2013</time></li>
+                            </ul>
+                        
+                    </header>
+                </article>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+        <div id="contact" class="contact t__section">
+    <div class="t__container">
+        <h2 class="contact__title h3">Get in touch</h2>
+        <p>If you want to chat about Embedded Development, Design Systems, or just say hello, feel free to reach out. I speak English, Italian, Ukrainian, and Russian, and I'm always open to a conversation.</p>
+        <a class="button t__hover t__hover--1" href="mailto:roman.horokhovatskyy@gmail.com" title="Write me an e-mail">E-mail</a>
+        <a class="button button--secondary t__hover t__hover--1" href="https://linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow"  target="_blank" title="Open my LinkedIn profile">LinkedIn</a>
+    </div>
+</div>
+
+    </article>
+</main>
+
+        <footer id="footer" class="footer">
+    <div class="t__container">
+        <h2 class="footer__title h4 t__typedivider">Find me on the internet</h2>
+        
+        <ul class="footer__social t__inline">
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://x.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="X">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M13.812 10.316 21.825 1h-1.899l-6.958 8.089L7.41 1H1l8.404 12.231L1 23h1.9l7.348-8.542L16.117 23h6.41l-8.716-12.684Zm-2.602 3.023-.851-1.218L3.583 2.43H6.5l5.468 7.82.852 1.219 7.107 10.166H17.01l-5.8-8.296Z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://www.linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M20.4 20.5H17v-5.6c0-1.3 0-3-1.9-3-1.8 0-2 1.4-2 2.9v5.7H9.3V9h3.4v1.6c.5-1 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3zm-15-13a2 2 0 01-2.1-2.1 2 2 0 112 2zm1.7 13H3.6V9H7v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://dribbble.com/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="Dribbble">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 24a12 12 0 110-24 12 12 0 010 24zm10.1-10.4a15 15 0 00-6.4-.4c1.4 3.7 2 6.7 2 7.3a10.3 10.3 0 004.4-6.9zM16 21.4c-.1-.8-.7-4-2.2-7.7a14 14 0 00-8 6.4 10.2 10.2 0 006.2 2.2c1.4 0 2.8-.3 4-.8zM4.4 19a16.3 16.3 0 018.7-7l-.8-1.7c-5.1 1.6-10 1.5-10.5 1.5v.3c0 2.6 1 5 2.6 6.9zM2 9.9c.4 0 4.6 0 9.4-1.2a65.5 65.5 0 00-3.8-6A10.3 10.3 0 002 10zm7.6-7.8c.3.3 2.1 2.9 3.8 6 3.7-1.4 5.2-3.5 5.4-3.8A10.2 10.2 0 0012 1.8c-.8 0-1.6 0-2.4.2zm10.3 3.4c-.2.3-1.9 2.5-5.7 4l.7 1.6.2.5a24 24 0 017.2.3c0-2.4-1-4.6-2.4-6.4z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://github.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/>
+</svg>
+                    </a>
+                </li>
+            
+        </ul>
+        
+        <p>© 2008–2026 Roman Horokhovatskyy. All rights reserved, including those of their respective owners. <a href="#top">Back to top ↑</a></p>
+        <div class="footer__logo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+        </div>
+    </div>
+</footer>
+
+        <div id="modal">
+    <div id="modal-container">
+        <button id="modal-close" title="Close modal">
+            <span class="t__vh">Close</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+</svg>
+        </button>
+        <h4>This work is protected by <abbr title="Non-disclosure agreement">NDA</abbr>s</h4>
+        <p>Please enter the password to proceed.</p>
+        <input id="modal-password" name="password" type="password" placeholder="Password" aria-label="Password" inputmode="numeric" pattern="[0-9]" autocomplete="current-password" minlength="6" maxlength="6" required>
+        <button id="modal-enter" class="t__hover t__hover--1">Enter</button>
+        <hr>
+        <p>Don’t have a password? Reach out to me at <a href="mailto:roman.horokhovatskyy@gmail.com" title="Send email to roman.horokhovatskyy@gmail.com">roman.horokhovatskyy@gmail.com</a>.</p>
+    </div>
+</div>
+
+        
+    <script src="/js/fancybox.js?v=13.0" defer></script>
+
+
+
+    <script src="/js/carousel.js?v=13.0" defer></script>
+
+
+<script src="/js/main.js?v=13.0" defer></script>
+
+    </body>
+</html>

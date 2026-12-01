@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A design system is a real product that builds other products. From code repos, CI pipelines, SemVer releases and adoption metrics to WCAG 2.1 accessibility, theming, data visualization and internal evangelism.">
+<meta name="keywords" content="Roman, Horokhovatskyy, @horoman, @h0r0m4n, Product Design, Design Strategy, Interaction Design, User Interface Design, User Experience Design, Design Systems, AI">
+<meta name="author" content="Roman Horokhovatskyy">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="horoman.com">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="pinterest-rich-pin" content="false">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@h0r0m4n">
+<meta name="twitter:creator" content="@h0r0m4n">
+<meta name="twitter:title" content="A design system is not a Figma UI kit — Roman Horokhovatskyy">
+<meta name="twitter:description" content="A design system is a real product that builds other products. From code repos, CI pipelines, SemVer releases and adoption metrics to WCAG 2.1 accessibility, theming, data visualization and internal evangelism.">
+<meta name="twitter:url" content="https://horoman.com/blog/a-design-system-is-not-a-figma-ui-kit/">
+<meta name="twitter:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A design system is not a Figma UI kit — Roman Horokhovatskyy">
+<meta property="og:description" content="A design system is a real product that builds other products. From code repos, CI pipelines, SemVer releases and adoption metrics to WCAG 2.1 accessibility, theming, data visualization and internal evangelism.">
+<meta property="og:url" content="https://horoman.com/blog/a-design-system-is-not-a-figma-ui-kit/">
+<meta property="og:site_name" content="Roman Horokhovatskyy">
+<meta property="og:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roman Horokhovatskyy">
+
+<meta property="article:published_time" content="2021-10-14">
+<meta property="article:author" content="Roman Horokhovatskyy">
+<meta property="article:section" content="Design">
+
+
+<title>A design system is not a Figma UI kit — Roman Horokhovatskyy</title>
+
+<link rel="canonical" href="https://horoman.com/blog/a-design-system-is-not-a-figma-ui-kit/">
+<link rel="alternate" type="application/rss+xml" title="Roman Horokhovatskyy — Blog" href="https://horoman.com/feed.xml">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://horoman.com/llms.txt">
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "A design system is not a Figma UI kit",
+    "description": "A design system is a real product that builds other products. From code repos, CI pipelines, SemVer releases and adoption metrics to WCAG 2.1 accessibility, theming, data visualization and internal evangelism.",
+    "image": "https://horoman.com/static/preview.jpg",
+    "inLanguage": "en",
+    "datePublished": "2021-10-14",
+    "author": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "articleSection": "Design",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://horoman.com/blog/a-design-system-is-not-a-figma-ui-kit/"
+    }
+}
+</script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="https://horoman.com/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://horoman.com/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://horoman.com/favicon-16x16.png">
+<link rel="manifest" href="https://horoman.com/site.webmanifest">
+<link rel="mask-icon" href="https://horoman.com/safari-pinned-tab.svg" color="#fff">
+
+<link rel="preload" href="/static/fonts/colfax-web-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/klavika-web-display-black.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/css/style.css?v=13.0">
+
+
+    <link rel="stylesheet" href="/css/fancybox.css?v=13.0">
+
+
+
+    <link rel="stylesheet" href="/css/carousel.css?v=13.0">
+
+
+
+
+
+    <style>
+        :root {
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        }
+    </style>
+
+
+
+    </head>
+    <body data-pwd-hash="Mzc2MzAx" data-page-type="blog" data-site-url="https://horoman.com">
+        <div id="top"></div>
+        <header id="intro" class="t__section intro">
+    <div class="t__container">
+        
+        
+            <div class="intro__logo">
+                <a href="/" rel="home">
+                    <span class="t__vh">Roman Horokhovatskyy — Home</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+                </a>
+            </div>
+        
+        <nav class="intro__nav">
+            <ul>
+                <li>
+                    <a href="/blog/" class="intro__nav-link intro__nav-link--active">Blog</a>
+                </li>
+                <li>
+                    <a href="/case-studies/" data-protected="true" rel="nofollow" class="intro__nav-link ">Case studies</a>
+                    <span>&</span>
+                    <a href="/projects/" class="intro__nav-link ">
+                        Projects</a>
+                </li>
+                <li>
+                    <a href="/about/" class="intro__nav-link ">About me</a>
+                </li>
+                <li>
+                    <a href="#contact" class="intro__nav-link">Get in touch</a>
+                </li>
+            </ul>
+        </nav>
+        
+    </div>
+</header>
+<main>
+    <article class="post">
+        <header id="work-heading" class="t__section post__heading">
+            <div class="t__container">
+                
+                    <strong>Design</strong>
+                
+                <h1>A design system is not a Figma UI kit</h1>
+                
+                    <p class="t__lead">A design system is a real product that builds other products. From code repos, CI pipelines, SemVer releases and adoption metrics to WCAG 2.1 accessibility, theming, data visualization and internal evangelism.</p>
+                
+            </div>
+        </header>
+        
+    <section id="work-meta" class="t__section post-meta" aria-label="Article details">
+        <div class="t__container">
+            <div class="post-meta__grid">
+                <div id="post-date">
+                    <h2 class="h6">Published</h2>
+                    <p><time datetime="2021-10-14">October 14, 2021</time></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <div id="work-content" class="t__section post__content">
+            <div class="t__container">
+                <p>Back in 2013 when <a href="/blog/atomic-design-pattern-lab-and-thinking-in-systems/">I wrote about Atomic Design and Pattern Lab</a>, the hard part was convincing companies that building interfaces out of reusable blocks was even worth the effort. Most organizations were still designing and coding web applications page by page.</p>
+<p>Eight years later, the industry swung completely to the other side. Today almost every company claims they have a design system, or that they are about to build one next quarter. Then you actually sit down with the team, ask to see it, and they send you a link to a single <a href="https://www.figma.com/">Figma</a> file containing a color palette, a typography scale and a page of button variants.</p>
+<p>Let's be clear about this: that is a UI kit, not a design system.</p>
+<p>A Figma library is useful, and it is definitely part of the story, yet it is only one small piece of what makes a real design system work. As <a href="https://medium.com/eightshapes-llc/a-design-system-isnt-a-project-its-a-product-serving-products-74dcfffef935">Nathan Curtis</a> put it so clearly back in 2016, a design system is not a side project with a finish line. It is a real product whose job is to help teams build other products.</p>
+<p>Before going further, one important clarification. In large organizations, the phrase &quot;design system&quot; can mean completely different things depending on who is in the room. To a brand team it means corporate identity, logos and print manuals; to industrial or hardware divisions it can refer to physical product architecture, packaging, retail spaces or manufacturing standards. To avoid confusion, we need to be specific: in this article I am talking strictly about a <strong>digital design system</strong>, the system that allows teams to design, build and maintain digital products and their user interfaces.</p>
+<p>After working on complex multi-product systems over the last few years, I wanted to write down everything a real digital design system actually consists of, because most teams underestimate how big the work actually is.</p>
+<h2>Why component reusability breaks when it stops at Figma</h2>
+<p>The main promise of a design system is component reusability at scale. You design, test, build and harden a complex pattern once, whether it is an accessible datepicker, a multi-select combobox or a data table, and every team across the company reuses it instead of burning weeks inventing slightly different versions.</p>
+<p>If that reusability only exists inside Figma, you have barely solved ten percent of the problem. Designers drop tidy components onto artboards, hand them off, and three different front-end teams still write three separate implementations in CSS and JavaScript, each with its own bugs, padding inconsistencies and edge cases. Within six months the Figma file says one thing and production shows three other things.</p>
+<p>Real reusability only happens when design assets, design tokens and production code live together as one synchronized product.</p>
+<h2>Code repositories, tokens and CI/CD pipelines</h2>
+<p>Once you move past the UI kit, the heart of a design system is engineering infrastructure.</p>
+<p>Depending on the size of the company and the platforms you support, that usually means either a structured monorepo or multiple dedicated repositories: one for platform-agnostic design tokens, one for core styles and web components or framework libraries (React, Angular, Vue), and often separate native packages for iOS and Android.</p>
+<p>Tools like Amazon's <a href="https://amzn.github.io/style-dictionary/">Style Dictionary</a> let you keep your foundational design decisions (colors, spacing, typography, elevation, radii) in clean JSON token files and compile them automatically into CSS custom properties, Sass variables, Swift and Android XML. When a semantic token changes, it propagates predictably across every platform instead of relying on someone manually copying hex codes out of a slide deck.</p>
+<p>Around those repositories you need real automated pipelines:</p>
+<ul>
+<li>Linting and unit tests on every pull request so broken logic never slips into shared components.</li>
+<li>Visual regression testing using tools like <a href="https://storybook.js.org/">Storybook</a> and <a href="https://www.chromatic.com/">Chromatic</a> to catch accidental pixel shifts across component states and breakpoints before release.</li>
+<li>Automated build and publishing pipelines (via <a href="https://github.com/features/actions">GitHub Actions</a>, <a href="https://docs.gitlab.com/ee/ci/">GitLab CI</a> or similar) that package and publish libraries cleanly to internal or public <a href="https://www.npmjs.com/">npm</a> registries.</li>
+</ul>
+<p>Without automated testing and release pipelines, teams stop trusting the system the very first time an update breaks their production checkout or dashboard.</p>
+<h2>Versioning, breaking changes and migration guides</h2>
+<p>A design system is never &quot;finished&quot;. Products evolve, browser capabilities improve, brand identities refresh, and early architectural mistakes eventually have to be fixed. That means a design system has a real lifecycle with releases, deprecations and major upgrades.</p>
+<p>Following <a href="https://semver.org/">Semantic Versioning (SemVer)</a> is mandatory here. Consuming teams need to know at a glance what kind of risk an update carries:</p>
+<ul>
+<li>A patch release (for example moving from <code>v2.5.5</code> to <code>v2.5.6</code>) only fixes bugs without changing the API.</li>
+<li>A minor release (<code>v2.5.6</code> to <code>v2.6.0</code>) adds new components, props or variants in a backwards-compatible way.</li>
+<li>A major release (<code>v2.5.6</code> jumping to <code>v3.0.0</code>) introduces intentional breaking changes, such as renaming props, restructuring markup for better accessibility, or retiring legacy tokens.</li>
+</ul>
+<p>How you handle a major jump like <code>v2.5.6</code> to <code>v3.0.0</code> separates a real product team from an internal side project. You do not just push a breaking update on Friday and tell forty developers to figure it out.</p>
+<p>You publish deprecation warnings in earlier minor versions, maintain a clear human-readable changelog for every single release, write step-by-step migration guides showing before-and-after code snippets (and automated codemods whenever possible), and give product teams a realistic transition window where <code>v2</code> still receives critical security or bug fixes while they schedule the upgrade to <code>v3</code>.</p>
+<h2>The documentation portal and the research behind the decisions</h2>
+<p>Every serious design system needs its own dedicated documentation site or CMS. Some teams use specialized platforms like <a href="https://zeroheight.com/">Zeroheight</a> or Storybook Docs; personally I am a big fan of building custom documentation portals with tools like <a href="/blog/why-im-moving-to-eleventy-for-my-site-and-documentation-projects/">Eleventy</a> or a tailored headless CMS so we have full control over navigation, live interactive sandboxes and search.</p>
+<p>Most teams remember to document the &quot;what&quot;: component previews, prop tables, code snippets and visual do/don't examples. What gets forgotten far too often is documenting the <strong>why</strong>.</p>
+<p>A great documentation portal should also preserve the UX research behind the components: usability testing summaries, accessibility audit notes, comparative benchmarks and short decision logs explaining why a component behaves the way it does.</p>
+<p>Why does this matter so much? Because in medium and large companies people join, switch teams and leave all the time. If you do not document the research that led to a specific form validation pattern or table interaction, six months later a new designer or product manager will walk in and suggest changing it back to the exact pattern that failed with eight users in testing a year ago. Keeping research right next to the component specs preserves that knowledge over time and turns opinion debates into fact-based discussions.</p>
+<h2>Accessibility beyond AA and AAA color contrast</h2>
+<p>Accessibility is another area where I see a lot of shallow checkboxes. A designer runs a contrast plugin in Figma, verifies that primary text passes <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a> AA (or AAA for critical labels), puts an &quot;Accessible&quot; badge on the slide deck, and considers the job done.</p>
+<p>Color contrast is only the starting line. Real accessibility in a design system lives in semantics, keyboard behavior and assistive technology support across every interactive state.</p>
+<p>Every component shipped by the system has to handle the important details properly by default:</p>
+<ul>
+<li>Complete keyboard operability, including predictable <code>Tab</code> and <code>Shift+Tab</code> order, arrow-key navigation inside tabs, menus, radio groups and dropdowns, and <code>Escape</code> to dismiss dialogs or popovers.</li>
+<li>Clear, high-visibility focus rings (<code>:focus-visible</code>) that never get stripped out with <code>outline: none</code> just because someone thought they looked noisy.</li>
+<li>Proper focus management, such as trapping focus inside an open modal and returning focus back to the exact trigger button when the modal closes.</li>
+<li>Clean semantic HTML first, backed by accurate <a href="https://www.w3.org/WAI/standards-guidelines/aria/">WAI-ARIA</a> roles, states and live regions (<code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-invalid</code>, <code>aria-live</code>) tested with real screen readers like VoiceOver and <a href="https://www.nvaccess.org/">NVDA</a>.</li>
+<li>Respect for user system preferences like <code>prefers-reduced-motion</code>, zoomed text up to 200%, Windows High Contrast mode and comfortable touch target sizes on mobile.</li>
+</ul>
+<p>This is one of the biggest practical benefits of a design system. When the core team gets these details right once in the shared components, every product team in the company ships far more accessible software automatically.</p>
+<h2>Performance as a shared responsibility</h2>
+<p>When twenty applications import your component library, performance stops being a local concern and becomes a system-wide responsibility.</p>
+<p>If your icon package forces every app to download 400 unused SVGs, or your datepicker pulls in a massive legacy date library, you have just slowed down the entire company's product suite in one commit.</p>
+<p>A mature design system treats performance budgets as first-class requirements. Components should be modular and tree-shakable so consuming apps only ship the code they actually import. Stylesheets should stay lean without deep specificity wars or giant unused utility dumps. Heavy modules like rich text editors or charting wrappers should support lazy loading, and CI pipelines should flag bundle-size regressions on every pull request just like failing unit tests.</p>
+<h2>Theming beyond light and dark mode</h2>
+<p>When people hear &quot;theming&quot; in 2021, they immediately think of adding a dark mode toggle. Dark mode is nice, of course, yet enterprise design systems usually need theming for much bigger structural reasons.</p>
+<p>Think about a company managing multiple sub-brands, white-label partner portals, or a mix of public marketing apps and dense internal tools. A solid semantic token architecture lets one underlying component library power completely different expressions without duplicating code:</p>
+<ul>
+<li>Brand themes that swap typography, palettes, border radii and elevation cleanly for different products or partner brands.</li>
+<li>Density themes, offering a spacious layout for consumer flows and a compact, high-density mode for power-user tables, financial tools or engineering dashboards.</li>
+<li>High-contrast accessibility themes tailored for users with low vision or harsh viewing environments, alongside standard light and dark modes.</li>
+</ul>
+<p>Because components reference semantic tokens like <code>--color-surface-elevated</code> or <code>--color-text-muted</code> instead of raw colors like <code>#f4f4f4</code>, switching themes becomes a clean configuration change rather than a painful CSS rewrite.</p>
+<h2>Data visualization belongs in the system too</h2>
+<p>One area that gets left out of early design systems and then turns into total chaos later is data visualization.</p>
+<p>Almost every serious B2B or enterprise product eventually needs charts, dashboards, sparklines, KPI summaries and complex tables. If the design system only covers buttons and modals, every product squad grabs a different charting library, invents its own rainbow color palette, formats axes differently, and builds inconsistent tooltips and empty states.</p>
+<p>Bringing data visualization into the design system means defining clear, colorblind-safe categorical, sequential and diverging palettes, standardizing typography for numbers (including tabular figures so columns align cleanly), specifying hover/focus tooltips, legends, loading skeletons and accessible data-table fallbacks. Whether engineering implements them on top of <a href="https://d3js.org/">D3.js</a> or <a href="https://echarts.apache.org/">Apache ECharts</a>, dashboards across the whole product ecosystem finally feel like they belong to the same family.</p>
+<h2>Measuring real adoption across the organization</h2>
+<p>Because a design system is a product, you cannot run it blind. You need real adoption data, not gut feelings.</p>
+<p>A healthy design system team tracks concrete metrics across the company:</p>
+<ul>
+<li>Who is using the system, in which repositories, and in which live products?</li>
+<li>Which exact version is each team running right now? Knowing that six teams upgraded to <code>v3.0.0</code> while two critical products are still stuck on <code>v1.9.2</code> immediately tells you where you need to offer migration help.</li>
+<li>Which components get used everywhere, and which ones are being ignored, overridden with custom CSS or detached in Figma? High detach rates in Figma or heavy CSS overrides in code are clear signals that a component is too rigid or missing a real use case.</li>
+<li>How much duplicate custom UI code is actually shrinking over time, and how fast can a new team spin up a compliant screen compared to a year ago?</li>
+</ul>
+<p>These numbers do two important things: they guide the roadmap based on real developer and designer pain points, and they give leadership tangible proof that investing in the design system team is paying off.</p>
+<h2>Evangelism, support and treating teams like customers</h2>
+<p>Finally, there is the human side, which is where most design systems either take off or slowly die.</p>
+<p>You can build the cleanest component library in the world, backed by solid CI pipelines and good documentation, and still see nobody use it if you build it in isolation and just hand it over.</p>
+<p>Running a design system requires active internal evangelism and product promotion. You have to show up where product teams work: announce new releases clearly with demos in Slack or internal newsletters, run regular office hours where designers and engineers can bring messy real-world problems, host onboarding workshops for new hires, and celebrate teams that ship great work with the system.</p>
+<p>Just as important is governance and contribution. If product teams feel like the design system team is just a strict gatekeeper that says &quot;no&quot; to every request, they will route around you and build their own components in secret. If instead you provide a clear, welcoming contribution process and listen closely when a component does not fit a real user need, teams start seeing the system as a shared asset they want to protect and improve.</p>
+<h2>Call a UI kit a UI kit, and treat a design system like a product</h2>
+<p>Not every organization needs all of this on day one. If you are a five-person startup building your first MVP, a clean Figma UI kit paired with a small shared component folder is completely fine. Calling it what it is saves everyone a lot of confusion.</p>
+<p>Once a company has multiple products, multiple squads and years of software ahead of it though, pretending that a Figma file is a design system sets everyone up for failure. A real design system is an ongoing product with codebases, pipelines, SemVer releases, migration guides, research-backed documentation, deep accessibility, performance budgets, theming, data visualization, adoption telemetry and active community support.</p>
+<p>It takes serious commitment, dedicated people and patience to build properly. When you treat it with that level of craft, it stops being an internal bottleneck and becomes the foundation that lets an entire organization ship better, faster and more accessible products year after year.</p>
+
+            </div>
+        </div>
+        
+
+
+<nav id="work-pagination" class="t__section" aria-label="Read next">
+    <div class="t__container">
+        <h2 class="h1">Read next</h2>
+        <ul class="t__grid t__grid--pagination">
+            <li class="t__grid__item">
+                <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                    <header class="t__card__header">
+                        <h3 class="t__card__title h4">
+                            <a class="t__card__link" data-public="true" href="/blog/why-information-architecture-will-always-matter-in-ux/" rel="bookmark">Why Information Architecture will always matter in UX</a>
+                        </h3>
+                        
+                            <p class="t__card__client">Design</p>
+                        
+                        
+                            <ul class="t__stats">
+                                <li><time datetime="2021-05-18">May 18, 2021</time></li>
+                            </ul>
+                        
+                    </header>
+                </article>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+        <div id="contact" class="contact t__section">
+    <div class="t__container">
+        <h2 class="contact__title h3">Get in touch</h2>
+        <p>If you want to chat about Embedded Development, Design Systems, or just say hello, feel free to reach out. I speak English, Italian, Ukrainian, and Russian, and I'm always open to a conversation.</p>
+        <a class="button t__hover t__hover--1" href="mailto:roman.horokhovatskyy@gmail.com" title="Write me an e-mail">E-mail</a>
+        <a class="button button--secondary t__hover t__hover--1" href="https://linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow"  target="_blank" title="Open my LinkedIn profile">LinkedIn</a>
+    </div>
+</div>
+
+    </article>
+</main>
+
+        <footer id="footer" class="footer">
+    <div class="t__container">
+        <h2 class="footer__title h4 t__typedivider">Find me on the internet</h2>
+        
+        <ul class="footer__social t__inline">
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://x.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="X">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M13.812 10.316 21.825 1h-1.899l-6.958 8.089L7.41 1H1l8.404 12.231L1 23h1.9l7.348-8.542L16.117 23h6.41l-8.716-12.684Zm-2.602 3.023-.851-1.218L3.583 2.43H6.5l5.468 7.82.852 1.219 7.107 10.166H17.01l-5.8-8.296Z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://www.linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M20.4 20.5H17v-5.6c0-1.3 0-3-1.9-3-1.8 0-2 1.4-2 2.9v5.7H9.3V9h3.4v1.6c.5-1 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3zm-15-13a2 2 0 01-2.1-2.1 2 2 0 112 2zm1.7 13H3.6V9H7v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://dribbble.com/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="Dribbble">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 24a12 12 0 110-24 12 12 0 010 24zm10.1-10.4a15 15 0 00-6.4-.4c1.4 3.7 2 6.7 2 7.3a10.3 10.3 0 004.4-6.9zM16 21.4c-.1-.8-.7-4-2.2-7.7a14 14 0 00-8 6.4 10.2 10.2 0 006.2 2.2c1.4 0 2.8-.3 4-.8zM4.4 19a16.3 16.3 0 018.7-7l-.8-1.7c-5.1 1.6-10 1.5-10.5 1.5v.3c0 2.6 1 5 2.6 6.9zM2 9.9c.4 0 4.6 0 9.4-1.2a65.5 65.5 0 00-3.8-6A10.3 10.3 0 002 10zm7.6-7.8c.3.3 2.1 2.9 3.8 6 3.7-1.4 5.2-3.5 5.4-3.8A10.2 10.2 0 0012 1.8c-.8 0-1.6 0-2.4.2zm10.3 3.4c-.2.3-1.9 2.5-5.7 4l.7 1.6.2.5a24 24 0 017.2.3c0-2.4-1-4.6-2.4-6.4z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://github.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/>
+</svg>
+                    </a>
+                </li>
+            
+        </ul>
+        
+        <p>© 2008–2026 Roman Horokhovatskyy. All rights reserved, including those of their respective owners. <a href="#top">Back to top ↑</a></p>
+        <div class="footer__logo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+        </div>
+    </div>
+</footer>
+
+        <div id="modal">
+    <div id="modal-container">
+        <button id="modal-close" title="Close modal">
+            <span class="t__vh">Close</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+</svg>
+        </button>
+        <h4>This work is protected by <abbr title="Non-disclosure agreement">NDA</abbr>s</h4>
+        <p>Please enter the password to proceed.</p>
+        <input id="modal-password" name="password" type="password" placeholder="Password" aria-label="Password" inputmode="numeric" pattern="[0-9]" autocomplete="current-password" minlength="6" maxlength="6" required>
+        <button id="modal-enter" class="t__hover t__hover--1">Enter</button>
+        <hr>
+        <p>Don’t have a password? Reach out to me at <a href="mailto:roman.horokhovatskyy@gmail.com" title="Send email to roman.horokhovatskyy@gmail.com">roman.horokhovatskyy@gmail.com</a>.</p>
+    </div>
+</div>
+
+        
+    <script src="/js/fancybox.js?v=13.0" defer></script>
+
+
+
+    <script src="/js/carousel.js?v=13.0" defer></script>
+
+
+<script src="/js/main.js?v=13.0" defer></script>
+
+    </body>
+</html>

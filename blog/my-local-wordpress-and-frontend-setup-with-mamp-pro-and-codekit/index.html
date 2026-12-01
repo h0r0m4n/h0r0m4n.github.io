@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Running local WordPress sites on Mac with MAMP PRO 2 virtual hosts and automating Sass, LESS, JavaScript minification and browser reloads with the new CodeKit beta.">
+<meta name="keywords" content="Roman, Horokhovatskyy, @horoman, @h0r0m4n, Product Design, Design Strategy, Interaction Design, User Interface Design, User Experience Design, Design Systems, AI">
+<meta name="author" content="Roman Horokhovatskyy">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="horoman.com">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="pinterest-rich-pin" content="false">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@h0r0m4n">
+<meta name="twitter:creator" content="@h0r0m4n">
+<meta name="twitter:title" content="My local WordPress and front-end setup with MAMP PRO and CodeKit — Roman Horokhovatskyy">
+<meta name="twitter:description" content="Running local WordPress sites on Mac with MAMP PRO 2 virtual hosts and automating Sass, LESS, JavaScript minification and browser reloads with the new CodeKit beta.">
+<meta name="twitter:url" content="https://horoman.com/blog/my-local-wordpress-and-frontend-setup-with-mamp-pro-and-codekit/">
+<meta name="twitter:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="My local WordPress and front-end setup with MAMP PRO and CodeKit — Roman Horokhovatskyy">
+<meta property="og:description" content="Running local WordPress sites on Mac with MAMP PRO 2 virtual hosts and automating Sass, LESS, JavaScript minification and browser reloads with the new CodeKit beta.">
+<meta property="og:url" content="https://horoman.com/blog/my-local-wordpress-and-frontend-setup-with-mamp-pro-and-codekit/">
+<meta property="og:site_name" content="Roman Horokhovatskyy">
+<meta property="og:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roman Horokhovatskyy">
+
+<meta property="article:published_time" content="2011-12-08">
+<meta property="article:author" content="Roman Horokhovatskyy">
+<meta property="article:section" content="Tools">
+
+
+<title>My local WordPress and front-end setup with MAMP PRO and CodeKit — Roman Horokhovatskyy</title>
+
+<link rel="canonical" href="https://horoman.com/blog/my-local-wordpress-and-frontend-setup-with-mamp-pro-and-codekit/">
+<link rel="alternate" type="application/rss+xml" title="Roman Horokhovatskyy — Blog" href="https://horoman.com/feed.xml">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://horoman.com/llms.txt">
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "My local WordPress and front-end setup with MAMP PRO and CodeKit",
+    "description": "Running local WordPress sites on Mac with MAMP PRO 2 virtual hosts and automating Sass, LESS, JavaScript minification and browser reloads with the new CodeKit beta.",
+    "image": "https://horoman.com/static/preview.jpg",
+    "inLanguage": "en",
+    "datePublished": "2011-12-08",
+    "author": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "articleSection": "Tools",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://horoman.com/blog/my-local-wordpress-and-frontend-setup-with-mamp-pro-and-codekit/"
+    }
+}
+</script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="https://horoman.com/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://horoman.com/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://horoman.com/favicon-16x16.png">
+<link rel="manifest" href="https://horoman.com/site.webmanifest">
+<link rel="mask-icon" href="https://horoman.com/safari-pinned-tab.svg" color="#fff">
+
+<link rel="preload" href="/static/fonts/colfax-web-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/klavika-web-display-black.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/css/style.css?v=13.0">
+
+
+    <link rel="stylesheet" href="/css/fancybox.css?v=13.0">
+
+
+
+    <link rel="stylesheet" href="/css/carousel.css?v=13.0">
+
+
+
+
+
+    <style>
+        :root {
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        }
+    </style>
+
+
+
+    </head>
+    <body data-pwd-hash="Mzc2MzAx" data-page-type="blog" data-site-url="https://horoman.com">
+        <div id="top"></div>
+        <header id="intro" class="t__section intro">
+    <div class="t__container">
+        
+        
+            <div class="intro__logo">
+                <a href="/" rel="home">
+                    <span class="t__vh">Roman Horokhovatskyy — Home</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+                </a>
+            </div>
+        
+        <nav class="intro__nav">
+            <ul>
+                <li>
+                    <a href="/blog/" class="intro__nav-link intro__nav-link--active">Blog</a>
+                </li>
+                <li>
+                    <a href="/case-studies/" data-protected="true" rel="nofollow" class="intro__nav-link ">Case studies</a>
+                    <span>&</span>
+                    <a href="/projects/" class="intro__nav-link ">
+                        Projects</a>
+                </li>
+                <li>
+                    <a href="/about/" class="intro__nav-link ">About me</a>
+                </li>
+                <li>
+                    <a href="#contact" class="intro__nav-link">Get in touch</a>
+                </li>
+            </ul>
+        </nav>
+        
+    </div>
+</header>
+<main>
+    <article class="post">
+        <header id="work-heading" class="t__section post__heading">
+            <div class="t__container">
+                
+                    <strong>Tools</strong>
+                
+                <h1>My local WordPress and front-end setup with MAMP PRO and CodeKit</h1>
+                
+                    <p class="t__lead">Running local WordPress sites on Mac with MAMP PRO 2 virtual hosts and automating Sass, LESS, JavaScript minification and browser reloads with the new CodeKit beta.</p>
+                
+            </div>
+        </header>
+        
+    <section id="work-meta" class="t__section post-meta" aria-label="Article details">
+        <div class="t__container">
+            <div class="post-meta__grid">
+                <div id="post-date">
+                    <h2 class="h6">Published</h2>
+                    <p><time datetime="2011-12-08">December 8, 2011</time></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <div id="work-content" class="t__section post__content">
+            <div class="t__container">
+                <p>This year has easily been my biggest year for <a href="https://wordpress.org/">WordPress</a> client work. Last month <a href="/blog/wordpress-custom-post-types-and-advanced-custom-fields/">I wrote about Custom Post Types and Advanced Custom Fields</a>, which fixed a lot of the pain on the CMS side. The other half of working fast on WordPress projects though is having a solid local development setup on your Mac instead of editing files over FTP on a remote server.</p>
+<p>For a while I tried configuring Mac OS X's built-in Apache and MySQL by hand, and I also used the free version of MAMP. Right now though, two Mac apps completely transformed my daily workflow: <a href="https://www.mamp.info/en/mamp-pro/">MAMP PRO</a> for the PHP and WordPress stack, and the brand new <a href="https://incident57.com/codekit/">CodeKit</a> beta for everything on the front-end.</p>
+<h2>MAMP PRO 2 for the PHP and WordPress stack</h2>
+<p>The free version of <a href="https://www.mamp.info/">MAMP</a> is totally fine when you only have one project running at <code>http://localhost:8888</code>. The problem starts the moment you are maintaining five or six different client WordPress sites at the same time.</p>
+<p>Upgrading to MAMP PRO 2 (which came out this summer with proper Mac OS X Lion support) solved every headache I had with local PHP environments. The main reason I paid for it is virtual host management. Instead of editing <code>/etc/hosts</code> and Apache's <code>httpd-vhosts.conf</code> by hand every time a new project starts, you just open MAMP PRO, add a host like <code>client-project.local</code>, point it to your project folder, and click apply.</p>
+<p>In daily WordPress work, a few small details make a huge difference:</p>
+<ul>
+<li>Every local WordPress install runs at the root of its own domain (<code>http://client-project.local/</code>), so root-relative URLs and <code>.htaccess</code> pretty permalinks behave exactly like they will on the live server.</li>
+<li>You can switch between PHP 5.2 and PHP 5.3 with a single click, which is a lifesaver when a client's old shared hosting server is still stuck on an older PHP version.</li>
+<li>Managing local MySQL databases is simple with the built-in <a href="https://www.phpmyadmin.net/">phpMyAdmin</a> or by connecting straight into MAMP's MySQL socket from <a href="https://www.sequelpro.com/">Sequel Pro</a>.</li>
+</ul>
+<p>Once MAMP PRO is running in the background, spinning up a fresh local WordPress site takes maybe two minutes.</p>
+<h2>CodeKit for front-end automation</h2>
+<p>If MAMP PRO handles the back-end stack, <a href="https://incident57.com/codekit/">CodeKit</a> by Bryan Jones is what takes care of the front-end. I was already a fan of his earlier <a href="https://incident57.com/less/">LESS.app</a>, and when the first CodeKit beta dropped last month I installed it immediately.</p>
+<p>The idea is simple: you drag your project folder into CodeKit, and it watches your files in the background without forcing you to keep three terminal tabs open all day.</p>
+<p>Every time you save a file in your editor, CodeKit automatically handles all the boring front-end tasks:</p>
+<ul>
+<li>Compiles <a href="https://sass-lang.com/">Sass</a>, <a href="http://compass-style.org/">Compass</a>, <a href="http://lesscss.org/">LESS</a> and <a href="http://coffeescript.org/">CoffeeScript</a> right on save, and pops up a Growl notification if you made a syntax mistake.</li>
+<li>Checks your JavaScript with <a href="http://www.jslint.com/">JSLint</a> or <a href="https://jshint.com/">JSHint</a>, and combines and minifies scripts so you don't ship five separate uncompressed <code>.js</code> files to production.</li>
+<li>Losslessly optimizes PNG and JPEG images inside your theme folder with one click.</li>
+<li>Automatically refreshes Safari or Chrome when you edit HTML or PHP files, and even better, injects updated CSS directly into the open page without doing a full reload.</li>
+</ul>
+<h2>Putting MAMP PRO and CodeKit together</h2>
+<p>Using both apps together works really well for WordPress theme development.</p>
+<p>MAMP PRO serves the local WordPress site at <code>http://client-project.local/</code>, while CodeKit watches my theme directory inside <code>wp-content/themes/client-theme/</code>. I open the local site on one side of my monitor and my code editor on the other. When I tweak a Sass variable or adjust a layout rule and hit <code>Cmd+S</code>, CodeKit compiles the CSS and injects it live into Chrome in less than a second.</p>
+<p>No more waiting on FTP uploads or babysitting terminal windows. If you build WordPress sites on a Mac, MAMP PRO and CodeKit together save hours every week.</p>
+
+            </div>
+        </div>
+        
+
+
+<nav id="work-pagination" class="t__section" aria-label="Read next">
+    <div class="t__container">
+        <h2 class="h1">Read next</h2>
+        <ul class="t__grid t__grid--pagination">
+            <li class="t__grid__item">
+                <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                    <header class="t__card__header">
+                        <h3 class="t__card__title h4">
+                            <a class="t__card__link" data-public="true" href="/blog/wordpress-custom-post-types-and-advanced-custom-fields/" rel="bookmark">WordPress, Custom Post Types and why Advanced Custom Fields changed my workflow</a>
+                        </h3>
+                        
+                            <p class="t__card__client">Development</p>
+                        
+                        
+                            <ul class="t__stats">
+                                <li><time datetime="2011-11-10">November 10, 2011</time></li>
+                            </ul>
+                        
+                    </header>
+                </article>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+        <div id="contact" class="contact t__section">
+    <div class="t__container">
+        <h2 class="contact__title h3">Get in touch</h2>
+        <p>If you want to chat about Embedded Development, Design Systems, or just say hello, feel free to reach out. I speak English, Italian, Ukrainian, and Russian, and I'm always open to a conversation.</p>
+        <a class="button t__hover t__hover--1" href="mailto:roman.horokhovatskyy@gmail.com" title="Write me an e-mail">E-mail</a>
+        <a class="button button--secondary t__hover t__hover--1" href="https://linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow"  target="_blank" title="Open my LinkedIn profile">LinkedIn</a>
+    </div>
+</div>
+
+    </article>
+</main>
+
+        <footer id="footer" class="footer">
+    <div class="t__container">
+        <h2 class="footer__title h4 t__typedivider">Find me on the internet</h2>
+        
+        <ul class="footer__social t__inline">
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://x.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="X">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M13.812 10.316 21.825 1h-1.899l-6.958 8.089L7.41 1H1l8.404 12.231L1 23h1.9l7.348-8.542L16.117 23h6.41l-8.716-12.684Zm-2.602 3.023-.851-1.218L3.583 2.43H6.5l5.468 7.82.852 1.219 7.107 10.166H17.01l-5.8-8.296Z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://www.linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M20.4 20.5H17v-5.6c0-1.3 0-3-1.9-3-1.8 0-2 1.4-2 2.9v5.7H9.3V9h3.4v1.6c.5-1 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3zm-15-13a2 2 0 01-2.1-2.1 2 2 0 112 2zm1.7 13H3.6V9H7v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://dribbble.com/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="Dribbble">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 24a12 12 0 110-24 12 12 0 010 24zm10.1-10.4a15 15 0 00-6.4-.4c1.4 3.7 2 6.7 2 7.3a10.3 10.3 0 004.4-6.9zM16 21.4c-.1-.8-.7-4-2.2-7.7a14 14 0 00-8 6.4 10.2 10.2 0 006.2 2.2c1.4 0 2.8-.3 4-.8zM4.4 19a16.3 16.3 0 018.7-7l-.8-1.7c-5.1 1.6-10 1.5-10.5 1.5v.3c0 2.6 1 5 2.6 6.9zM2 9.9c.4 0 4.6 0 9.4-1.2a65.5 65.5 0 00-3.8-6A10.3 10.3 0 002 10zm7.6-7.8c.3.3 2.1 2.9 3.8 6 3.7-1.4 5.2-3.5 5.4-3.8A10.2 10.2 0 0012 1.8c-.8 0-1.6 0-2.4.2zm10.3 3.4c-.2.3-1.9 2.5-5.7 4l.7 1.6.2.5a24 24 0 017.2.3c0-2.4-1-4.6-2.4-6.4z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://github.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/>
+</svg>
+                    </a>
+                </li>
+            
+        </ul>
+        
+        <p>© 2008–2026 Roman Horokhovatskyy. All rights reserved, including those of their respective owners. <a href="#top">Back to top ↑</a></p>
+        <div class="footer__logo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+        </div>
+    </div>
+</footer>
+
+        <div id="modal">
+    <div id="modal-container">
+        <button id="modal-close" title="Close modal">
+            <span class="t__vh">Close</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+</svg>
+        </button>
+        <h4>This work is protected by <abbr title="Non-disclosure agreement">NDA</abbr>s</h4>
+        <p>Please enter the password to proceed.</p>
+        <input id="modal-password" name="password" type="password" placeholder="Password" aria-label="Password" inputmode="numeric" pattern="[0-9]" autocomplete="current-password" minlength="6" maxlength="6" required>
+        <button id="modal-enter" class="t__hover t__hover--1">Enter</button>
+        <hr>
+        <p>Don’t have a password? Reach out to me at <a href="mailto:roman.horokhovatskyy@gmail.com" title="Send email to roman.horokhovatskyy@gmail.com">roman.horokhovatskyy@gmail.com</a>.</p>
+    </div>
+</div>
+
+        
+    <script src="/js/fancybox.js?v=13.0" defer></script>
+
+
+
+    <script src="/js/carousel.js?v=13.0" defer></script>
+
+
+<script src="/js/main.js?v=13.0" defer></script>
+
+    </body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="From OOCSS and SMACSS to Bootstrap and Foundation, modular front-end blocks changed how I prototype. Why working HTML prototypes beat static tools like Balsamiq, InVision and Marvel for real user testing.">
+<meta name="keywords" content="Roman, Horokhovatskyy, @horoman, @h0r0m4n, Product Design, Design Strategy, Interaction Design, User Interface Design, User Experience Design, Design Systems, AI">
+<meta name="author" content="Roman Horokhovatskyy">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="horoman.com">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="pinterest-rich-pin" content="false">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@h0r0m4n">
+<meta name="twitter:creator" content="@h0r0m4n">
+<meta name="twitter:title" content="Rapid prototyping in HTML and why static mockups fall short — Roman Horokhovatskyy">
+<meta name="twitter:description" content="From OOCSS and SMACSS to Bootstrap and Foundation, modular front-end blocks changed how I prototype. Why working HTML prototypes beat static tools like Balsamiq, InVision and Marvel for real user testing.">
+<meta name="twitter:url" content="https://horoman.com/blog/rapid-prototyping-in-html-and-why-static-mockups-fall-short/">
+<meta name="twitter:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rapid prototyping in HTML and why static mockups fall short — Roman Horokhovatskyy">
+<meta property="og:description" content="From OOCSS and SMACSS to Bootstrap and Foundation, modular front-end blocks changed how I prototype. Why working HTML prototypes beat static tools like Balsamiq, InVision and Marvel for real user testing.">
+<meta property="og:url" content="https://horoman.com/blog/rapid-prototyping-in-html-and-why-static-mockups-fall-short/">
+<meta property="og:site_name" content="Roman Horokhovatskyy">
+<meta property="og:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roman Horokhovatskyy">
+
+<meta property="article:published_time" content="2013-11-26">
+<meta property="article:author" content="Roman Horokhovatskyy">
+<meta property="article:section" content="Design">
+
+
+<title>Rapid prototyping in HTML and why static mockups fall short — Roman Horokhovatskyy</title>
+
+<link rel="canonical" href="https://horoman.com/blog/rapid-prototyping-in-html-and-why-static-mockups-fall-short/">
+<link rel="alternate" type="application/rss+xml" title="Roman Horokhovatskyy — Blog" href="https://horoman.com/feed.xml">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://horoman.com/llms.txt">
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Rapid prototyping in HTML and why static mockups fall short",
+    "description": "From OOCSS and SMACSS to Bootstrap and Foundation, modular front-end blocks changed how I prototype. Why working HTML prototypes beat static tools like Balsamiq, InVision and Marvel for real user testing.",
+    "image": "https://horoman.com/static/preview.jpg",
+    "inLanguage": "en",
+    "datePublished": "2013-11-26",
+    "author": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "articleSection": "Design",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://horoman.com/blog/rapid-prototyping-in-html-and-why-static-mockups-fall-short/"
+    }
+}
+</script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="https://horoman.com/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://horoman.com/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://horoman.com/favicon-16x16.png">
+<link rel="manifest" href="https://horoman.com/site.webmanifest">
+<link rel="mask-icon" href="https://horoman.com/safari-pinned-tab.svg" color="#fff">
+
+<link rel="preload" href="/static/fonts/colfax-web-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/klavika-web-display-black.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/css/style.css?v=13.0">
+
+
+    <link rel="stylesheet" href="/css/fancybox.css?v=13.0">
+
+
+
+    <link rel="stylesheet" href="/css/carousel.css?v=13.0">
+
+
+
+
+
+    <style>
+        :root {
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        }
+    </style>
+
+
+
+    </head>
+    <body data-pwd-hash="Mzc2MzAx" data-page-type="blog" data-site-url="https://horoman.com">
+        <div id="top"></div>
+        <header id="intro" class="t__section intro">
+    <div class="t__container">
+        
+        
+            <div class="intro__logo">
+                <a href="/" rel="home">
+                    <span class="t__vh">Roman Horokhovatskyy — Home</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+                </a>
+            </div>
+        
+        <nav class="intro__nav">
+            <ul>
+                <li>
+                    <a href="/blog/" class="intro__nav-link intro__nav-link--active">Blog</a>
+                </li>
+                <li>
+                    <a href="/case-studies/" data-protected="true" rel="nofollow" class="intro__nav-link ">Case studies</a>
+                    <span>&</span>
+                    <a href="/projects/" class="intro__nav-link ">
+                        Projects</a>
+                </li>
+                <li>
+                    <a href="/about/" class="intro__nav-link ">About me</a>
+                </li>
+                <li>
+                    <a href="#contact" class="intro__nav-link">Get in touch</a>
+                </li>
+            </ul>
+        </nav>
+        
+    </div>
+</header>
+<main>
+    <article class="post">
+        <header id="work-heading" class="t__section post__heading">
+            <div class="t__container">
+                
+                    <strong>Design</strong>
+                
+                <h1>Rapid prototyping in HTML and why static mockups fall short</h1>
+                
+                    <p class="t__lead">From OOCSS and SMACSS to Bootstrap and Foundation, modular front-end blocks changed how I prototype. Why working HTML prototypes beat static tools like Balsamiq, InVision and Marvel for real user testing.</p>
+                
+            </div>
+        </header>
+        
+    <section id="work-meta" class="t__section post-meta" aria-label="Article details">
+        <div class="t__container">
+            <div class="post-meta__grid">
+                <div id="post-date">
+                    <h2 class="h6">Published</h2>
+                    <p><time datetime="2013-11-26">November 26, 2013</time></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <div id="work-content" class="t__section post__content">
+            <div class="t__container">
+                <p>A few years ago <a href="/blog/moving-beyond-photoshop-drawit-and-sketch/">when I started moving away from Photoshop to Sketch</a>, it already felt like a huge step forward for my design workflow. Sketch is fast, clean and built for screen design, and I still use it all the time for visual exploration and iconography.</p>
+<p>Lately though, I noticed a pattern on almost every web project I work on. You can spend days crafting dozens of clean artboards in Sketch, aligning every pixel, and at the end of the week what do you actually have? A folder full of static images. Nothing responds when you resize the window, no form actually accepts text, and no dropdown or modal behaves like it will in a real browser.</p>
+<p>That is why more and more of my early design work has moved straight into rapid prototyping in HTML, CSS and a bit of basic JavaScript.</p>
+<h2>From static pages to reusable building blocks</h2>
+<p>This way of working did not come out of nowhere. Over the last few years, the front-end community completely changed how we think about interfaces, moving away from styling individual pages one by one and toward building systems of reusable blocks.</p>
+<p>Back in 2009, Nicole Sullivan introduced the idea of <a href="https://github.com/stubbornella/oocss">OOCSS (Object-Oriented CSS)</a>. For the first time, people stopped thinking in terms of whole pages and started looking at repeating visual patterns as independent objects that could be reused anywhere, regardless of context. When she wrote about the <a href="http://www.stubbornella.org/content/2010/06/25/the-media-object-saves-hundreds-of-lines-of-code/">Media Object</a> pattern a year later, it clicked for a lot of us: an image next to a block of text is the same structural block whether it lives in a comment thread, a sidebar or a news feed.</p>
+<p>Then in 2011, Jonathan Snook published <a href="http://smacss.com/">SMACSS (Scalable and Modular Architecture for CSS)</a>, which gave us a practical way to organize stylesheets into Base, Layout, Module and State rules. That concept of a &quot;Module&quot; is basically the exact ancestor of what we treat as a UI component today, whether it is a card, a button group, a navigation bar or an alert box.</p>
+<p>Around the same time, in August 2011, Twitter released <a href="https://getbootstrap.com/">Bootstrap</a>, and ZURB followed just a couple of months later with <a href="https://get.foundation/">Foundation</a>. Even though Bootstrap is not a heavy JavaScript application framework, it completely normalized the idea of assembling interfaces out of ready-made blocks: navbars, badges, alerts, tabs, modals and carousels. With Bootstrap 3 going mobile-first this summer and Foundation 5 just out, you can spin up a responsive grid with working interactive widgets in ten minutes.</p>
+<p>All of this changed rapid prototyping completely. You no longer have to reinvent the wheel from scratch every time you want to test an idea in the browser.</p>
+<h2>Putting blocks together instead of drawing pictures</h2>
+<p>When I prototype a new flow now, I rarely start by drawing every single state in a graphics editor. Instead, I grab a lightweight starter setup with Bootstrap or Foundation (or my own small set of SMACSS-style modules) and start assembling the page directly in HTML.</p>
+<p>A simple responsive layout with a navigation bar, a feedback alert and a few content cards takes less than a minute to put together:</p>
+<pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>container<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>alert alert-info<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    Your draft has been saved automatically.
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-sm-6 col-md-4<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>panel panel-default<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>panel-heading<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Project overview<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>panel-body<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>Quick summary text to test how real copy wraps on smaller screens.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#details<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>btn btn-primary<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Open details<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+<p>It does not need to look like the final polished product yet. The point is that in five minutes you have something alive in Chrome, Safari and on your phone. You can change the copy, add three more cards, test what happens when a headline wraps onto three lines, and immediately see how the grid behaves at 320px, 768px and 1280px.</p>
+<p>Try doing that manually in <a href="https://www.sketch.com/">Sketch</a> across three breakpoints and ten screens, and you will lose half a day just moving boxes around.</p>
+<h2>Where Balsamiq, InVision and Marvel fall short</h2>
+<p>I know a lot of designers rely on wireframing and click-through tools, and I have used plenty of them myself. <a href="https://balsamiq.com/">Balsamiq Mockups</a> is fine if you just want to sketch a rough layout in a meeting and throw it away an hour later, though a marker and a whiteboard are usually faster.</p>
+<p>Tools like <a href="https://www.invisionapp.com/">InVision</a>, or the new <a href="https://marvelapp.com/">Marvel App</a> that lets you link screens directly from Dropbox, are definitely better than emailing a folder of numbered PNGs to a client. You can draw hotspots over static mockups and click from screen A to screen B.</p>
+<p>The problem is that they still only simulate a website. In reality you are still just looking at static images. Users cannot type into a search field, cannot open a real select menu on iOS, cannot scroll a sticky header smoothly, and cannot resize the browser to see how a responsive layout adapts. Worse, every time you want to test a small variation in copy or layout, you have to go back to Sketch or Photoshop, edit multiple artboards, export everything again and re-link the hotspots.</p>
+<p>In HTML, you edit one template or one CSS class, refresh the browser, and the whole prototype updates.</p>
+<h2>Real prototypes make user testing actually useful</h2>
+<p>The biggest reason I push for HTML prototyping is <strong>user testing</strong>.</p>
+<p>When you put a static mockup or a Balsamiq wireframe in front of a real person, half of the session is spent explaining what would happen if this were real: &quot;imagine you typed your email here&quot;, &quot;pretend this menu opens when you tap it&quot;, &quot;ignore that the text is cut off&quot;. People behave differently when they know they are looking at a drawing, and they tend to give polite, surface-level feedback.</p>
+<p>When you hand someone a phone or sit them in front of a laptop with a real HTML prototype, all that pretending disappears. You immediately see if a button is too small to tap with a thumb, if a form feels tedious to fill out, if a carousel hides important content, or if a navigation bar collapses in a confusing way on mobile.</p>
+<p>Clients and stakeholders react differently too. Showing a working prototype in a browser builds way more trust and clarity than presenting static slides. Instead of debating abstract ideas, everyone is clicking through the actual experience and spotting real usability problems early, when changing things is still cheap.</p>
+<h2>Designers should learn basic HTML, CSS and JavaScript</h2>
+<p>This brings me to something that always starts heated debates in our industry, but I strongly believe it: web designers should learn to write basic HTML, CSS and JavaScript.</p>
+<p>I am not saying every designer needs to become a full-time software engineer or architect complex backend code. You do not need to write production-ready JavaScript applications from scratch.</p>
+<p>What you do need is enough comfort with HTML semantics, CSS layout, and a bit of basic JavaScript or <a href="https://jquery.com/">jQuery</a> to connect states, toggle classes and use component libraries like Bootstrap or Foundation without fear.</p>
+<p>Once you understand the material you are actually designing for, everything changes. You stop handing developers impossible layouts that fall apart as soon as real data hits the page. You prototype much faster than drawing static screens by hand, and you spend your time testing real interfaces with real people instead of polishing fake pictures.</p>
+
+            </div>
+        </div>
+        
+
+
+<nav id="work-pagination" class="t__section" aria-label="Read next">
+    <div class="t__container">
+        <h2 class="h1">Read next</h2>
+        <ul class="t__grid t__grid--pagination">
+            <li class="t__grid__item">
+                <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                    <header class="t__card__header">
+                        <h3 class="t__card__title h4">
+                            <a class="t__card__link" data-public="true" href="/blog/mobile-first-viewports-and-why-stacking-columns-is-not-enough/" rel="bookmark">Mobile-first, viewports and why stacking columns is not enough</a>
+                        </h3>
+                        
+                            <p class="t__card__client">Design</p>
+                        
+                        
+                            <ul class="t__stats">
+                                <li><time datetime="2013-05-16">May 16, 2013</time></li>
+                            </ul>
+                        
+                    </header>
+                </article>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+        <div id="contact" class="contact t__section">
+    <div class="t__container">
+        <h2 class="contact__title h3">Get in touch</h2>
+        <p>If you want to chat about Embedded Development, Design Systems, or just say hello, feel free to reach out. I speak English, Italian, Ukrainian, and Russian, and I'm always open to a conversation.</p>
+        <a class="button t__hover t__hover--1" href="mailto:roman.horokhovatskyy@gmail.com" title="Write me an e-mail">E-mail</a>
+        <a class="button button--secondary t__hover t__hover--1" href="https://linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow"  target="_blank" title="Open my LinkedIn profile">LinkedIn</a>
+    </div>
+</div>
+
+    </article>
+</main>
+
+        <footer id="footer" class="footer">
+    <div class="t__container">
+        <h2 class="footer__title h4 t__typedivider">Find me on the internet</h2>
+        
+        <ul class="footer__social t__inline">
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://x.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="X">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M13.812 10.316 21.825 1h-1.899l-6.958 8.089L7.41 1H1l8.404 12.231L1 23h1.9l7.348-8.542L16.117 23h6.41l-8.716-12.684Zm-2.602 3.023-.851-1.218L3.583 2.43H6.5l5.468 7.82.852 1.219 7.107 10.166H17.01l-5.8-8.296Z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://www.linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M20.4 20.5H17v-5.6c0-1.3 0-3-1.9-3-1.8 0-2 1.4-2 2.9v5.7H9.3V9h3.4v1.6c.5-1 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3zm-15-13a2 2 0 01-2.1-2.1 2 2 0 112 2zm1.7 13H3.6V9H7v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://dribbble.com/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="Dribbble">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 24a12 12 0 110-24 12 12 0 010 24zm10.1-10.4a15 15 0 00-6.4-.4c1.4 3.7 2 6.7 2 7.3a10.3 10.3 0 004.4-6.9zM16 21.4c-.1-.8-.7-4-2.2-7.7a14 14 0 00-8 6.4 10.2 10.2 0 006.2 2.2c1.4 0 2.8-.3 4-.8zM4.4 19a16.3 16.3 0 018.7-7l-.8-1.7c-5.1 1.6-10 1.5-10.5 1.5v.3c0 2.6 1 5 2.6 6.9zM2 9.9c.4 0 4.6 0 9.4-1.2a65.5 65.5 0 00-3.8-6A10.3 10.3 0 002 10zm7.6-7.8c.3.3 2.1 2.9 3.8 6 3.7-1.4 5.2-3.5 5.4-3.8A10.2 10.2 0 0012 1.8c-.8 0-1.6 0-2.4.2zm10.3 3.4c-.2.3-1.9 2.5-5.7 4l.7 1.6.2.5a24 24 0 017.2.3c0-2.4-1-4.6-2.4-6.4z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://github.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/>
+</svg>
+                    </a>
+                </li>
+            
+        </ul>
+        
+        <p>© 2008–2026 Roman Horokhovatskyy. All rights reserved, including those of their respective owners. <a href="#top">Back to top ↑</a></p>
+        <div class="footer__logo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+        </div>
+    </div>
+</footer>
+
+        <div id="modal">
+    <div id="modal-container">
+        <button id="modal-close" title="Close modal">
+            <span class="t__vh">Close</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+</svg>
+        </button>
+        <h4>This work is protected by <abbr title="Non-disclosure agreement">NDA</abbr>s</h4>
+        <p>Please enter the password to proceed.</p>
+        <input id="modal-password" name="password" type="password" placeholder="Password" aria-label="Password" inputmode="numeric" pattern="[0-9]" autocomplete="current-password" minlength="6" maxlength="6" required>
+        <button id="modal-enter" class="t__hover t__hover--1">Enter</button>
+        <hr>
+        <p>Don’t have a password? Reach out to me at <a href="mailto:roman.horokhovatskyy@gmail.com" title="Send email to roman.horokhovatskyy@gmail.com">roman.horokhovatskyy@gmail.com</a>.</p>
+    </div>
+</div>
+
+        
+    <script src="/js/fancybox.js?v=13.0" defer></script>
+
+
+
+    <script src="/js/carousel.js?v=13.0" defer></script>
+
+
+<script src="/js/main.js?v=13.0" defer></script>
+
+    </body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Why starting with desktop mockups and stacking blocks into one column is fake mobile-first, why we should talk about viewports instead of devices, and why media performance matters just as much as layout.">
+<meta name="keywords" content="Roman, Horokhovatskyy, @horoman, @h0r0m4n, Product Design, Design Strategy, Interaction Design, User Interface Design, User Experience Design, Design Systems, AI">
+<meta name="author" content="Roman Horokhovatskyy">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="horoman.com">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="pinterest-rich-pin" content="false">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@h0r0m4n">
+<meta name="twitter:creator" content="@h0r0m4n">
+<meta name="twitter:title" content="Mobile-first, viewports and why stacking columns is not enough — Roman Horokhovatskyy">
+<meta name="twitter:description" content="Why starting with desktop mockups and stacking blocks into one column is fake mobile-first, why we should talk about viewports instead of devices, and why media performance matters just as much as layout.">
+<meta name="twitter:url" content="https://horoman.com/blog/mobile-first-viewports-and-why-stacking-columns-is-not-enough/">
+<meta name="twitter:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mobile-first, viewports and why stacking columns is not enough — Roman Horokhovatskyy">
+<meta property="og:description" content="Why starting with desktop mockups and stacking blocks into one column is fake mobile-first, why we should talk about viewports instead of devices, and why media performance matters just as much as layout.">
+<meta property="og:url" content="https://horoman.com/blog/mobile-first-viewports-and-why-stacking-columns-is-not-enough/">
+<meta property="og:site_name" content="Roman Horokhovatskyy">
+<meta property="og:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roman Horokhovatskyy">
+
+<meta property="article:published_time" content="2013-05-16">
+<meta property="article:author" content="Roman Horokhovatskyy">
+<meta property="article:section" content="Design">
+
+
+<title>Mobile-first, viewports and why stacking columns is not enough — Roman Horokhovatskyy</title>
+
+<link rel="canonical" href="https://horoman.com/blog/mobile-first-viewports-and-why-stacking-columns-is-not-enough/">
+<link rel="alternate" type="application/rss+xml" title="Roman Horokhovatskyy — Blog" href="https://horoman.com/feed.xml">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://horoman.com/llms.txt">
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Mobile-first, viewports and why stacking columns is not enough",
+    "description": "Why starting with desktop mockups and stacking blocks into one column is fake mobile-first, why we should talk about viewports instead of devices, and why media performance matters just as much as layout.",
+    "image": "https://horoman.com/static/preview.jpg",
+    "inLanguage": "en",
+    "datePublished": "2013-05-16",
+    "author": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    },
+    "articleSection": "Design",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://horoman.com/blog/mobile-first-viewports-and-why-stacking-columns-is-not-enough/"
+    }
+}
+</script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="https://horoman.com/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://horoman.com/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://horoman.com/favicon-16x16.png">
+<link rel="manifest" href="https://horoman.com/site.webmanifest">
+<link rel="mask-icon" href="https://horoman.com/safari-pinned-tab.svg" color="#fff">
+
+<link rel="preload" href="/static/fonts/colfax-web-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/klavika-web-display-black.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/css/style.css?v=13.0">
+
+
+    <link rel="stylesheet" href="/css/fancybox.css?v=13.0">
+
+
+
+    <link rel="stylesheet" href="/css/carousel.css?v=13.0">
+
+
+
+
+
+    <style>
+        :root {
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        }
+    </style>
+
+
+
+    </head>
+    <body data-pwd-hash="Mzc2MzAx" data-page-type="blog" data-site-url="https://horoman.com">
+        <div id="top"></div>
+        <header id="intro" class="t__section intro">
+    <div class="t__container">
+        
+        
+            <div class="intro__logo">
+                <a href="/" rel="home">
+                    <span class="t__vh">Roman Horokhovatskyy — Home</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+                </a>
+            </div>
+        
+        <nav class="intro__nav">
+            <ul>
+                <li>
+                    <a href="/blog/" class="intro__nav-link intro__nav-link--active">Blog</a>
+                </li>
+                <li>
+                    <a href="/case-studies/" data-protected="true" rel="nofollow" class="intro__nav-link ">Case studies</a>
+                    <span>&</span>
+                    <a href="/projects/" class="intro__nav-link ">
+                        Projects</a>
+                </li>
+                <li>
+                    <a href="/about/" class="intro__nav-link ">About me</a>
+                </li>
+                <li>
+                    <a href="#contact" class="intro__nav-link">Get in touch</a>
+                </li>
+            </ul>
+        </nav>
+        
+    </div>
+</header>
+<main>
+    <article class="post">
+        <header id="work-heading" class="t__section post__heading">
+            <div class="t__container">
+                
+                    <strong>Design</strong>
+                
+                <h1>Mobile-first, viewports and why stacking columns is not enough</h1>
+                
+                    <p class="t__lead">Why starting with desktop mockups and stacking blocks into one column is fake mobile-first, why we should talk about viewports instead of devices, and why media performance matters just as much as layout.</p>
+                
+            </div>
+        </header>
+        
+    <section id="work-meta" class="t__section post-meta" aria-label="Article details">
+        <div class="t__container">
+            <div class="post-meta__grid">
+                <div id="post-date">
+                    <h2 class="h6">Published</h2>
+                    <p><time datetime="2013-05-16">May 16, 2013</time></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <div id="work-content" class="t__section post__content">
+            <div class="t__container">
+                <p>Even though mobile traffic has been exploding for years and on many products smartphone visitors already outnumber desktop visitors, I still see the exact same habit on almost every new project: the team designs a wide desktop layout first, gets it approved, and only at the very end asks how to squeeze it onto a phone.</p>
+<p>The result is almost always the same. Three columns become one endless vertical column stacked on top of each other, the sidebar gets dumped at the bottom of the page where nobody will ever scroll, and the whole thing gets labeled &quot;responsive&quot;.</p>
+<p>That is not mobile-first design. It is desktop-first design folded into a narrow box.</p>
+<h2>Why designers default to desktop (and why it hurts the product)</h2>
+<p>I understand why it happens. Most of us spent years designing on big 24-inch or 27-inch monitors, so starting with a 1200px canvas feels comfortable and familiar. You have tons of empty space, so you never have to make hard decisions about what actually matters: you throw in a giant hero carousel, three promotional banners, a sidebar widget, social feeds and a multi-column footer because there is room for all of it.</p>
+<p>When you change the process and actually start <strong>mobile-first</strong>, the way <a href="https://www.lukew.com/">Luke Wroblewski</a> laid out in his book <a href="https://abookapart.com/products/mobile-first">Mobile First</a>, everything changes.</p>
+<p>Starting from a narrow viewport forces you to be very clear from day one. You have limited space, limited attention and often a slower mobile connection. You have to decide what the primary user task really is, remove unnecessary elements, establish clear content hierarchy, and make sure the core flow works cleanly with zero extras.</p>
+<p>Then, as more space becomes available, you apply <strong>progressive enhancement</strong>: you introduce multi-column grids, secondary navigation, richer sidebars and wider layouts step by step using <code>min-width</code> media queries in CSS:</p>
+<pre class="language-css"><code class="language-css"><span class="token comment">/* Base styles for the smallest viewport */</span>
+<span class="token selector">.article-item</span> <span class="token punctuation">{</span>
+  <span class="token property">width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span>
+  <span class="token property">margin-bottom</span><span class="token punctuation">:</span> 1.5em<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* Enhance layout only when the viewport has enough room */</span>
+<span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 45em<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+  <span class="token selector">.article-item</span> <span class="token punctuation">{</span>
+    <span class="token property">float</span><span class="token punctuation">:</span> left<span class="token punctuation">;</span>
+    <span class="token property">width</span><span class="token punctuation">:</span> 48%<span class="token punctuation">;</span>
+    <span class="token property">margin-right</span><span class="token punctuation">:</span> 2%<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Instead of writing complex desktop CSS and then overriding half of it with <code>max-width</code> rules to hide things on phones, your stylesheet stays smaller, cleaner and easier to reason about.</p>
+<h2>Stop saying &quot;tablet&quot; and &quot;desktop&quot; experiences. Talk about viewports.</h2>
+<p>Back in 2010 when <a href="/blog/responsive-web-design-and-thinking-beyond-devices/">I first wrote about Responsive Web Design</a>, I already felt uneasy about splitting the web into rigid device buckets. Three years later, people still talk about &quot;the mobile version&quot;, &quot;the tablet experience&quot; and &quot;the desktop layout&quot; as if screen width tells you what hardware someone is holding.</p>
+<p>It does not, and thinking that way leads to bad design decisions.</p>
+<p>Think about how people actually use big desktop monitors every day. Plenty of users keep two browser windows side by side on a 27-inch screen, or resize a browser window down to 500px wide while reading documentation next to a code editor. Did their desktop computer suddenly turn into a smartphone or a tablet? Of course not. They still have a mouse, a physical keyboard and a fast connection, just inside a narrower <strong>viewport</strong>.</p>
+<p>At the same time, some large tablets and small laptops share the exact same pixel width, while one uses touch and the other uses a trackpad.</p>
+<p>That is why I stopped designing for &quot;devices&quot; and started designing strictly for <strong>viewports</strong>. Your layout breakpoints should happen where the content and typography actually start feeling cramped or stretched, not at arbitrary iPhone or iPad dimensions.</p>
+<h2>Mobile-first also means media and performance</h2>
+<p>One of the biggest flaws in how mobile-first is practiced today is treating it as purely a layout exercise.</p>
+<p>I constantly inspect &quot;mobile-first&quot; websites that stack their columns cleanly on a 320px viewport while still downloading a 1600px hero JPEG, five high-resolution background textures and heavy desktop JavaScript bundles over a 3G mobile connection. Hiding a desktop banner with <code>display: none</code> does not stop the browser from downloading it.</p>
+<p>If you are serious about mobile-first, media and assets have to follow the same progressive enhancement mindset:</p>
+<ul>
+<li>Load heavy decorative background images only inside larger <code>min-width</code> media queries so small viewports never download them.</li>
+<li>Use vector <a href="https://www.w3.org/Graphics/SVG/">SVG</a> for icons and logos instead of bloated sprite sheets or oversized PNGs.</li>
+<li>Avoid shipping massive desktop photos to small screens by using server-side image resizing or early responsive image tools like <a href="https://github.com/scottjehl/picturefill">Picturefill</a> until browsers finally agree on a native HTML standard.</li>
+<li>Keep your base JavaScript lean and load heavier interactive widgets only when the viewport and capability actually need them.</li>
+</ul>
+<p>True mobile-first is not about shrinking a desktop site at the end of a sprint. It is about prioritizing core content, designing fluidly around viewports instead of device labels, and respecting bandwidth and performance from the very first line of CSS.</p>
+
+            </div>
+        </div>
+        
+
+
+<nav id="work-pagination" class="t__section" aria-label="Read next">
+    <div class="t__container">
+        <h2 class="h1">Read next</h2>
+        <ul class="t__grid t__grid--pagination">
+            <li class="t__grid__item">
+                <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                    <header class="t__card__header">
+                        <h3 class="t__card__title h4">
+                            <a class="t__card__link" data-public="true" href="/blog/switching-from-coda-to-sublime-text-2/" rel="bookmark">Switching from Coda to Sublime Text 2</a>
+                        </h3>
+                        
+                            <p class="t__card__client">Tools</p>
+                        
+                        
+                            <ul class="t__stats">
+                                <li><time datetime="2012-12-27">December 27, 2012</time></li>
+                            </ul>
+                        
+                    </header>
+                </article>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+        <div id="contact" class="contact t__section">
+    <div class="t__container">
+        <h2 class="contact__title h3">Get in touch</h2>
+        <p>If you want to chat about Embedded Development, Design Systems, or just say hello, feel free to reach out. I speak English, Italian, Ukrainian, and Russian, and I'm always open to a conversation.</p>
+        <a class="button t__hover t__hover--1" href="mailto:roman.horokhovatskyy@gmail.com" title="Write me an e-mail">E-mail</a>
+        <a class="button button--secondary t__hover t__hover--1" href="https://linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow"  target="_blank" title="Open my LinkedIn profile">LinkedIn</a>
+    </div>
+</div>
+
+    </article>
+</main>
+
+        <footer id="footer" class="footer">
+    <div class="t__container">
+        <h2 class="footer__title h4 t__typedivider">Find me on the internet</h2>
+        
+        <ul class="footer__social t__inline">
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://x.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="X">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M13.812 10.316 21.825 1h-1.899l-6.958 8.089L7.41 1H1l8.404 12.231L1 23h1.9l7.348-8.542L16.117 23h6.41l-8.716-12.684Zm-2.602 3.023-.851-1.218L3.583 2.43H6.5l5.468 7.82.852 1.219 7.107 10.166H17.01l-5.8-8.296Z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://www.linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M20.4 20.5H17v-5.6c0-1.3 0-3-1.9-3-1.8 0-2 1.4-2 2.9v5.7H9.3V9h3.4v1.6c.5-1 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3zm-15-13a2 2 0 01-2.1-2.1 2 2 0 112 2zm1.7 13H3.6V9H7v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://dribbble.com/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="Dribbble">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 24a12 12 0 110-24 12 12 0 010 24zm10.1-10.4a15 15 0 00-6.4-.4c1.4 3.7 2 6.7 2 7.3a10.3 10.3 0 004.4-6.9zM16 21.4c-.1-.8-.7-4-2.2-7.7a14 14 0 00-8 6.4 10.2 10.2 0 006.2 2.2c1.4 0 2.8-.3 4-.8zM4.4 19a16.3 16.3 0 018.7-7l-.8-1.7c-5.1 1.6-10 1.5-10.5 1.5v.3c0 2.6 1 5 2.6 6.9zM2 9.9c.4 0 4.6 0 9.4-1.2a65.5 65.5 0 00-3.8-6A10.3 10.3 0 002 10zm7.6-7.8c.3.3 2.1 2.9 3.8 6 3.7-1.4 5.2-3.5 5.4-3.8A10.2 10.2 0 0012 1.8c-.8 0-1.6 0-2.4.2zm10.3 3.4c-.2.3-1.9 2.5-5.7 4l.7 1.6.2.5a24 24 0 017.2.3c0-2.4-1-4.6-2.4-6.4z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://github.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/>
+</svg>
+                    </a>
+                </li>
+            
+        </ul>
+        
+        <p>© 2008–2026 Roman Horokhovatskyy. All rights reserved, including those of their respective owners. <a href="#top">Back to top ↑</a></p>
+        <div class="footer__logo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+        </div>
+    </div>
+</footer>
+
+        <div id="modal">
+    <div id="modal-container">
+        <button id="modal-close" title="Close modal">
+            <span class="t__vh">Close</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+</svg>
+        </button>
+        <h4>This work is protected by <abbr title="Non-disclosure agreement">NDA</abbr>s</h4>
+        <p>Please enter the password to proceed.</p>
+        <input id="modal-password" name="password" type="password" placeholder="Password" aria-label="Password" inputmode="numeric" pattern="[0-9]" autocomplete="current-password" minlength="6" maxlength="6" required>
+        <button id="modal-enter" class="t__hover t__hover--1">Enter</button>
+        <hr>
+        <p>Don’t have a password? Reach out to me at <a href="mailto:roman.horokhovatskyy@gmail.com" title="Send email to roman.horokhovatskyy@gmail.com">roman.horokhovatskyy@gmail.com</a>.</p>
+    </div>
+</div>
+
+        
+    <script src="/js/fancybox.js?v=13.0" defer></script>
+
+
+
+    <script src="/js/carousel.js?v=13.0" defer></script>
+
+
+<script src="/js/main.js?v=13.0" defer></script>
+
+    </body>
+</html>

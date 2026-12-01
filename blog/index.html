@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Thoughts, notes, and articles on product design, systems thinking, workflows, and technology.">
+<meta name="keywords" content="Roman, Horokhovatskyy, @horoman, @h0r0m4n, Product Design, Design Strategy, Interaction Design, User Interface Design, User Experience Design, Design Systems, AI">
+<meta name="author" content="Roman Horokhovatskyy">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="horoman.com">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="pinterest-rich-pin" content="false">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@h0r0m4n">
+<meta name="twitter:creator" content="@h0r0m4n">
+<meta name="twitter:title" content="Blog — Roman Horokhovatskyy">
+<meta name="twitter:description" content="Thoughts, notes, and articles on product design, systems thinking, workflows, and technology.">
+<meta name="twitter:url" content="https://horoman.com/blog/">
+<meta name="twitter:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog — Roman Horokhovatskyy">
+<meta property="og:description" content="Thoughts, notes, and articles on product design, systems thinking, workflows, and technology.">
+<meta property="og:url" content="https://horoman.com/blog/">
+<meta property="og:site_name" content="Roman Horokhovatskyy">
+<meta property="og:image" content="https://horoman.com/static/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roman Horokhovatskyy">
+
+
+<title>Blog — Roman Horokhovatskyy</title>
+
+<link rel="canonical" href="https://horoman.com/blog/">
+<link rel="alternate" type="application/rss+xml" title="Roman Horokhovatskyy — Blog" href="https://horoman.com/feed.xml">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://horoman.com/llms.txt">
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Roman Horokhovatskyy — Blog",
+    "url": "https://horoman.com/blog/",
+    "description": "Thoughts, notes, and articles on product design, systems thinking, workflows, and technology.",
+    "inLanguage": "en",
+    "author": {
+        "@type": "Person",
+        "@id": "https://horoman.com/#person",
+        "name": "Roman Horokhovatskyy",
+        "url": "https://horoman.com"
+    }
+}
+</script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="https://horoman.com/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://horoman.com/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://horoman.com/favicon-16x16.png">
+<link rel="manifest" href="https://horoman.com/site.webmanifest">
+<link rel="mask-icon" href="https://horoman.com/safari-pinned-tab.svg" color="#fff">
+
+<link rel="preload" href="/static/fonts/colfax-web-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/klavika-web-display-black.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/css/style.css?v=13.0">
+
+
+
+
+
+
+
+
+    <style>
+        :root {
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        }
+    </style>
+
+
+
+    </head>
+    <body data-pwd-hash="Mzc2MzAx" data-page-type="default" data-site-url="https://horoman.com">
+        <div id="top"></div>
+        <header id="intro" class="t__section intro">
+    <div class="t__container">
+        
+            <figure class="intro__avatar">
+                <a class="t__avatar t__hover t__hover--2" href="/" rel="home" title="Homepage">
+    <picture class="t__avatar">
+        <source type="image/webp" srcset="/static/assets/avatar-light.webp 1x, /static/assets/avatar-light@1.5x.webp 1.5x, /static/assets/avatar-light@2x.webp 2x" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)">
+        <source type="image/png" srcset="/static/assets/avatar-light.png 1x, /static/assets/avatar-light@1.5x.png 1.5x, /static/assets/avatar-light@2x.png 2x" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)">
+        
+            <source type="image/webp" srcset="/static/assets/avatar-dark.webp 1x, /static/assets/avatar-dark@1.5x.webp 1.5x, /static/assets/avatar-dark@2x.webp 2x" media="(prefers-color-scheme: dark)">
+            <source type="image/png" srcset="/static/assets/avatar-dark.png 1x, /static/assets/avatar-dark@1.5x.png 1.5x, /static/assets/avatar-dark@2x.png 2x" media="(prefers-color-scheme: dark)">
+        
+        <img src="/static/assets/avatar-light.png" width="96" height="143" loading="eager" decoding="async" alt="Roman Horokhovatskyy">
+    </picture>
+</a>
+
+                <div class="intro__avatar__ascii">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 495 495">
+  <path d="M148.8 156.5v-.6l5.5-2.8v1l-4.2 2v.2l4.2 2v1l-5.5-2.8Zm10.7-6-2.8 10.4h-1l2.9-10.4h1Zm7 6-5.5 2.8v-1l4.2-2v-.2l-4.2-2v-1l5.5 2.8v.6Zm-50 61.6-.3-.6 3.3-5.1.6 1-2.7 3.8h.1l4.6-.3.6 1-6.2.2Zm6.3-10.6 2.7 10.5-.8.4L122 208l.8-.5Zm9 1.8-3.3 5.2-.6-1 2.7-3.8-.1-.1-4.6.4-.6-1 6.2-.3.3.6Zm-12.5 78.3-.5-.3.3-6.2 1 .6-.4 4.6 3.9-2.6 1 .6-5.3 3.3Zm.1-12.3 7.7 7.7-.5.8-7.6-7.7.4-.8Zm8.8-3-.3 6.2-1-.6.4-4.6h-.1l-3.8 2.6-1-.6 5.2-3.3.6.3Zm28.3 74.1h-.6l-2.8-5.5h1l2 4.2h.2l2-4.2h1l-2.8 5.5Zm-6-10.7 10.4 2.8v1l-10.4-2.9v-1Zm6-7 2.8 5.5h-1l-2-4.2h-.2l-2 4.2h-1l2.8-5.5h.6Zm61.6 50-.6.3-5.1-3.3 1-.6 3.8 2.7v-.1l-.3-4.6 1-.6.2 6.2Zm-10.6-6.2 10.5-2.8.4.8-10.4 2.8-.5-.8Zm1.8-9.1 5.2 3.3-1 .6-3.8-2.6h-.1l.4 4.6-1 .6-.3-6.2.6-.3Zm78.3 12.5-.3.6-6.2-.4.6-1 4.6.4-2.6-3.9.6-.9 3.3 5.2Zm-12.3-.1 7.7-7.7.8.5-7.7 7.6-.8-.4Zm-3-8.8 6.2.4-.6.9-4.6-.4v.2-.1l2.6 3.8-.6 1-3.3-5.2.3-.6Zm74.1-28.3v.7l-5.5 2.7v-1l4.2-2v-.2.1l-4.2-2v-1.1l5.5 2.8Zm-10.7 6 2.8-10.4h1l-2.9 10.4h-1Zm-7-6 5.5-2.8v1L330 339v.1l4.2 2v1l-5.5-2.7v-.7Zm50-61.7.3.7-3.3 5.1-.6-1 2.7-3.8v.1l-.1-.1-4.6.3-.6-.9 6.2-.3Zm-6.2 10.7-2.8-10.5.8-.4 2.8 10.4-.8.5Zm-9.1-1.8 3.3-5.2.6 1-2.6 3.9v-.1.1l4.6-.4.6 1-6.2.3-.3-.6Zm12.5-78.3.6.3-.4 6.2-1-.6.4-4.6-3.9 2.6-.9-.6 5.2-3.3Zm-.1 12.3-7.7-7.7.5-.8 7.6 7.7-.4.8Zm-8.8 3 .4-6.2.9.6-.4 4.6h.2-.1l3.8-2.6 1 .6-5.2 3.3-.6-.3Zm-28.3-74.1h.7l2.7 5.5h-1l-2-4.2h-.2.1l-2 4.2h-1.1l2.8-5.5Zm6 10.7-10.4-2.8v-1l10.4 2.9v1Zm-6 7-2.8-5.5h1l2.1 4.2h.1l2-4.2h1l-2.7 5.5h-.7Zm-61.7-50 .7-.3 5.1 3.3-1 .6-3.8-2.7h.1l-.1.1.3 4.6-.9.6-.3-6.2Zm10.7 6.3-10.5 2.7-.4-.8 10.4-2.7.5.8Zm-1.8 9-5.2-3.3 1-.6 3.9 2.7h-.1l.1-.1-.4-4.6 1-.6.3 6.2-.6.3Zm-78.3-12.5.3-.5 6.2.3-.6 1-4.6-.4 2.6 3.9-.6 1-3.3-5.3Zm12.3.1-7.7 7.7-.8-.5 7.7-7.6.8.4Zm3 8.8-6.2-.3.6-1 4.6.4v-.1l-2.6-3.8.6-1 3.3 5.2-.3.6Z"/>
+  <path d="M126.5 134.4v-5.6h1v5.6h-1Zm-2.4-2.3v-1h5.7v1H124Zm11.5-1.3v1h-3.8v-1h3.8Zm-34.3 38.3-1.4-5.4.9-.3 1.4 5.5-.9.2Zm-2.8-1.6-.3-1 5.4-1.4.3 1-5.4 1.4Zm10.7-4.2.2.9-3.7 1-.2-1 3.7-1Zm-23.5 46.8-2.8-4.8.8-.5 2.8 4.9-.8.4Zm-3.2-.8-.5-.8 5-2.9.4.9-4.9 2.8Zm9.3-6.8.5.8-3.3 1.9-.5-.8 3.3-2Zm-10.3 51.1-4-4 .7-.6 4 4-.7.6Zm-3.3 0-.7-.7 4-4 .7.7-4 4Zm7.2-9 .7.7-2.7 2.7-.7-.7 2.7-2.7Zm3.2 52.1-4.9-2.8.5-.8 4.9 2.8-.5.8Zm-3.2.8-.8-.4 2.8-4.9.8.5-2.8 4.8ZM90 287l.8.5-1.9 3.3-.8-.5 2-3.3Zm17 48.6-5.5-1.5.2-.9 5.5 1.5-.3.9Zm-3 1.6-.9-.2 1.5-5.4 1 .2-1.5 5.4Zm1.8-11.3.9.2-1 3.7-1-.2 1-3.7Zm28.6 43.6h-5.6v-1h5.6v1Zm-2.3 2.4h-1v-5.7h1v5.7Zm-1.3-11.5h1v3.8h-1v-3.8Zm38.3 34.3-5.4 1.4-.3-.9 5.5-1.4.2.9Zm-1.6 2.9-1 .2-1.4-5.4 1-.3 1.4 5.4Zm-4.2-10.8.9-.2 1 3.7-1 .2-1-3.7Zm46.8 23.5-4.8 2.8-.5-.8 4.9-2.8.4.8Zm-.8 3.2-.8.5-2.9-5 .9-.4 2.8 4.9Zm-6.8-9.3.8-.5 1.9 3.3-.8.5-2-3.3Zm51.1 10.3-4 4-.6-.7 4-4 .6.7Zm0 3.3-.7.7-4-4 .7-.7 4 4Zm-9-7.2.7-.7 2.7 2.7-.7.7-2.7-2.7Zm52.1-3.2-2.8 4.9-.8-.5 2.8-4.9.8.5Zm.8 3.2-.4.8-4.9-2.8.5-.8 4.8 2.8ZM287 406l.5-.8 3.3 1.9-.5.8-3.3-2Zm48.6-17-1.5 5.5-.9-.2 1.5-5.5.9.3Zm1.6 3-.2.9-5.4-1.5.2-1 5.4 1.5Zm-11.3-1.8.2-.9 3.7 1-.2 1-3.7-1Zm43.6-28.6v5.6h-1v-5.6h1Zm2.4 2.3v1h-5.7v-1h5.7Zm-11.5 1.3v-1h3.8v1h-3.8Zm34.3-39.3 1.4 5.4-.9.3-1.4-5.5.9-.2Zm2.9 1.6.2 1-5.4 1.4-.3-1 5.4-1.4Zm-10.8 4.2-.2-.9 3.7-1 .2 1-3.7 1Zm23.5-45.8 2.8 4.8-.8.5-2.8-4.9.8-.4Zm3.2.8.5.8-5 2.9-.4-.9 4.9-2.8Zm-9.3 6.8-.5-.8 3.3-1.9.5.8-3.3 2Zm10.3-51.1 4 4-.7.6-4-4 .7-.6Zm3.3 0 .7.7-4 4-.7-.7 4-4Zm-7.2 9-.7-.7 2.7-2.7.7.7-2.7 2.7Zm-3.2-52.1 4.9 2.8-.5.8-4.9-2.8.5-.8Zm3.2-.8.8.4-2.8 4.9-.8-.5 2.8-4.8ZM406 209l-.8-.5 1.9-3.3.8.5-2 3.3Zm-17-49.6 5.5 1.5-.2.9-5.5-1.5.3-.9Zm3-1.6.9.2-1.5 5.4-1-.2 1.5-5.4Zm-1.8 11.3-.9-.2 1-3.7 1 .2-1 3.7Zm-28.6-42.6h5.6v1h-5.6v-1Zm2.3-2.4h1v5.7h-1V124Zm1.3 11.5h-1v-3.8h1v3.8Zm-39.3-34.3 5.4-1.4.3.9-5.5 1.4-.2-.9Zm1.6-2.8 1-.3 1.4 5.4-1 .3-1.4-5.4Zm4.2 10.7-.9.2-1-3.7 1-.2 1 3.7Zm-45.8-23.5 4.8-2.8.5.8-4.9 2.8-.4-.8Zm.8-3.2.8-.5 2.9 5-.9.4-2.8-4.9Zm6.8 9.3-.8.5-1.9-3.3.8-.5 2 3.3Zm-51.1-10.3 4-4 .6.7-4 4-.6-.7Zm0-3.3.7-.7 4 4-.7.7-4-4Zm9 7.2-.7.7-2.7-2.7.7-.7 2.7 2.7Zm-52.1 3.2 2.8-4.9.8.5-2.8 4.9-.8-.5Zm-.8-3.2.4-.8 4.9 2.8-.5.8-4.8-2.8ZM209 90l-.5.8-3.3-1.9.5-.8 3.3 2Zm-49.6 17 1.5-5.5.9.2-1.5 5.5-.9-.3Zm-1.6-3 .2-.9 5.4 1.5-.2 1-5.4-1.5Zm11.3 1.8-.2.9-3.7-1 .2-1 3.7 1Z" opacity=".8"/>
+  <path d="m101 99.9-2.8 10.4h-1l2.9-10.4h1Zm4.3 0-2.8 10.4h-1l2.9-10.4h.9Zm-45.6 59.4 1 10.8-.9.3-1-10.8 1-.3Zm4-1.4 1 10.7-.9.4-.9-10.8.9-.3ZM41 228.6l4.5 9.8-.7.6-4.6-9.8.7-.6Zm3.2-2.7 4.5 9.8-.7.6-4.5-9.8.7-.6Zm2.3 74.1 7.6 7.6-.4.8-7.7-7.6.5-.8Zm2.1-3.7 7.7 7.6-.5.8-7.6-7.6.4-.8Zm28.9 69.3 9.8 4.5-.1 1-9.8-4.6.1-1Zm.8-4.3L88 366l-.2 1-9.8-4.7.2-.9Zm49.8 55.3 10.8 1 .2.8-10.8-1-.2-.8Zm-.7-4.3 10.8 1 .1 1-10.8-1-.1-1Zm65.1 34.8 10.4-2.8.5.8-10.5 2.8-.4-.8Zm-2.2-3.7 10.5-2.8.5.8-10.5 2.8-.5-.8Zm74.5 10.8 8.8-6.2.7.6-8.8 6.2-.7-.6Zm-3.3-2.7 8.9-6.2.7.6-8.9 6.2-.7-.6Zm72.7-15.5 6.2-9 .9.4-6.2 8.9-.9-.4Zm-4-1.5 6.2-8.9.9.3-6.2 8.9-.9-.3Zm62.8-40.4 2.8-10.4h1l-2.9 10.4h-1Zm-4.3 0 2.8-10.4h1l-2.9 10.4h-.9Zm46.6-58.4-1-10.8.9-.3 1 10.8-1 .3Zm-4 1.4-1-10.7.9-.4.9 10.8-.9.3Zm22.7-70.7-4.5-9.8.7-.6 4.6 9.8-.7.6Zm-3.2 2.7-4.5-9.8.7-.6 4.5 9.8-.7.6Zm-3.3-75.1-7.6-7.6.4-.8 7.7 7.6-.5.8Zm-2.1 3.7-7.7-7.6.5-.8 7.6 7.6-.4.8Zm-27.9-68.3-9.8-4.5.1-1 9.8 4.6-.1 1Zm-.8 4.3L407 129l.2-1 9.8 4.7-.2.9Zm-49.8-55.3-10.8-1-.2-.8 10.8 1 .2.8Zm.7 4.3-10.8-1-.1-1 10.8 1 .1 1Zm-66.1-35.8-10.4 2.8-.5-.8 10.5-2.8.4.8Zm2.2 3.7-10.5 2.8-.5-.8 10.5-2.8.5.8Zm-73.5-9.8-8.8 6.2-.7-.6 8.8-6.2.7.6Zm3.3 2.7-8.9 6.2-.7-.6 8.9-6.2.7.6ZM160.8 59l-6.2 9-.9-.4 6.2-8.9.9.4Zm4 1.5-6.2 8.9-.9-.3 6.2-8.9.9.3Z" opacity=".5"/>
+  <path d="M72.4 80.3v-.5c.5 0 .8 0 1-.3.2-.2.3-.5.3-1v-1.4l.1-1 .4-.7.7-.4 1-.1v.8c-.3 0-.6 0-.7.2-.2 0-.4.2-.4.4l-.2.8v2.4l-.4.4c-.1.2-.3.3-.6.3l-1.2.1Zm3.5 5.5c-.4 0-.7 0-1-.2-.3 0-.5-.2-.7-.4l-.4-.7v-2.4c0-.4-.2-.8-.4-1-.2-.2-.5-.3-1-.3v-.5l1.2.1c.3 0 .5.2.6.3l.4.5v2.3c0 .3 0 .6.2.8 0 .2.2.4.4.5l.7.1v.9Zm-3.5-5v-1h1v1h-1ZM44 118v-.4c.4-.1.7-.3.9-.5v-1l-.2-1.4-.1-1 .2-.8.6-.5 1-.4.2.9c-.3 0-.6.1-.8.3l-.3.5.1.8.3 1.7v.6c0 .2 0 .4-.2.5 0 .2-.3.3-.6.5l-1 .3Zm4.5 4.7-1 .1c-.3 0-.6-.1-.8-.3l-.5-.6-.3-1-.2-1.3c-.1-.5-.3-.8-.5-1h-1l-.1-.5 1-.2.8.2.4.4.2.6.3 1.7.3.7c.1.2.3.4.5.4h.8l.1.8Zm-4.3-4.1-.2-1 1-.2.1 1-1 .2Zm-21.6 41.9-.2-.5c.4-.1.7-.4.8-.6.1-.3 0-.6-.1-1l-.5-1.3-.3-1v-.8l.5-.6 1-.6.3.8c-.4.1-.6.3-.7.5l-.2.5c0 .3 0 .5.2.8l.7 1.6.1.6-.1.6-.5.5-1 .5Zm5.3 3.7-1 .3-.8-.1-.6-.5-.5-1-.5-1.2c-.2-.4-.4-.7-.7-.8h-1l-.2-.4 1-.3h.8c.2 0 .3.2.5.3l.3.5.6 1.6.5.7c.1.2.3.3.5.3s.5 0 .8-.2l.3.8Zm-5.1-3.2-.4-1 1-.3.3.9-1 .4ZM10 205.7l-.3-.5c.4-.2.6-.5.7-.8 0-.2 0-.6-.4-1l-.7-1-.5-1c0-.3-.1-.5 0-.8 0-.2 0-.5.3-.7.2-.2.4-.5.8-.7l.4.7-.5.5c-.1.2-.2.4-.1.7l.4.7.9 1.4.3.6v.5l-.4.7-.9.7Zm6 2.6c-.4.2-.7.4-1 .4-.3.1-.6.1-.8 0a1 1 0 0 1-.7-.3l-.7-.8-.7-1.1c-.3-.4-.6-.6-.8-.7-.3 0-.6 0-1 .3l-.3-.4 1-.6.7-.1c.2 0 .4 0 .5.2l.4.5 1 1.4.5.6.6.2.8-.3.4.7Zm-5.7-2.2-.6-.9.8-.5.6.8-.8.6Zm-4.1 46.5-.4-.4c.4-.3.5-.6.5-1 0-.2-.1-.5-.5-.8l-1-1-.6-.8-.2-.7c0-.3 0-.6.2-.8l.6-.9.6.6-.4.7v.6l.5.7 1.2 1.2.4.5v.5c0 .2 0 .5-.2.7-.1.3-.4.6-.7.9Zm6.3 1.4-.8.6-.8.2-.8-.3a4 4 0 0 1-.8-.6l-1-1c-.3-.3-.6-.5-.8-.5-.3 0-.6.2-1 .5l-.3-.3.9-.8.6-.2h.6l.5.5 1.2 1.2.7.5h.6c.2 0 .4-.2.6-.4l.6.6Zm-6-1-.7-.8.7-.7.8.7-.7.7Zm5.7 47.3-.5-.3c.3-.4.4-.8.3-1 0-.3-.2-.6-.6-.8l-1.2-.8-.7-.6-.4-.7c-.1-.3 0-.5 0-.8 0-.3.2-.6.5-1l.7.5-.3.7.1.6.6.6 1.5 1 .4.3.2.5v.8l-.6 1Zm6.4 0c-.2.4-.4.7-.7.9a1 1 0 0 1-.7.3h-.8l-.9-.5-1.1-.8c-.4-.3-.7-.4-1-.3-.3 0-.5.2-.8.6l-.5-.3.8-.8c.2-.2.4-.4.6-.4h.6l.5.2 1.4 1c.3.2.5.3.8.3h.6c.2-.1.4-.3.5-.6l.7.5Zm-6 .2-.9-.5.6-.9.8.6-.5.8Zm14.3 44.3-.5-.2c.2-.5.2-.8 0-1 0-.3-.3-.5-.7-.7l-1.3-.5-.9-.5-.5-.6-.1-.8c0-.3 0-.7.3-1l.7.3c-.1.3-.2.5-.1.8 0 .2 0 .4.3.5.1.2.4.3.7.4l1.5.7.6.3.3.5v.7l-.3 1Zm6.3-1.2-.5 1-.6.4c-.3.1-.5.1-.8 0a4 4 0 0 1-1-.2l-1.3-.5c-.4-.2-.8-.2-1-.1-.3 0-.5.3-.7.8l-.5-.2.6-1c.1-.3.3-.4.5-.5.2-.1.4-.2.6-.1l.6.1 1.5.7.8.2c.3 0 .4 0 .6-.2l.5-.7.7.3Zm-5.9 1.4-1-.4.5-1 1 .4-.5 1Zm23 41.2-.6-.1v-1c-.2-.3-.5-.4-1-.5l-1.3-.3c-.4 0-.7-.2-1-.3a1 1 0 0 1-.6-.5 1 1 0 0 1-.3-.7v-1.1l.9.2v.8c0 .2.2.3.4.4.2.2.4.2.8.3l1.6.3c.3 0 .4.2.6.3.2 0 .3.2.4.4l.2.7-.1 1Zm6-2.4c-.1.4-.2.8-.4 1a1 1 0 0 1-.5.6l-.8.2h-1l-1.3-.3h-1c-.3.2-.5.5-.6 1l-.5-.1c.1-.5.2-.8.4-1 0-.4.2-.6.4-.7l.5-.2h.6l1.7.3.8.1.6-.3.3-.7.8.1Zm-5.6 2.5-1-.2.2-1 1 .2-.2 1Zm29.6 35.3h-.5c0-.5 0-.8-.3-1-.2-.2-.5-.3-1-.3h-1.4l-1-.1-.7-.4-.4-.7-.1-1h.8c0 .3 0 .6.2.7 0 .2.2.4.4.4l.8.2h2.4l.4.4c.2.1.3.3.3.6l.1 1.2Zm5.5-3.5c0 .4 0 .7-.2 1 0 .3-.2.5-.4.7l-.7.4h-2.4c-.4 0-.8.2-1 .4-.2.2-.3.5-.3 1h-.5l.1-1.2c0-.3.2-.5.3-.6l.5-.4h2.3c.3 0 .6 0 .8-.2.2 0 .4-.2.5-.4l.1-.7h.9Zm-5 3.5h-1v-1h1v1ZM118 451h-.4a2 2 0 0 0-.5-.9c-.2-.1-.6-.2-1 0l-1.4.2a4 4 0 0 1-1 .1l-.8-.2-.5-.6-.4-1 .9-.2c0 .3.1.6.3.8l.5.3.8-.1 1.7-.3h.6c.2 0 .4 0 .5.2.2 0 .3.3.5.6l.3 1Zm4.7-4.5.1 1c0 .3-.1.6-.3.8l-.6.5-1 .3-1.3.2c-.5.1-.8.3-1 .5v1l-.5.1-.2-1 .2-.8.4-.4.6-.2 1.7-.3.7-.3c.2-.1.4-.3.4-.5v-.8l.8-.1Zm-4.1 4.3-1 .2-.2-1 1-.1.2 1Zm41.9 21.6-.5.2c-.1-.4-.4-.7-.6-.8-.3-.1-.6 0-1 .1l-1.3.5-1 .3h-.8l-.6-.5-.6-1 .8-.3c.1.4.3.6.5.7l.5.2c.3 0 .5 0 .8-.2l1.6-.7.6-.1.6.1.5.5.5 1Zm3.7-5.3.3 1-.1.8-.5.6-1 .5-1.2.5c-.4.2-.7.4-.8.7v1l-.4.2-.3-1v-.8c0-.2.2-.3.3-.5l.5-.3 1.6-.6.7-.5c.2-.1.3-.3.3-.5s0-.5-.2-.8l.8-.3Zm-3.2 5.1-1 .4-.3-1 .9-.3.4 1Zm44.7 12.8-.5.3c-.2-.4-.5-.6-.8-.7-.2 0-.6 0-1 .4l-1 .7-1 .5c-.3 0-.5.1-.8 0-.2 0-.5 0-.7-.3-.2-.2-.5-.4-.7-.8l.7-.4.5.5c.2.1.4.2.7.1l.7-.4 1.4-.9.6-.3h.5l.7.4.7.9Zm2.6-6c.2.4.4.7.4 1 .1.3.1.6 0 .8 0 .3-.1.5-.3.7l-.8.7-1.1.7c-.4.3-.6.6-.7.8 0 .3 0 .6.3 1l-.4.3-.6-1-.1-.7c0-.2 0-.4.2-.5l.5-.4 1.4-1 .6-.5.2-.6-.3-.8.7-.4Zm-2.2 5.7-.9.6-.5-.8.8-.6.6.8Zm46.5 4.1-.4.4c-.3-.4-.6-.5-1-.5-.2 0-.5.1-.8.5l-1 1-.8.6-.7.2c-.3 0-.6 0-.8-.2l-.9-.6.6-.6.7.4h.6l.7-.5 1.2-1.2.5-.4h.5c.2 0 .5 0 .7.2.3.1.6.4.9.7Zm1.4-6.3.6.8.2.8-.3.8a4 4 0 0 1-.6.8l-1 1c-.3.3-.5.6-.5.8 0 .3.2.6.5 1l-.3.3-.8-.9-.2-.6v-.6l.5-.5 1.2-1.2.5-.7v-.6c0-.2-.2-.4-.4-.6l.6-.6Zm-1 6-.8.7-.7-.7.7-.8.7.7Zm47.3-5.7-.3.5c-.4-.3-.8-.4-1-.3-.3 0-.6.2-.8.6l-.8 1.2-.6.7-.7.4c-.3.1-.5 0-.8 0-.3 0-.6-.2-1-.5l.5-.7.7.3.6-.1.6-.6 1-1.5c0-.2.2-.3.3-.4l.5-.2h.8l1 .6Zm0-6.4c.4.2.7.4.9.7.2.2.3.4.3.7v.8l-.5.9-.8 1.1c-.3.4-.4.7-.3 1 0 .3.2.5.6.8l-.3.5-.8-.8c-.2-.2-.4-.4-.4-.6v-.6l.2-.5 1-1.4c.2-.3.3-.5.3-.8v-.6a1 1 0 0 0-.6-.5l.5-.7Zm.2 6-.5.9-.9-.6.6-.8.8.5Zm44.3-14.3-.2.5c-.5-.2-.8-.2-1 0-.3 0-.5.3-.7.7l-.5 1.3-.5.9-.6.5-.8.1c-.3 0-.7 0-1-.3l.3-.7c.3.1.5.2.8.1.2 0 .4 0 .5-.3.2-.1.3-.4.4-.7l.7-1.5.3-.6.5-.3h.7l1 .3Zm-1.2-6.3 1 .5.4.6c.1.3.1.5 0 .8 0 .3 0 .7-.2 1l-.5 1.3c-.2.4-.2.8-.1 1 0 .3.3.5.8.7l-.2.5-1-.6c-.3-.1-.4-.3-.5-.5a1 1 0 0 1-.1-.6l.1-.6.7-1.5.2-.8c0-.3 0-.4-.2-.6l-.7-.5.3-.7Zm1.4 5.9-.4 1-1-.5.4-1 1 .5Zm41.2-23-.1.6h-1c-.3.2-.4.5-.5 1l-.3 1.3c0 .4-.2.7-.3 1a1 1 0 0 1-.5.6 1 1 0 0 1-.7.3h-1.1l.2-.9h.8c.2 0 .3-.2.4-.4.2-.2.2-.4.3-.8l.3-1.6c0-.3.2-.4.3-.6 0-.2.2-.3.4-.4l.7-.2 1 .1Zm-2.4-6c.4.1.8.2 1 .4.3.1.5.3.6.5l.2.8v1l-.3 1.3v1c.2.3.5.5 1 .6l-.1.5c-.5-.1-.8-.2-1-.4-.4 0-.6-.2-.7-.4a1 1 0 0 1-.2-.5v-.6l.3-1.7.1-.8c0-.2-.1-.4-.3-.5l-.7-.4.1-.8Zm2.5 5.6-.2 1-1-.2.2-1 1 .2Zm35.3-30.6v.5c-.5 0-.8 0-1 .3-.2.2-.3.5-.3 1v1.4l-.1 1-.4.7-.7.4-1 .1v-.8c.3 0 .6 0 .7-.2.2 0 .4-.2.4-.4l.2-.8v-2.4l.4-.4c.1-.2.3-.3.6-.3l1.2-.1Zm-3.5-5.5c.4 0 .7 0 1 .2.3 0 .5.2.7.4l.4.7v2.4c0 .4.2.8.4 1 .2.2.5.3 1 .3v.5l-1.2-.1c-.3 0-.5-.2-.6-.3a1 1 0 0 1-.4-.5v-2.3c0-.3 0-.6-.2-.8 0-.2-.2-.4-.4-.5l-.7-.1v-.9Zm3.5 5v1h-1v-1h1ZM451 377v.4a2 2 0 0 0-.9.5c-.1.2-.2.6 0 1l.2 1.4.1 1-.2.8-.6.5-1 .4-.2-.9c.3 0 .6-.1.8-.3l.3-.5-.1-.8-.3-1.7v-.6c0-.2 0-.4.2-.5 0-.2.3-.3.6-.5l1-.3Zm-4.5-4.7 1-.1c.3 0 .6.1.8.3l.5.6.3 1 .2 1.3c.1.5.3.8.5 1h1l.1.5-1 .2-.8-.2a1 1 0 0 1-.4-.4 2 2 0 0 1-.2-.6l-.3-1.7-.3-.7a.9.9 0 0 0-.5-.4h-.8l-.1-.8Zm4.3 4.1.2 1-1 .2-.1-1 1-.2Zm21.6-41.9.2.5c-.4.1-.7.4-.8.6-.1.3 0 .6.1 1l.5 1.3.3 1v.8l-.5.6-1 .6-.3-.8c.4-.1.6-.3.7-.5l.2-.5c0-.3 0-.5-.2-.8l-.7-1.6a2 2 0 0 1-.1-.6l.1-.6.5-.5 1-.5Zm-5.3-3.7 1-.3.8.1.6.5.5 1 .5 1.2c.2.4.4.7.7.8h1l.2.4-1 .3h-.8a1 1 0 0 1-.5-.3 2 2 0 0 1-.3-.5l-.6-1.6-.5-.7a.9.9 0 0 0-.5-.3c-.2 0-.5 0-.8.2l-.3-.8Zm5.1 3.2.4 1-1 .3-.3-.9 1-.4Zm12.8-44.7.3.5c-.4.2-.6.5-.7.8 0 .2 0 .6.4 1l.7 1 .5 1c0 .3.1.5 0 .8 0 .2 0 .5-.3.7-.2.2-.4.5-.8.7l-.4-.7.5-.5c.1-.2.2-.4.1-.7l-.4-.7-.9-1.4a2 2 0 0 1-.3-.6v-.6l.4-.6.9-.7Zm-6-2.6c.4-.2.7-.4 1-.4.3-.1.6-.1.8 0 .3 0 .5.1.7.3l.7.8.7 1.1c.3.4.6.6.8.7.3 0 .6 0 1-.3l.3.4-1 .6-.7.1a1 1 0 0 1-.5-.2 2 2 0 0 1-.4-.5l-1-1.4-.5-.6a.9.9 0 0 0-.6-.2l-.8.3-.4-.7Zm5.7 2.2.6.9-.8.5-.6-.8.8-.6Zm4.1-47.5.4.4c-.4.3-.5.6-.5 1 0 .2.1.5.5.8l1 1 .6.8.2.7c0 .3 0 .6-.2.8l-.6.9-.6-.6.4-.7v-.6l-.5-.7-1.2-1.2a2 2 0 0 1-.4-.5 1 1 0 0 1 0-.5c0-.2 0-.5.2-.7.1-.3.4-.6.7-.9Zm-6.3-1.4.8-.6.8-.2.8.3.8.6 1 1c.3.3.6.5.8.5.3 0 .6-.2 1-.5l.3.3-.9.8-.6.2a1 1 0 0 1-.6 0 2 2 0 0 1-.5-.5l-1.2-1.2-.7-.5a.9.9 0 0 0-.6 0c-.2 0-.4.2-.6.4l-.6-.6Zm6 1 .7.8-.7.7-.8-.7.7-.7Zm-5.7-46.3.5.3c-.3.4-.4.8-.3 1 0 .3.2.6.6.8l1.2.8.7.6.4.7c.1.3 0 .5 0 .8 0 .3-.2.6-.5 1l-.7-.5.3-.7-.1-.6-.6-.6-1.5-1a2 2 0 0 1-.4-.3 1 1 0 0 1-.2-.5v-.8l.6-1Zm-6.4 0c.2-.4.4-.7.7-.9.2-.2.4-.3.7-.3h.8l.9.5 1.1.8c.4.3.7.4 1 .3.3 0 .5-.2.8-.6l.5.3-.8.8c-.2.2-.4.4-.6.4a1 1 0 0 1-.6 0 2 2 0 0 1-.5-.2l-1.4-1c-.3-.2-.5-.3-.8-.3h-.6a1 1 0 0 0-.5.6l-.7-.5Zm6-.2.9.5-.6.9-.8-.6.5-.8Zm-14.3-44.3.5.2c-.2.5-.2.8 0 1 0 .3.3.5.7.7l1.3.5.9.5.5.6.1.8c0 .3 0 .7-.3 1l-.7-.3c.1-.3.2-.5.1-.8 0-.2 0-.4-.3-.5-.1-.2-.4-.3-.7-.4l-1.5-.7a2 2 0 0 1-.6-.3 1 1 0 0 1-.3-.5v-.7l.3-1Zm-6.3 1.2.5-1 .6-.4c.3-.1.5-.1.8 0 .3 0 .7 0 1 .2l1.3.5c.4.2.8.2 1 .1.3 0 .5-.3.7-.8l.5.2-.6 1c-.1.3-.3.4-.5.5a1 1 0 0 1-.6.1 2 2 0 0 1-.6-.1l-1.5-.7-.8-.2c-.3 0-.4 0-.6.2l-.5.7-.7-.3Zm5.9-1.4 1 .4-.5 1-1-.4.5-1Zm-23-41.2.6.1v1c.2.3.5.4 1 .5l1.3.3c.4 0 .7.2 1 .3.3.1.5.3.6.5.2.2.3.4.3.7v1.1l-.9-.2v-.8c0-.2-.2-.3-.4-.4-.2-.2-.4-.2-.8-.3l-1.6-.3a2 2 0 0 1-.6-.3 1 1 0 0 1-.4-.4l-.2-.7.1-1Zm-6 2.4c.1-.4.2-.8.4-1 .1-.3.3-.5.5-.6l.8-.2h1l1.3.3h1c.3-.2.5-.5.6-1l.5.1c-.1.5-.2.8-.4 1 0 .4-.2.6-.4.7a1 1 0 0 1-.5.2 2 2 0 0 1-.6 0l-1.7-.4h-.8c-.2 0-.4.1-.5.3l-.4.7-.8-.1Zm5.6-2.5 1 .2-.2 1-1-.2.2-1Zm-30.6-36.3h.5c0 .5 0 .8.3 1 .2.2.5.3 1 .3h1.4l1 .1.7.4.4.7.1 1h-.8c0-.3 0-.6-.2-.7a.9.9 0 0 0-.4-.4l-.8-.2H415a2 2 0 0 1-.6 0 1 1 0 0 1-.4-.4c-.2-.1-.3-.3-.3-.6l-.1-1.2Zm-5.5 3.5c0-.4 0-.7.2-1 0-.3.2-.5.4-.7l.7-.4h2.4c.4 0 .8-.2 1-.4.2-.2.3-.5.3-1h.5l-.1 1.2c0 .3-.2.5-.3.6a1 1 0 0 1-.5.4 2 2 0 0 1-.6 0h-1.7c-.3 0-.6 0-.8.2-.2 0-.4.2-.5.4l-.1.7h-.9Zm5-3.5h1v1h-1v-1ZM377 44h.4c.1.4.3.7.5.9h1l1.4-.2 1-.1.8.2.5.6.4 1-.9.2c0-.3-.1-.6-.3-.8a.9.9 0 0 0-.5-.3l-.8.1-1.7.3a2 2 0 0 1-.6 0 1 1 0 0 1-.5-.2c-.2 0-.3-.3-.5-.6l-.3-1Zm-4.7 4.5-.1-1c0-.3.1-.6.3-.8l.6-.5 1-.3 1.3-.2c.5-.1.8-.3 1-.5v-1l.5-.1.2 1-.2.8a1 1 0 0 1-.4.4 2 2 0 0 1-.6.2l-1.7.3-.7.3c-.2.1-.4.3-.4.5v.8l-.8.1Zm4.1-4.3 1-.2.2 1-1 .1-.2-1Zm-41.9-21.6.5-.2c.1.4.4.7.6.8.3.1.6 0 1-.1l1.3-.5 1-.3h.8l.6.5.6 1-.8.3c-.1-.4-.3-.6-.5-.7a.9.9 0 0 0-.5-.2c-.3 0-.5 0-.8.2l-1.6.7a2 2 0 0 1-.6.1 1 1 0 0 1-.6-.1l-.5-.5-.5-1Zm-3.7 5.3-.3-1 .1-.8.5-.6 1-.5 1.2-.5c.4-.2.7-.4.8-.7v-1l.4-.2.3 1v.8c0 .2-.2.3-.3.5a2 2 0 0 1-.5.3l-1.6.6-.7.5c-.2.1-.3.3-.3.5s0 .5.2.8l-.8.3Zm3.2-5.1 1-.4.3 1-.9.3-.4-1ZM289.3 10l.5-.3c.2.4.5.6.8.7.2 0 .6 0 1-.4l1-.7 1-.5c.3 0 .5-.1.8 0 .2 0 .5 0 .7.3.2.2.5.4.7.8l-.7.4-.5-.5a.9.9 0 0 0-.7-.1l-.7.4-1.4.9a2 2 0 0 1-.6.3 1 1 0 0 1-.6 0l-.6-.4-.7-.9Zm-2.6 6c-.2-.4-.4-.7-.4-1-.1-.3-.1-.6 0-.8 0-.3.1-.5.3-.7l.8-.7 1.1-.7c.4-.3.6-.6.7-.8 0-.3 0-.6-.3-1l.4-.3.6 1 .1.7c0 .2 0 .4-.2.5a2 2 0 0 1-.5.4l-1.4 1-.6.5-.2.6.3.8-.7.4Zm2.2-5.7.9-.6.5.8-.8.6-.6-.8Zm-47.5-4.1.4-.4c.3.4.6.5 1 .5.2 0 .5-.1.8-.5l1-1 .8-.6.7-.2c.3 0 .6 0 .8.2l.9.6-.6.6-.7-.4h-.6l-.7.5-1.2 1.2a2 2 0 0 1-.5.4 1 1 0 0 1-.5 0c-.2 0-.5 0-.7-.2-.3-.1-.6-.4-.9-.7Zm-1.4 6.3-.6-.8-.2-.8.3-.8.6-.8 1-1c.3-.3.5-.6.5-.8 0-.3-.2-.6-.5-1l.3-.3.8.9.2.6v.6l-.5.5-1.2 1.2-.5.7v.6c0 .2.2.4.4.6l-.6.6Zm1-6 .8-.7.7.7-.7.8-.7-.7Zm-46.3 5.7.3-.5c.4.3.8.4 1 .3.3 0 .6-.2.8-.6l.8-1.2.6-.7.7-.4c.3-.1.5 0 .8 0 .3 0 .6.2 1 .5l-.5.7-.7-.3-.6.1-.6.6-1 1.5a2 2 0 0 1-.3.4 1 1 0 0 1-.5.2h-.8l-1-.6Zm0 6.4c-.4-.2-.7-.4-.9-.7a1 1 0 0 1-.3-.7v-.8l.5-.9.8-1.1c.3-.4.4-.7.3-1 0-.3-.2-.5-.6-.8l.3-.5.8.8c.2.2.4.4.4.6v.6l-.2.5-1 1.4c-.2.3-.3.5-.3.8v.6c.1.2.3.4.6.5l-.5.7Zm-.2-6 .5-.9.9.6-.6.8-.8-.5Zm-44.3 14.3.2-.5c.5.2.8.2 1 0 .3 0 .5-.3.7-.7l.5-1.3.5-.9.6-.5.8-.1c.3 0 .7 0 1 .3l-.3.7c-.3-.1-.5-.2-.8-.1-.2 0-.4 0-.5.3-.2.1-.3.4-.4.7l-.7 1.5-.3.6a1 1 0 0 1-.5.3h-.7l-1-.3Zm1.2 6.3-1-.5-.4-.6c-.1-.3-.1-.5 0-.8 0-.3 0-.7.2-1l.5-1.3c.2-.4.2-.8.1-1 0-.3-.3-.5-.8-.7l.2-.5 1 .6c.3.1.4.3.5.5.1.2.2.4.1.6l-.1.6-.7 1.5-.2.8c0 .3 0 .4.2.6l.7.5-.3.7Zm-1.4-5.9.4-1 1 .5-.4 1-1-.5Zm-41.2 23 .1-.6h1c.3-.2.4-.5.5-1l.3-1.3c0-.4.2-.7.3-1 .1-.3.3-.5.5-.6.2-.2.4-.3.7-.3h1.1l-.2.9h-.8c-.2 0-.3.2-.4.4-.2.2-.2.4-.3.8l-.3 1.6c0 .3-.2.4-.3.6 0 .2-.2.3-.4.4l-.7.2-1-.1Zm2.4 6c-.4-.1-.8-.2-1-.4a1 1 0 0 1-.6-.5l-.2-.8v-1l.3-1.3v-1c-.2-.3-.5-.5-1-.6l.1-.5c.5.1.8.2 1 .4.4 0 .6.2.7.4l.2.5v.6l-.4 1.7v.8l.3.6.7.3-.1.8Zm-2.5-5.6.2-1 1 .2-.2 1-1-.2Z" opacity=".3"/>
+</svg>
+                </div>
+            </figure>
+        
+        
+            <div class="intro__logo">
+                <a href="/" rel="home">
+                    <span class="t__vh">Roman Horokhovatskyy — Home</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+                </a>
+            </div>
+        
+        <nav class="intro__nav">
+            <ul>
+                <li>
+                    <a href="/blog/" class="intro__nav-link intro__nav-link--active">Blog</a>
+                </li>
+                <li>
+                    <a href="/case-studies/" data-protected="true" rel="nofollow" class="intro__nav-link ">Case studies</a>
+                    <span>&</span>
+                    <a href="/projects/" class="intro__nav-link ">
+                        Projects</a>
+                </li>
+                <li>
+                    <a href="/about/" class="intro__nav-link ">About me</a>
+                </li>
+                <li>
+                    <a href="#contact" class="intro__nav-link">Get in touch</a>
+                </li>
+            </ul>
+        </nav>
+        
+    </div>
+</header>
+
+<main>
+    <section id="blog" class="blog t__section">
+        <div class="t__container">
+            <h1 class="h2">Blog</h1>
+            <p class="t__lead">Thoughts, notes, and articles on product design, systems thinking, workflows, and technology.</p>
+
+            
+                <ol class="t__grid t__grid--bits blog__list">
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-i-stopped-using-figma-and-prototype-in-code-with-ai/" rel="bookmark">Why I stopped using Figma and prototype directly in code with AI</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">AI</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2026-11-18">November 18, 2026</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/switching-from-macos-to-linux-with-omarchy/" rel="bookmark">Switching from macOS to Linux with Omarchy</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Tools</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2026-09-18">September 18, 2026</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/ditching-wireless-headphones-for-wired-audio-and-hifi/" rel="bookmark">Ditching wireless headphones for wired audio and Hi-Fi</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Tools</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2025-12-14">December 14, 2025</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-old-school-infrastructure-still-beats-the-cloud-for-most-projects/" rel="bookmark">Why old-school infrastructure still beats the cloud for most projects</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2022-11-04">November 4, 2022</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/a-design-system-is-not-a-figma-ui-kit/" rel="bookmark">A design system is not a Figma UI kit</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Design</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2021-10-14">October 14, 2021</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-information-architecture-will-always-matter-in-ux/" rel="bookmark">Why Information Architecture will always matter in UX</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Design</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2021-05-18">May 18, 2021</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-safari-on-ios-is-still-hard-to-beat-for-pure-usability/" rel="bookmark">Why Safari on iOS is still hard to beat for pure usability</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Design</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2020-10-12">October 12, 2020</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-im-moving-to-eleventy-for-my-site-and-documentation-projects/" rel="bookmark">Why I am moving to Eleventy for my site and documentation projects</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2020-04-16">April 16, 2020</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-native-apps-still-beat-hybrid-frameworks-on-accessibility-and-ux/" rel="bookmark">Why native apps still beat hybrid frameworks on accessibility and UX</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Accessibility</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2019-10-16">October 16, 2019</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-every-product-company-needs-service-design/" rel="bookmark">Why every product company needs Service Design</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Design</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2018-04-24">April 24, 2018</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/building-a-small-device-lab-with-browsersync-and-throttling/" rel="bookmark">Building a small device lab with Browsersync and DevTools throttling</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2017-06-15">June 15, 2017</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/exploring-webvr-a-frame-and-the-limits-of-mobile-vr/" rel="bookmark">Exploring WebVR, Mozilla A-Frame and the limits of mobile VR</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2016-09-22">September 22, 2016</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/moving-the-heavy-lifting-to-the-browser-with-es6-angularjs-and-webpack/" rel="bookmark">Moving the heavy lifting to the browser with ES6, AngularJS and Webpack</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2015-10-20">October 20, 2015</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/the-eu-cookie-banner-chaos-and-why-governments-need-ux-and-w3c/" rel="bookmark">The EU cookie banner chaos and why governments need UX and W3C</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Accessibility</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2015-06-18">June 18, 2015</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/faster-websites-with-responsive-images-srcset-and-picturefill/" rel="bookmark">Making websites faster with responsive images, srcset and Picturefill</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2014-11-12">November 12, 2014</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/moving-my-site-to-jekyll-and-github-pages/" rel="bookmark">Moving my site to Jekyll and GitHub Pages</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2014-07-22">July 22, 2014</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/writing-html-and-css-faster-with-jade-and-sass/" rel="bookmark">Writing HTML and CSS faster with Jade and Sass</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2013-12-28">December 28, 2013</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/atomic-design-pattern-lab-and-thinking-in-systems/" rel="bookmark">Atomic Design, Pattern Lab and why we need to think in systems</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Design</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2013-12-16">December 16, 2013</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/rapid-prototyping-in-html-and-why-static-mockups-fall-short/" rel="bookmark">Rapid prototyping in HTML and why static mockups fall short</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Design</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2013-11-26">November 26, 2013</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/mobile-first-viewports-and-why-stacking-columns-is-not-enough/" rel="bookmark">Mobile-first, viewports and why stacking columns is not enough</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Design</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2013-05-16">May 16, 2013</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/switching-from-coda-to-sublime-text-2/" rel="bookmark">Switching from Coda to Sublime Text 2</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Tools</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2012-12-27">December 27, 2012</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/falling-in-love-with-kirby-cms-and-why-i-prefer-it-to-wordpress/" rel="bookmark">Falling in love with Kirby CMS and why I prefer it to WordPress</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2012-10-18">October 18, 2012</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-i-switched-to-markdown-and-ia-writer/" rel="bookmark">Why I switched to Markdown and iA Writer for writing</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Tools</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2012-06-14">June 14, 2012</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/my-local-wordpress-and-frontend-setup-with-mamp-pro-and-codekit/" rel="bookmark">My local WordPress and front-end setup with MAMP PRO and CodeKit</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Tools</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2011-12-08">December 8, 2011</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/wordpress-custom-post-types-and-advanced-custom-fields/" rel="bookmark">WordPress, Custom Post Types and why Advanced Custom Fields changed my workflow</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Development</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2011-11-10">November 10, 2011</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/responsive-web-design-and-thinking-beyond-devices/" rel="bookmark">Responsive web design and thinking beyond fixed devices</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Accessibility</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2010-11-18">November 18, 2010</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/moving-beyond-photoshop-drawit-and-sketch/" rel="bookmark">Rethinking web design tools, from Photoshop to DrawIt and Sketch</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Tools</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2010-10-14">October 14, 2010</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-html5-gets-me-excited-about-the-web/" rel="bookmark">Why HTML5 gets me so excited about the future of the web</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Accessibility</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2010-09-01">September 1, 2010</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/first-impressions-of-the-iphone-3gs-and-the-mobile-web/" rel="bookmark">First impressions with the iPhone 3GS and the mobile web</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Design</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2009-09-18">September 18, 2009</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/cufon-sifr-and-the-future-of-web-fonts/" rel="bookmark">Cufon, sIFR and why web typography needs real standards</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Accessibility</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2008-11-24">November 24, 2008</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                        <li class="t__grid__item">
+                            <article class="t__card t__card--bits t__card--interactive blog__card t__hover t__hover--2">
+                                <header class="t__card__header">
+                                    <h3 class="t__card__title h4">
+                                        <a class="t__card__link" data-public="true" href="/blog/why-i-dont-believe-in-flash/" rel="bookmark">Why I don&#39;t believe in the future of Flash</a>
+                                    </h3>
+                                    
+                                        <p class="t__card__client">Accessibility</p>
+                                    
+                                    
+                                        <ul class="t__stats">
+                                            <li><time datetime="2007-03-15">March 15, 2007</time></li>
+                                        </ul>
+                                    
+                                </header>
+                                
+                            </article>
+                        </li>
+                    
+                </ol>
+            
+        </div>
+    </section>
+
+    <div id="contact" class="contact t__section">
+    <div class="t__container">
+        <h2 class="contact__title">Get in touch</h2>
+        <p>If you want to chat about Embedded Development, Design Systems, or just say hello, feel free to reach out. I speak English, Italian, Ukrainian, and Russian, and I'm always open to a conversation.</p>
+        <a class="button t__hover t__hover--1" href="mailto:roman.horokhovatskyy@gmail.com" title="Write me an e-mail">E-mail</a>
+        <a class="button button--secondary t__hover t__hover--1" href="https://linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow"  target="_blank" title="Open my LinkedIn profile">LinkedIn</a>
+    </div>
+</div>
+
+</main>
+
+        <footer id="footer" class="footer">
+    <div class="t__container">
+        <h2 class="footer__title h4 t__typedivider">Find me on the internet</h2>
+        
+        <ul class="footer__social t__inline">
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://x.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="X">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M13.812 10.316 21.825 1h-1.899l-6.958 8.089L7.41 1H1l8.404 12.231L1 23h1.9l7.348-8.542L16.117 23h6.41l-8.716-12.684Zm-2.602 3.023-.851-1.218L3.583 2.43H6.5l5.468 7.82.852 1.219 7.107 10.166H17.01l-5.8-8.296Z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://www.linkedin.com/in/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M20.4 20.5H17v-5.6c0-1.3 0-3-1.9-3-1.8 0-2 1.4-2 2.9v5.7H9.3V9h3.4v1.6c.5-1 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3zm-15-13a2 2 0 01-2.1-2.1 2 2 0 112 2zm1.7 13H3.6V9H7v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://dribbble.com/horoman/" rel="me noopener noreferrer nofollow" target="_blank" title="Dribbble">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 24a12 12 0 110-24 12 12 0 010 24zm10.1-10.4a15 15 0 00-6.4-.4c1.4 3.7 2 6.7 2 7.3a10.3 10.3 0 004.4-6.9zM16 21.4c-.1-.8-.7-4-2.2-7.7a14 14 0 00-8 6.4 10.2 10.2 0 006.2 2.2c1.4 0 2.8-.3 4-.8zM4.4 19a16.3 16.3 0 018.7-7l-.8-1.7c-5.1 1.6-10 1.5-10.5 1.5v.3c0 2.6 1 5 2.6 6.9zM2 9.9c.4 0 4.6 0 9.4-1.2a65.5 65.5 0 00-3.8-6A10.3 10.3 0 002 10zm7.6-7.8c.3.3 2.1 2.9 3.8 6 3.7-1.4 5.2-3.5 5.4-3.8A10.2 10.2 0 0012 1.8c-.8 0-1.6 0-2.4.2zm10.3 3.4c-.2.3-1.9 2.5-5.7 4l.7 1.6.2.5a24 24 0 017.2.3c0-2.4-1-4.6-2.4-6.4z"/>
+</svg>
+                    </a>
+                </li>
+            
+                <li class="footer__social__item t__inline__item t__inline__item--1">
+                    <a class="footer__social__link t__hover t__hover--1" href="https://github.com/h0r0m4n/" rel="me noopener noreferrer nofollow" target="_blank" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/>
+</svg>
+                    </a>
+                </li>
+            
+        </ul>
+        
+        <p>© 2008–2026 Roman Horokhovatskyy. All rights reserved, including those of their respective owners. <a href="#top">Back to top ↑</a></p>
+        <div class="footer__logo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 622 75">
+  <path d="M0 0h75v75H0z"/>
+  <path fill="#fff" fill-opacity=".3" d="M0 0h75v37.5H0z"/>
+  <path fill-rule="evenodd" d="M124.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M87 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M249 25a25 25 0 0 1-25 25l25 25h-75V0h50a25 25 0 0 1 25 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M174 0h50a25 25 0 0 1 0 50L174 0Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M224 0v50a25 25 0 0 0 0-50Z"/>
+  <path fill-rule="evenodd" d="M298.5 75a37.5 37.5 0 1 0 0-75 37.5 37.5 0 0 0 0 75Z" clip-rule="evenodd"/>
+  <path fill="#fff" fill-opacity=".3" d="M261 37.5h75a37.5 37.5 0 1 0-75 0Z"/>
+  <path d="M398 25 385.5 0 348 75h100L410.5 0 398 25Z"/>
+  <path fill="#fff" fill-opacity=".3" d="M398 25 385.5 0 348 75h25l25-50Z"/>
+  <path fill-rule="evenodd" d="M497.5 0 535 75h-75l37.5-75Z" clip-rule="evenodd"/>
+  <path d="M547 0h75v75h-75V0Z"/>
+  <path fill="#fff" fill-opacity=".3" fill-rule="evenodd" d="M547 0h75v75L547 0Z" clip-rule="evenodd"/>
+</svg>
+        </div>
+    </div>
+</footer>
+
+        <div id="modal">
+    <div id="modal-container">
+        <button id="modal-close" title="Close modal">
+            <span class="t__vh">Close</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+</svg>
+        </button>
+        <h4>This work is protected by <abbr title="Non-disclosure agreement">NDA</abbr>s</h4>
+        <p>Please enter the password to proceed.</p>
+        <input id="modal-password" name="password" type="password" placeholder="Password" aria-label="Password" inputmode="numeric" pattern="[0-9]" autocomplete="current-password" minlength="6" maxlength="6" required>
+        <button id="modal-enter" class="t__hover t__hover--1">Enter</button>
+        <hr>
+        <p>Don’t have a password? Reach out to me at <a href="mailto:roman.horokhovatskyy@gmail.com" title="Send email to roman.horokhovatskyy@gmail.com">roman.horokhovatskyy@gmail.com</a>.</p>
+    </div>
+</div>
+
+        
+
+
+
+<script src="/js/main.js?v=13.0" defer></script>
+
+    </body>
+</html>
