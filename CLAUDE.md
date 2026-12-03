@@ -31,6 +31,7 @@ When generating code, copy, or making architectural decisions, remember that the
   - `static/` - Static assets copied directly to `dist/` (fonts, raw assets, small videos).
   - `work/` - Markdown files for case studies, grouped into subdirectories by year (e.g., `2018`, `2021`). These form the `work` collection.
 - `dist/` - The compiled output directory (generated after build, git-ignored).
+- `tests/` - Local-only build smoke tests (`tests/build.test.mjs`, run via `npm test` after `npm run build` using Node's built-in `node:test`). Verifies NDA privacy guards, internal links/assets, `cacheBust` SHA-256 hashes, SEO/a11y basics, and blog frontmatter.
 - `eleventy.config.js` - The core configuration file defining collections, shortcodes, filters, and passthrough file copying.
 
 ## Custom Shortcodes (Nunjucks/Markdown)

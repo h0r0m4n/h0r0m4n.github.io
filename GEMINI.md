@@ -19,3 +19,4 @@ When making changes to the site, automatically bump `version` in `src/_data/site
 ## Workflow Notes
 - **Do not commit or push** until the user explicitly approves.
 - **Avoid `npm run clean`** unless explicitly needed, as it wipes `.cache` and forces `@11ty/eleventy-img` to re-encode all portfolio images. Use `npm run build` directly for fast incremental builds.
+- **Run local smoke tests (`npm test`)** after `npm run build` (powered by Node's built-in `node:test` in `tests/build.test.mjs`, local-only, zero extra deps). It checks NDA privacy guards, internal links/assets, SHA-256 `cacheBust` hashes, SEO/a11y basics, and blog metadata.

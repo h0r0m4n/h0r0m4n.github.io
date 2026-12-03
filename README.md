@@ -5,7 +5,8 @@
 1. Install: `npm install`
 2. Run: `npm start`, then open: <http://localhost:8080/>
 3. Build: `npm run build`
-4. Clean: `npm run clean` (Clears the `.cache` and `dist` directories if you encounter rendering issues and want a completely fresh build)
+4. Test: `npm test` (Local build smoke tests via `node:test` — verifies NDA protection, internal links, asset cache-busting hashes, SEO/a11y basics, and blog metadata against `dist/`)
+5. Clean: `npm run clean` (Clears the `.cache` and `dist` directories if you encounter rendering issues and want a completely fresh build)
 
 ## Copyright & Licensing
 

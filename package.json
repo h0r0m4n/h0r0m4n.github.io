@@ -13,7 +13,8 @@
     "build:js": "esbuild src/js/*.js --outdir=dist/js --minify",
     "build:eleventy": "ELEVENTY_ENV=production npx @11ty/eleventy",
     "start": "npm-run-all build:sass build:js --parallel watch:*",
-    "build": "npm-run-all build:sass build:js build:eleventy --sequential"
+    "build": "npm-run-all build:sass build:js build:eleventy --sequential",
+    "test": "node --test tests/*.test.mjs"
   },
   "repository": {
     "type": "git",
