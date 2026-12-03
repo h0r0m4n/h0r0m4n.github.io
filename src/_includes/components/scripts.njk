@@ -1,5 +1,5 @@
 {% if page.url == '/projects/' or type == 'work' or type == 'blog' %}
-    <script src="{{ '/js/fancybox.js' | url }}?v={{ site.version }}" defer></script>
+    <script src="{{ '/js/fancybox.js' | url | cacheBust }}" defer></script>
 {% endif %}
 
-<script src="{{ '/js/main.js' | url }}?v={{ site.version }}" defer></script>
+<script src="{{ '/js/main.js' | url | cacheBust }}" defer></script>

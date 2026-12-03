@@ -1,5 +1,6 @@
 import siteData from './src/_data/site.js';
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import outdent from 'outdent';
 import path from 'node:path';
@@ -36,6 +37,24 @@ export default function (eleventyConfig) {
 
     // Watch
     eleventyConfig.addWatchTarget('./src/sass/');
+    eleventyConfig.addWatchTarget('./src/js/');
+
+    // Per-file SHA-256 content hash for CSS/JS cache-busting (cleared each build)
+    const assetHashCache = new Map();
+    eleventyConfig.on('eleventy.before', () => assetHashCache.clear());
+
+    eleventyConfig.addFilter('cacheBust', (assetPath) => {
+        if (!assetHashCache.has(assetPath)) {
+            const diskPath = path.join('dist', assetPath.replace(/^\/+/, ''));
+            let hash = siteData.version;
+            if (fs.existsSync(diskPath)) {
+                const content = fs.readFileSync(diskPath);
+                hash = crypto.createHash('sha256').update(content).digest('hex').slice(0, 8);
+            }
+            assetHashCache.set(assetPath, hash);
+        }
+        return `${assetPath}?v=${assetHashCache.get(assetPath)}`;
+    });
 
     // Collections
     eleventyConfig.addCollection('work', function (collectionApi) {
