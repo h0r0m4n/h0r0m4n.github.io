@@ -11,12 +11,11 @@
     var isProjectsPage = body.dataset.pageType === 'projects';
     var siteUrl = body.dataset.siteUrl || '';
 
-    // ---- Service Worker Cleanup ----
-    if (window.navigator && navigator.serviceWorker) {
-        navigator.serviceWorker.getRegistrations()
-        .then(function(registrations) {
-            registrations.forEach(function(registration) {
-                registration.unregister();
+    // ---- Service Worker Registration ----
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/sw.js').catch(function () {
+                // Ignore registration failures (e.g., restricted browser contexts)
             });
         });
     }
@@ -38,13 +37,16 @@
         };
     }
 
-    // Close modal on esc button (not on work pages where carousel handles Escape)
+    // Close modals on esc button (not on work pages where carousel handles Escape)
     if (!isWorkPage) {
         document.addEventListener('keyup', function(event) {
             if (event.key === 'Escape') {
-                featuredModal.classList.remove('open');
-                featuredPassword.classList.remove('error');
-                featuredPassword.value = '';
+                if (featuredModal) {
+                    featuredModal.classList.remove('open');
+                    featuredPassword.classList.remove('error');
+                    featuredPassword.value = '';
+                }
+                closeOfflineModal();
             }
         });
     }
@@ -78,7 +80,30 @@
         });
     }
 
+    function isOfflineExcludedHref(href) {
+        if (!href) return false;
+        try {
+            var target = new URL(href, window.location.origin);
+            if (target.origin !== window.location.origin) return false;
+            return (
+                target.pathname === '/projects' ||
+                target.pathname.startsWith('/projects/') ||
+                target.pathname === '/case-studies' ||
+                target.pathname.startsWith('/case-studies/')
+            );
+        } catch (e) {
+            return false;
+        }
+    }
+
     document.addEventListener('click', function (event) {
+        var anchor = event.target.closest('a[href]');
+        if (anchor && (!navigator.onLine || body.dataset.offline) && isOfflineExcludedHref(anchor.getAttribute('href'))) {
+            event.preventDefault();
+            openOfflineModal(anchor);
+            return;
+        }
+
         var link = event.target.closest('a[data-protected="true"], .t__card__link');
         // Only for protected links (skip public blog links)
         if (!link || link.dataset.public === 'true') return;
@@ -97,7 +122,7 @@
         }
     }, false);
 
-    // If the user accesses `?pwd=...` (e.g. from CV), unlock and strip pwd from URL
+    // Handle URL query flags (`?pwd=...` unlock)
     var urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('pwd') === atob(passwordHash)) {
         localStorage.setItem(featuredWork, passwordHash);
@@ -106,6 +131,72 @@
         var cleanUrl = window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash;
         window.history.replaceState('', document.title, cleanUrl);
     }
+
+    // ---- Offline Banner & Modal ----
+    var offlineBanner = document.getElementById('offline-banner');
+    var offlineBannerText = document.getElementById('offline-banner-text');
+    var offlineModal = document.getElementById('offline-modal');
+    var offlineModalClose = document.getElementById('offline-modal-close');
+    var offlineModalOk = document.getElementById('offline-modal-ok');
+    var offlineModalTrigger = null;
+    var swOfflineReason = body.dataset.offline || '';
+
+    function openOfflineModal(triggerEl) {
+        if (!offlineModal) return;
+        offlineModalTrigger = triggerEl || document.activeElement;
+        offlineModal.classList.add('open');
+        if (offlineModalOk) offlineModalOk.focus();
+    }
+
+    function closeOfflineModal() {
+        if (!offlineModal || !offlineModal.classList.contains('open')) return;
+        offlineModal.classList.remove('open');
+        if (offlineModalTrigger && typeof offlineModalTrigger.focus === 'function') {
+            offlineModalTrigger.focus();
+        }
+        offlineModalTrigger = null;
+    }
+
+    if (offlineModalClose) {
+        offlineModalClose.addEventListener('click', closeOfflineModal);
+    }
+
+    if (offlineModalOk) {
+        offlineModalOk.addEventListener('click', closeOfflineModal);
+    }
+
+    // When SW falls back to Homepage for an unavailable offline route, normalize URL to `/`
+    if (swOfflineReason === 'unavailable' && window.location.pathname !== '/') {
+        window.history.replaceState('', document.title, '/');
+    }
+
+    function updateOfflineBanner(reason) {
+        if (!offlineBanner || !offlineBannerText) return;
+        if (reason || !navigator.onLine) {
+            offlineBannerText.textContent = 'You\u2019re offline \u2014 viewing cached content.';
+            offlineBanner.hidden = false;
+        } else {
+            offlineBanner.hidden = true;
+            offlineBannerText.textContent = '';
+        }
+    }
+
+    if (swOfflineReason === 'unavailable') {
+        updateOfflineBanner('cached');
+        openOfflineModal();
+    } else if (swOfflineReason || !navigator.onLine) {
+        updateOfflineBanner('cached');
+    }
+
+    window.addEventListener('offline', function () {
+        updateOfflineBanner('cached');
+    });
+
+    window.addEventListener('online', function () {
+        delete body.dataset.offline;
+        closeOfflineModal();
+        updateOfflineBanner('');
+    });
 
     // STRICT verify: If the local storage value is different redirect to the homepage natively.
     if (isWorkPage) {

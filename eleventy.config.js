@@ -21,7 +21,6 @@ export default function (eleventyConfig) {
         { "src/static/work/*.mp4": "/static/work" },
         { "src/static/preview.jpg": "/static/preview.jpg" },
         "src/*.{png,svg,ico}",
-        "src/site.webmanifest",
         "src/CNAME"
     ];
     passthroughCopies.forEach(copy => eleventyConfig.addPassthroughCopy(copy));
@@ -173,12 +172,8 @@ export default function (eleventyConfig) {
         `;
     });
 
-    async function getPictureMarkup(src, alt, widths, urlPath, outputDir, decoding = 'async', sizes = '(min-width: 50rem) 50rem, 100vw') {
-        const resetColor = "\x1b[0m";
-        const fgCyan = "\x1b[36m";
-        console.log(`[eleventy-img]${fgCyan} Processing ${src}...${resetColor}`);
-
-        let stats = await Image(src, {
+    async function runImageTransform(src, widths, urlPath, outputDir) {
+        return Image(src, {
             widths,
             formats: ["jpeg", "webp", "avif"],
             sharpJpegOptions: { quality: 85 },
@@ -192,6 +187,14 @@ export default function (eleventyConfig) {
             urlPath,
             outputDir,
         });
+    }
+
+    async function getPictureMarkup(src, alt, widths, urlPath, outputDir, decoding = 'async', sizes = '(min-width: 50rem) 50rem, 100vw') {
+        const resetColor = "\x1b[0m";
+        const fgCyan = "\x1b[36m";
+        console.log(`[eleventy-img]${fgCyan} Processing ${src}...${resetColor}`);
+
+        let stats = await runImageTransform(src, widths, urlPath, outputDir);
 
         let lowestSrc = stats["jpeg"][0];
         let largestSrc = stats["jpeg"][stats["jpeg"].length - 1];
@@ -355,6 +358,36 @@ export default function (eleventyConfig) {
                 ${img}
             </picture>
         `;
+    });
+
+    // Build canonical WebP fallback map for Home & About images precached by sw.js
+    eleventyConfig.addShortcode('offlineImageFallbacks', async function (testimonialSources = [], bookSources = []) {
+        const fallbacks = {
+            '/static/assets/avatar-light': '/static/assets/avatar-light@2x.webp',
+            '/static/assets/avatar-dark': '/static/assets/avatar-dark@2x.webp'
+        };
+
+        for (const src of testimonialSources) {
+            const stats = await runImageTransform(src, [64, 96, 128], '/static/testimonials', '.cache/img/testimonials');
+            const webpEntries = stats.webp || [];
+            const chosen = webpEntries.find(e => e.width === 128) || webpEntries[webpEntries.length - 1];
+            if (chosen) {
+                const prefix = chosen.url.replace(/-\d+w\.webp$/, '-');
+                fallbacks[prefix] = chosen.url;
+            }
+        }
+
+        for (const src of bookSources) {
+            const stats = await runImageTransform(src, [160, 240, 320], '/static/work', '.cache/img/work');
+            const webpEntries = stats.webp || [];
+            const chosen = webpEntries.find(e => e.width === 240) || webpEntries[webpEntries.length - 1];
+            if (chosen) {
+                const prefix = chosen.url.replace(/-\d+w\.webp$/, '-');
+                fallbacks[prefix] = chosen.url;
+            }
+        }
+
+        return JSON.stringify(fallbacks, null, 4);
     });
 
     // Enable syntax highlight

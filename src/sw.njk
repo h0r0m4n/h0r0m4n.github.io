@@ -1,0 +1,218 @@
+---
+permalink: /sw.js
+eleventyExcludeFromCollections: true
+---
+{%- set styleUrl = '/css/style.css' | url | cacheBust -%}
+{%- set mainJsUrl = '/js/main.js' | url | cacheBust -%}
+{%- set cacheTag = 'v' + site.version + '-' + (styleUrl | replace('/css/style.css?v=', '')) + '-' + (mainJsUrl | replace('/js/main.js?v=', '')) -%}
+{%- set testimonialSources = [] -%}
+{%- for t in testimonials -%}
+    {%- set testimonialSources = (testimonialSources.push('src/static/testimonials/' + (t.name | slugify) + '.jpg'), testimonialSources) -%}
+{%- endfor -%}
+{%- set bookSources = [] -%}
+{%- for r in reads -%}
+    {%- set bookSources = (bookSources.push('src/static/books/' + (r.title | slugify) + '.jpg'), bookSources) -%}
+{%- endfor -%}
+const CORE_CACHE = 'horoman-core-{{ cacheTag }}';
+const RUNTIME_CACHE = 'horoman-runtime-{{ cacheTag }}';
+const MAX_RUNTIME_ENTRIES = 80;
+
+const IMAGE_FALLBACKS = {% offlineImageFallbacks testimonialSources, bookSources %};
+const IMAGE_FALLBACK_ENTRIES = Object.entries(IMAGE_FALLBACKS);
+
+const PRECACHE_URLS = [
+    '/',
+    '/about/',
+    '/blog/',
+    '{{ styleUrl }}',
+    '{{ mainJsUrl }}',
+    '/static/fonts/colfax-web-regular.woff2',
+    '/static/fonts/colfax-web-bold.woff2',
+    '/static/fonts/klavika-web-display-black.woff2',
+    '/static/fonts/caveat-v15-latin-700.woff2'{% for post in collections.blog %},
+    '{{ post.url }}'{% endfor %}
+].concat(Object.values(IMAGE_FALLBACKS));
+
+const EXCLUDED_PREFIXES = ['/case-studies', '/projects'];
+const VIDEO_EXTENSIONS = /\.(?:mp4|webm|mov|m4v)$/i;
+const CACHEABLE_DESTINATIONS = new Set(['style', 'script', 'font', 'image']);
+
+function isExcludedPathname(pathname) {
+    return EXCLUDED_PREFIXES.some(function (prefix) {
+        return pathname === prefix || pathname.startsWith(prefix + '/');
+    });
+}
+
+function hasExcludedReferrer(request) {
+    if (!request.referrer) return false;
+    try {
+        const refUrl = new URL(request.referrer);
+        return refUrl.origin === self.location.origin && isExcludedPathname(refUrl.pathname);
+    } catch (e) {
+        return false;
+    }
+}
+
+function findImageFallbackUrl(pathname) {
+    for (let i = 0; i < IMAGE_FALLBACK_ENTRIES.length; i++) {
+        if (pathname.startsWith(IMAGE_FALLBACK_ENTRIES[i][0])) {
+            return IMAGE_FALLBACK_ENTRIES[i][1];
+        }
+    }
+    return null;
+}
+
+async function markOfflineResponse(response, reason) {
+    const html = await response.text();
+    const marked = html.replace(/<body\b/, '<body data-offline="' + reason + '"');
+    const headers = new Headers(response.headers);
+    headers.delete('content-length');
+    headers.delete('content-encoding');
+    headers.set('content-type', 'text/html; charset=utf-8');
+    return new Response(marked, {
+        status: 200,
+        statusText: 'OK',
+        headers: headers
+    });
+}
+
+async function getOfflineHomeResponse(reason) {
+    const cachedHome = await caches.match('/');
+    if (!cachedHome) return Response.error();
+    return markOfflineResponse(cachedHome, reason);
+}
+
+async function trimCache(cacheName, maxEntries) {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    if (keys.length <= maxEntries) return;
+    const excess = keys.length - maxEntries;
+    await Promise.all(keys.slice(0, excess).map(function (key) {
+        return cache.delete(key);
+    }));
+}
+
+self.addEventListener('install', function (event) {
+    event.waitUntil(
+        caches.open(CORE_CACHE)
+            .then(function (cache) {
+                return cache.addAll(PRECACHE_URLS);
+            })
+            .then(function () {
+                return self.skipWaiting();
+            })
+    );
+});
+
+self.addEventListener('activate', function (event) {
+    event.waitUntil(
+        caches.keys()
+            .then(function (keys) {
+                return Promise.all(
+                    keys
+                        .filter(function (key) {
+                            return key !== CORE_CACHE && key !== RUNTIME_CACHE;
+                        })
+                        .map(function (key) {
+                            return caches.delete(key);
+                        })
+                );
+            })
+            .then(function () {
+                return self.clients.claim();
+            })
+    );
+});
+
+self.addEventListener('fetch', function (event) {
+    const request = event.request;
+    if (request.method !== 'GET') return;
+    if (request.headers.has('range')) return;
+
+    const url = new URL(request.url);
+    if (url.origin !== self.location.origin) return;
+    if (url.pathname === '/sw.js') return;
+    if (VIDEO_EXTENSIONS.test(url.pathname)) return;
+
+    // HTML page navigations
+    if (request.mode === 'navigate') {
+        if (isExcludedPathname(url.pathname)) {
+            event.respondWith(
+                fetch(request.url, {
+                    cache: 'no-store',
+                    credentials: 'same-origin',
+                    redirect: 'manual'
+                }).catch(function () {
+                    return getOfflineHomeResponse('unavailable');
+                })
+            );
+            return;
+        }
+
+        event.respondWith(
+            fetch(request.url, {
+                cache: 'no-cache',
+                credentials: 'same-origin',
+                redirect: 'manual'
+            })
+                .then(function (response) {
+                    if (
+                        response &&
+                        response.ok &&
+                        !response.redirected &&
+                        response.type === 'basic' &&
+                        !url.searchParams.has('pwd')
+                    ) {
+                        const copy = response.clone();
+                        const targetCache = PRECACHE_URLS.includes(url.pathname) ? CORE_CACHE : RUNTIME_CACHE;
+                        caches.open(targetCache).then(function (cache) {
+                            cache.put(url.pathname, copy);
+                            if (targetCache === RUNTIME_CACHE) {
+                                trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
+                            }
+                        });
+                    }
+                    return response;
+                })
+                .catch(async function () {
+                    const normalizedPath = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
+                    const cached = (await caches.match(url.pathname)) || (await caches.match(normalizedPath));
+                    if (cached) {
+                        return markOfflineResponse(cached, 'cached');
+                    }
+                    return getOfflineHomeResponse('unavailable');
+                })
+        );
+        return;
+    }
+
+    // Static assets (CSS, JS, fonts, images) — never cache assets from excluded pages
+    if (isExcludedPathname(url.pathname) || hasExcludedReferrer(request)) return;
+    if (!CACHEABLE_DESTINATIONS.has(request.destination)) return;
+
+    event.respondWith(
+        caches.match(request).then(function (cached) {
+            if (cached) return cached;
+            return fetch(request)
+                .then(function (response) {
+                    if (response && response.ok && response.type === 'basic') {
+                        const copy = response.clone();
+                        caches.open(RUNTIME_CACHE).then(function (cache) {
+                            cache.put(request, copy);
+                            trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
+                        });
+                    }
+                    return response;
+                })
+                .catch(function () {
+                    if (request.destination === 'image') {
+                        const fallbackUrl = findImageFallbackUrl(url.pathname);
+                        if (fallbackUrl) {
+                            return caches.match(fallbackUrl);
+                        }
+                    }
+                    return Response.error();
+                });
+        })
+    );
+});

@@ -1,3 +1,4 @@
+{% set resolvedOverlay = css.overlay if css.overlay else ('color-mix(in srgb, ' + css.colorBackground + ' 98%, transparent)' if css.colorBackground else '') %}
 {% set cssVars = {
     '--color-primary': css.primary,
     '--color-secondary': css.secondary,
@@ -7,7 +8,7 @@
     '--color-neutral-3': css.neutral3,
     '--color-neutral-4': css.neutral4,
     '--color-thumbnail-hover': css.thumbnailHover,
-    '--color-overlay': css.overlay,
+    '--color-overlay': resolvedOverlay,
     '--color-background': css.colorBackground,
     '--shadow-1': css.shadowOne,
     '--shadow-2': css.shadowTwo

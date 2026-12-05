@@ -35,10 +35,7 @@
 </script>
 <noscript><style>main, article, #works { display: none !important; }</style></noscript>
 {% endif %}
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="horoman.com">
 <meta name="format-detection" content="telephone=no">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="pinterest-rich-pin" content="false">
 
 {% include 'components/head-twitter.njk' %}
@@ -53,9 +50,9 @@
 {% include 'components/head-jsonld.njk' %}
 
 <link rel="apple-touch-icon" sizes="180x180" href="{{ site.url + '/apple-touch-icon.png' | url }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ site.url + '/favicon-192x192.png' | url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ site.url + '/favicon-32x32.png' | url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ site.url + '/favicon-16x16.png' | url }}">
-<link rel="manifest" href="{{ site.url + '/site.webmanifest' | url }}">
 <link rel="mask-icon" href="{{ site.url + '/safari-pinned-tab.svg' | url }}" color="#fff">
 
 <link rel="preload" href="/static/fonts/colfax-web-regular.woff2" as="font" type="font/woff2" crossorigin>

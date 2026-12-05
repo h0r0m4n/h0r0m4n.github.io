@@ -10,7 +10,7 @@
     100%
         transform: translateX(calc(var(--size-s) * -1))
 
-#modal
+.modal
     display: none
 
     &.open
@@ -25,12 +25,12 @@
         justify-content: center
         background-color: var(--color-overlay)
 
-    &-container
+    &__container
         position: relative
         max-width: 360px
         padding: var(--size-s)
 
-    &-close
+    &__close
         border: none
         background: transparent
         margin: calc(var(--size-s) * -1) calc(var(--size-s) * -1) 0 0
@@ -53,34 +53,17 @@
         svg
             fill: var(--color-primary)
 
-    &-password
-        width: 100%
-        box-sizing: border-box
-        padding: var(--size-s)
-        border-radius: var(--radius-1)
-        border: 2px solid var(--color-neutral-1)
-
-        &:focus
-            outline: none
-            border-color: var(--color-tertiary)
-
-        &.error
-            border-color: red
-            @media (prefers-color-scheme: dark)
-                box-shadow: 0 0 2em red
-
-            &--play
-                animation: wiggle 500ms
-
-    &-enter
+    &__action
         display: inline-block
         border: none
-        color: #FFF
+        color: var(--color-background)
         background-color: var(--color-secondary)
+        font-family: var(--type-family-1b)
         border-radius: var(--radius-1)
         padding: var(--size-s) var(--size-m)
         margin-top: var(--size-s)
         text-decoration: none
+        cursor: pointer
         @media (prefers-color-scheme: dark)
             box-shadow: 0 0 0.5em var(--color-secondary)
 
@@ -90,5 +73,24 @@
 
     p
         font-size: 1rem
-        line-height: var(--type-height-2)
+        line-height: var(--type-height-1)
         margin-top: 0
+
+#modal-password
+    width: 100%
+    box-sizing: border-box
+    padding: var(--size-s)
+    border-radius: var(--radius-1)
+    border: 2px solid var(--color-neutral-1)
+
+    &:focus
+        outline: none
+        border-color: var(--color-tertiary)
+
+    &.error
+        border-color: red
+        @media (prefers-color-scheme: dark)
+            box-shadow: 0 0 2em red
+
+        &--play
+            animation: wiggle 500ms
