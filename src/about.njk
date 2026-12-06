@@ -186,21 +186,57 @@ css:
     <div class="about__website">
         <div class="t__container">
             <h2 class="h3 t__typedivider">About this website</h2>
-            <ul class="link-style">
-                <li>Uses a several typefaces:
-                    <ul class="link-style">
-                        <li><a href="https://processtypefoundry.com/fonts/colfax/" rel="noopener noreferrer nofollow" target="_blank">Colfax</a> and <a href="https://processtypefoundry.com/fonts/klavika-display/" rel="noopener noreferrer nofollow" target="_blank">Klavika Display</a> by Process Type Foundry.</li>
-                        <li><a href="https://fonts.google.com/specimen/Caveat#about" rel="noopener noreferrer nofollow" target="_blank">Caveat</a> by Impallari Type.</li>
+            <div class="about__colophon">
+                <div class="about__colophon__typefaces">
+                    <span class="about__colophon__label">Typography</span>
+                    <ul class="about__colophon__specimens">
+                        <li class="about__colophon__specimen">
+                            <span class="about__colophon__glyph about__colophon__glyph--display" aria-hidden="true">Aa</span>
+                            <a class="about__colophon__font" href="https://processtypefoundry.com/fonts/klavika-display/" rel="noopener noreferrer nofollow" target="_blank">Klavika Display</a>
+                            <span class="about__colophon__foundry">Process Type Foundry</span>
+                        </li>
+                        <li class="about__colophon__specimen">
+                            <span class="about__colophon__glyph about__colophon__glyph--body" aria-hidden="true">Aa</span>
+                            <a class="about__colophon__font" href="https://processtypefoundry.com/fonts/colfax/" rel="noopener noreferrer nofollow" target="_blank">Colfax</a>
+                            <span class="about__colophon__foundry">Process Type Foundry</span>
+                        </li>
+                        <li class="about__colophon__specimen">
+                            <span class="about__colophon__glyph about__colophon__glyph--script" aria-hidden="true">Aa</span>
+                            <a class="about__colophon__font" href="https://fonts.google.com/specimen/Caveat#about" rel="noopener noreferrer nofollow" target="_blank">Caveat</a>
+                            <span class="about__colophon__foundry">Impallari Type</span>
+                        </li>
                     </ul>
-                </li>
-                <li>This page scores ~90 of 100 on <a href="https://pagespeed.web.dev/report?url=https%3A%2F%2Fhoroman.com%2F" rel="noopener noreferrer nofollow" target="_blank">PageSpeed Insights</a>.</li>
-                <li>The theme of this website dynamically adjusts in response to your operating system's colour scheme.</li>
-                <li>Powered by <a href="https://11ty.dev" rel="noopener noreferrer nofollow" target="_blank">11ty</a> as static site generator, JavaScript, SASS and Nunjucks.</li>
-                <li>Hosted using <a href="https://pages.github.com" rel="noopener noreferrer nofollow" target="_blank">GitHub Pages</a> and <a href="https://github.com/features/actions" rel="noopener noreferrer nofollow" target="_blank">GitHub Actions</a>.</li>
-                <li>Privacy-friendly by design: no cookies, no analytics, and no third-party trackers (all fonts are self-hosted).</li>
-                <li>Works offline via a lightweight Service Worker — the homepage, about page, and all blog articles stay readable without an internet connection (media-heavy case studies and projects remain online-only).</li>
-                <li>Current site version is {{ site.version }}.</li>
-            </ul>
+                </div>
+
+                <dl class="about__colophon__specs">
+                    <div class="about__colophon__spec">
+                        <dt class="about__colophon__label">Stack</dt>
+                        <dd>Built with <a href="https://11ty.dev" rel="noopener noreferrer nofollow" target="_blank">11ty</a>, Nunjucks, Sass, and vanilla JavaScript.</dd>
+                    </div>
+                    <div class="about__colophon__spec">
+                        <dt class="about__colophon__label">Hosting</dt>
+                        <dd>Hosted on <a href="https://pages.github.com" rel="noopener noreferrer nofollow" target="_blank">GitHub Pages</a> and deployed via <a href="https://github.com/features/actions" rel="noopener noreferrer nofollow" target="_blank">GitHub Actions</a>.</dd>
+                    </div>
+                    <div class="about__colophon__spec">
+                        <dt class="about__colophon__label">Performance</dt>
+                        <dd>Scores ~90/100 on <a href="https://pagespeed.web.dev/report?url=https%3A%2F%2Fhoroman.com%2F" rel="noopener noreferrer nofollow" target="_blank">PageSpeed Insights</a> with responsive AVIF/WebP images and content-hashed assets.</dd>
+                    </div>
+                    <div class="about__colophon__spec">
+                        <dt class="about__colophon__label">Theme</dt>
+                        <dd>Adapts automatically to your operating system’s light or dark colour scheme.</dd>
+                    </div>
+                    <div class="about__colophon__spec">
+                        <dt class="about__colophon__label">Privacy</dt>
+                        <dd>No cookies, no analytics, and no third-party trackers. All fonts are self-hosted.</dd>
+                    </div>
+                </dl>
+
+                <div class="about__colophon__meta">
+                    <span class="about__colophon__meta-label">Site version</span>
+                    <span class="about__colophon__meta-leader" aria-hidden="true"></span>
+                    <span class="about__colophon__meta-value">v{{ site.version }}</span>
+                </div>
+            </div>
         </div>
     </div>
 </section>

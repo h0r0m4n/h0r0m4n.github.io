@@ -5,11 +5,9 @@
     </head>
     <body data-pwd-hash="{{ site.password | base64 }}" data-page-type="{% if type == 'work' or page.url == '/case-studies/' %}work{% elif type == 'blog' %}blog{% elif page.url == '/projects/' %}projects{% else %}default{% endif %}" data-site-url="{{ site.url }}">
         <div id="top"></div>
-        {% include 'components/offline-banner.njk' %}
         {{ content | safe }}
         {% include 'components/footer.njk' %}
         {% include 'components/modal.njk' %}
-        {% include 'components/offline-modal.njk' %}
         {% include 'components/scripts.njk' %}
     </body>
 </html>

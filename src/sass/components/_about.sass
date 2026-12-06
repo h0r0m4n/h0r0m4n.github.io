@@ -228,3 +228,124 @@
                 
                 &:hover
                     color: var(--color-secondary)
+
+    &__colophon
+        margin-top: var(--size-l)
+
+        &__label
+            display: block
+            font-family: var(--type-family-1a)
+            font-size: 0.7em
+            letter-spacing: 0.08em
+            text-transform: uppercase
+            color: rgba(255, 255, 255, 0.65)
+            margin-bottom: var(--size-xs)
+
+        &__typefaces
+            margin-bottom: var(--size-l)
+
+        &__specimens
+            list-style: none
+            padding: 0
+            margin: var(--size-s) 0 0
+            display: grid
+            grid-template-columns: 1fr
+            gap: var(--size-s)
+            @include mixins.mq-small
+                grid-template-columns: repeat(3, 1fr)
+                gap: var(--size-m)
+
+        &__specimen
+            display: flex
+            flex-direction: column
+            padding: var(--size-s) var(--size-m)
+            background-color: var(--color-neutral-4)
+            border: 1px solid var(--color-neutral-3)
+            border-radius: var(--radius-1)
+
+        &__glyph
+            font-size: 2.25em
+            line-height: 1.1
+            color: var(--color-primary)
+            margin-bottom: var(--size-xs)
+
+            &--display
+                font-family: var(--type-family-2)
+
+            &--body
+                font-family: var(--type-family-1b)
+
+            &--script
+                font-family: var(--type-family-3)
+                font-weight: 700
+
+        &__font
+            font-family: var(--type-family-1b)
+            font-size: 0.85em
+            color: var(--color-secondary)
+            text-decoration: none
+            align-self: flex-start
+            border-bottom: 1px solid rgba(255, 222, 51, 0.35)
+            padding-bottom: 0.05em
+            transition: border-color 150ms ease, color 150ms ease
+            &:hover, &:focus-visible
+                color: var(--color-primary)
+                border-bottom-color: var(--color-secondary)
+
+        &__foundry
+            font-size: 0.72em
+            color: rgba(255, 255, 255, 0.65)
+            margin-top: 0.25rem
+
+        &__specs
+            margin: 0
+            display: grid
+            grid-template-columns: 1fr
+            gap: var(--size-m)
+            @include mixins.mq-small
+                grid-template-columns: repeat(2, 1fr)
+                gap: var(--size-l) var(--size-xl)
+
+        &__spec
+            dd
+                margin: 0
+                font-size: 0.825em
+                line-height: 1.6
+                color: rgba(255, 255, 255, 0.86)
+
+                a
+                    color: var(--color-secondary)
+                    text-decoration: none
+                    border-bottom: 1px solid rgba(255, 222, 51, 0.35)
+                    padding-bottom: 0.05em
+                    transition: border-color 150ms ease, color 150ms ease
+                    &:hover, &:focus-visible
+                        color: var(--color-primary)
+                        border-bottom-color: var(--color-secondary)
+
+        &__meta
+            display: flex
+            align-items: center
+            gap: var(--size-s)
+            margin-top: var(--size-l)
+
+        &__meta-label
+            font-size: 0.7em
+            letter-spacing: 0.08em
+            text-transform: uppercase
+            color: rgba(255, 255, 255, 0.65)
+            white-space: nowrap
+
+        &__meta-leader
+            flex: 1 1 auto
+            min-width: var(--size-s)
+            border-bottom: 1px dotted var(--color-neutral-2)
+            transform: translateY(0.1em)
+
+        &__meta-value
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace
+            font-size: 0.825em
+            font-variant-numeric: tabular-nums
+            letter-spacing: 0.04em
+            color: rgba(255, 255, 255, 0.86)
+            white-space: nowrap

@@ -62,7 +62,6 @@ test('build output exists with required root files and excludes internal docs', 
         'llms.txt',
         'llms-full.txt',
         'CNAME',
-        'sw.js',
         'static/preview.jpg',
     ];
 
@@ -73,7 +72,7 @@ test('build output exists with required root files and excludes internal docs', 
         );
     }
 
-    const forbidden = ['CLAUDE.md', 'GEMINI.md', 'README.md', 'TODO.md', 'LICENSE', 'site.webmanifest'];
+    const forbidden = ['CLAUDE.md', 'GEMINI.md', 'README.md', 'TODO.md', 'LICENSE', 'site.webmanifest', 'sw.js'];
     for (const rel of forbidden) {
         assert.ok(
             !fs.existsSync(path.join(DIST, rel)),
@@ -286,71 +285,4 @@ test('blog posts have valid frontmatter, allowed categories, and appear in sitem
     }
 
     assert.deepEqual(issues, [], `Blog validation issues:\n${issues.join('\n')}`);
-});
-
-test('service worker precaches hashed core assets and excludes case studies, projects, and videos', () => {
-    const swPath = path.join(DIST, 'sw.js');
-    assert.ok(fs.existsSync(swPath), 'dist/sw.js must exist');
-    const sw = fs.readFileSync(swPath, 'utf8');
-
-    const styleHash = crypto
-        .createHash('sha256')
-        .update(fs.readFileSync(path.join(DIST, 'css/style.css')))
-        .digest('hex')
-        .slice(0, 8);
-    const mainJsHash = crypto
-        .createHash('sha256')
-        .update(fs.readFileSync(path.join(DIST, 'js/main.js')))
-        .digest('hex')
-        .slice(0, 8);
-
-    assert.ok(sw.includes(`/css/style.css?v=${styleHash}`), 'sw.js must precache style.css with matching cacheBust hash');
-    assert.ok(sw.includes(`/js/main.js?v=${mainJsHash}`), 'sw.js must precache main.js with matching cacheBust hash');
-    for (const font of [
-        '/static/fonts/colfax-web-regular.woff2',
-        '/static/fonts/colfax-web-bold.woff2',
-        '/static/fonts/klavika-web-display-black.woff2',
-        '/static/fonts/caveat-v15-latin-700.woff2',
-    ]) {
-        assert.ok(sw.includes(font), `sw.js must precache font ${font}`);
-    }
-    assert.ok(sw.includes('/static/testimonials/'), 'sw.js must precache testimonial avatar fallbacks');
-    assert.ok(sw.includes('/static/assets/avatar-light@2x.webp'), 'sw.js must precache avatar fallbacks');
-    assert.ok(sw.includes("'/case-studies'") && sw.includes("'/projects'"), 'sw.js must exclude /case-studies and /projects');
-    assert.ok(sw.includes('mp4'), 'sw.js must exclude mp4 videos');
-    assert.ok(sw.includes("data-offline="), 'sw.js must mark offline fallback responses with data-offline');
-
-    // Every precached URL in IMAGE_FALLBACKS must exist in dist/
-    const fallbackBlock = sw.match(/const IMAGE_FALLBACKS = (\{[\s\S]*?\});/);
-    assert.ok(fallbackBlock, 'sw.js must declare IMAGE_FALLBACKS');
-    const fallbacks = JSON.parse(fallbackBlock[1]);
-    assert.ok(Object.keys(fallbacks).length >= 20, 'Expected avatar, testimonial, and book fallbacks in IMAGE_FALLBACKS');
-    for (const url of Object.values(fallbacks)) {
-        assert.ok(resolveDistPath(url), `Precached fallback image missing in dist/: ${url}`);
-    }
-
-    // Every published blog post must be precached in sw.js
-    const blogPosts = walk(BLOG_SRC, (f) => f.endsWith('.md'));
-    for (const file of blogPosts) {
-        const slug = path.basename(file, '.md');
-        assert.ok(sw.includes(`'/blog/${slug}/'`), `sw.js must precache blog post /blog/${slug}/`);
-    }
-
-    // Ensure no individual NDA case study slugs leak into sw.js
-    const caseStudySlugs = fs
-        .readdirSync(path.join(DIST, 'case-studies'), { withFileTypes: true })
-        .filter((d) => d.isDirectory())
-        .map((d) => d.name);
-    for (const slug of caseStudySlugs) {
-        assert.ok(!sw.includes(slug), `sw.js must not expose NDA case study slug "${slug}"`);
-    }
-
-    // Homepage must include accessible offline banner and offline dialog markup
-    const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-    assert.match(homeHtml, /id="offline-banner"/, 'index.html must include #offline-banner');
-    assert.match(homeHtml, /role="status"/, 'index.html offline banner region must have role="status"');
-    assert.match(homeHtml, /id="offline-modal"/, 'index.html must include #offline-modal');
-    assert.match(homeHtml, /id="offline-modal"[^>]*role="dialog"/, '#offline-modal must have role="dialog"');
-    assert.ok(sw.includes("cache: 'no-store'"), 'sw.js must bypass HTTP cache for excluded routes');
-    assert.ok(sw.includes("cache: 'no-cache'"), 'sw.js must revalidate HTML navigations so offline fallback always triggers');
 });

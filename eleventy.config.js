@@ -34,9 +34,10 @@ export default function (eleventyConfig) {
         }
     });
 
-    // Watch
-    eleventyConfig.addWatchTarget('./src/sass/');
-    eleventyConfig.addWatchTarget('./src/js/');
+    // Watch compiled CSS & JS for instant live reload (avoids racing sass/esbuild)
+    eleventyConfig.setServerOptions({
+        watch: ['dist/css/**/*.css', 'dist/js/**/*.js']
+    });
 
     // Per-file SHA-256 content hash for CSS/JS cache-busting (cleared each build)
     const assetHashCache = new Map();
@@ -358,36 +359,6 @@ export default function (eleventyConfig) {
                 ${img}
             </picture>
         `;
-    });
-
-    // Build canonical WebP fallback map for Home & About images precached by sw.js
-    eleventyConfig.addShortcode('offlineImageFallbacks', async function (testimonialSources = [], bookSources = []) {
-        const fallbacks = {
-            '/static/assets/avatar-light': '/static/assets/avatar-light@2x.webp',
-            '/static/assets/avatar-dark': '/static/assets/avatar-dark@2x.webp'
-        };
-
-        for (const src of testimonialSources) {
-            const stats = await runImageTransform(src, [64, 96, 128], '/static/testimonials', '.cache/img/testimonials');
-            const webpEntries = stats.webp || [];
-            const chosen = webpEntries.find(e => e.width === 128) || webpEntries[webpEntries.length - 1];
-            if (chosen) {
-                const prefix = chosen.url.replace(/-\d+w\.webp$/, '-');
-                fallbacks[prefix] = chosen.url;
-            }
-        }
-
-        for (const src of bookSources) {
-            const stats = await runImageTransform(src, [160, 240, 320], '/static/work', '.cache/img/work');
-            const webpEntries = stats.webp || [];
-            const chosen = webpEntries.find(e => e.width === 240) || webpEntries[webpEntries.length - 1];
-            if (chosen) {
-                const prefix = chosen.url.replace(/-\d+w\.webp$/, '-');
-                fallbacks[prefix] = chosen.url;
-            }
-        }
-
-        return JSON.stringify(fallbacks, null, 4);
     });
 
     // Enable syntax highlight
